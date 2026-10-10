@@ -28,6 +28,9 @@ Ce n'est pas un livrable client. C'est de la documentation interne de cadrage.
 | Migrations | **`drizzle-kit generate` versionné en SQL**, commité. `db:push` reste réservé au développement local. |
 | Conformité | Export et suppression de compte (RGPD) et bandeau cookies **dans la v1**, en barrière de mise en ligne. |
 | Vitrine | **Version minimale** : page publique en lecture seule sur identifiant généré. Réglages fins, projets et identifiant choisi restent post-v1. |
+| Mémoire entre sessions | **`docs/STATE.md`**, septième document : lu en premier, écrit en dernier. |
+| Petit LLM et RAG | **Post-v1**, mais la v1 pose la frontière d'interface et conserve les données à indexer. |
+| Jalon livrable | **Fin de phase 9** : le parcours « CV → export → candidature » est complet et légal avant d'engager le Studio. |
 | Accueil guidé | **3 étapes**, pas 4 : l'étape « Mettre à jour par message » disparaît, son lot (08) étant hors v1. |
 
 ### Hypothèses explicites (à corriger si fausses)
@@ -57,7 +60,7 @@ Ces constats justifient plusieurs choix ci-dessous :
 
 ## 2. Jeu de documents
 
-Six fichiers dans `docs/`, une responsabilité chacun, sans recouvrement.
+Sept fichiers dans `docs/`, une responsabilité chacun, sans recouvrement. Six sont stables ; le septième, `STATE.md`, est le seul qui change à chaque session.
 
 | Fichier | Répond à | Ne contient jamais |
 |---|---|---|
@@ -67,6 +70,7 @@ Six fichiers dans `docs/`, une responsabilité chacun, sans recouvrement.
 | `docs/CharteGraphique.md` | Quelle marque, quel ton | Aucun token redupliqué depuis `DESIGN.md` |
 | `docs/BackendSchema.md` | Quelles données, quelles relations | Aucune considération d'interface |
 | `docs/ImplementationPlan.md` | Dans quel ordre, et fini quand | Aucune re-spécification du quoi |
+| `docs/STATE.md` | Où on en est **réellement** | Rien de prévisionnel : ce qui n'est pas fait n'y est pas décrit |
 
 Chaque document déclare en tête **sa source de vérité** et **ce qu'il ne couvre pas**.
 
@@ -89,6 +93,8 @@ De même : `DESIGN.md` est la source unique des tokens visuels. `CharteGraphique
 **`BackendSchema.md`** — tables Drizzle avec colonnes, types, nullabilité, index. Relations et règles de cascade. Invariants métier. Stratégie de migration. Les cinq décisions de modélisation détaillées en §3.3, plus le format du document de modèle et son versionnement (§3.6).
 
 **`ImplementationPlan.md`** — phases, tâches numérotées, fichiers touchés, dépendances, et critère de fin vérifiable par phase. Détaillé en §4.
+
+**`STATE.md`** — la mémoire entre sessions. Détaillé en §4.1.
 
 ---
 
@@ -233,9 +239,21 @@ Table `publicProfile` : `userId`, `slug` unique indexé, `resumeId`, `isLive`, `
 
 **Ce que ce choix coûte, assumé :** les suggestions sont plus génériques que ce qu'un modèle produirait, et le score ne comprend ni synonyme ni reformulation. « Chef de projet » et « Project manager » comptent pour deux termes distincts.
 
-**Ce qu'il gagne :** coût nul, exécution immédiate, **score reproductible** — relancer une vérification sur un contenu inchangé redonne exactement le même nombre. Un score qui bouge sans raison détruit la confiance, et c'est le reproche le plus courant fait à ce type de fonction.
+**Ce qu'il gagne :** coût nul, exécution immédiate, et **score reproductible** — relancer une vérification sur un contenu inchangé redonne exactement le même nombre. Un score qui bouge sans raison détruit la confiance, et c'est le reproche le plus courant fait à ce type de fonction. Accessoirement, la v1 produit ainsi les données dont un modèle aura besoin plus tard (§3.14).
 
 **Conséquence sur les droits :** le quota « 3 vérifications par mois en Gratuit » du CDC perd sa justification, puisque la vérification ne coûte plus rien. Le PRD le retire de la matrice. Le `usageCounter` fenêtré (§3.3-5) disparaît avec lui, et tous les quotas se calculent alors sur le réel.
+
+### 3.14 Préparation du petit LLM et du RAG (post-v1)
+
+Un petit modèle auto-hébergé et un RAG indexant les données existantes sont prévus **après la v1**. La v1 reste entièrement déterministe et expédiable sans eux. Mais deux choses se préparent maintenant, parce qu'elles coûtent cher à rétrofiter.
+
+**1. Une frontière, pas un branchement.** L'analyse d'offre est exposée comme une interface — `analyze(offer, resume) → { fields, score, actions }` — dont l'heuristique (§3.13) est la première implémentation. Le modèle en deviendra une seconde, choisie à l'exécution. Conséquence concrète : aucun appel à l'analyse, dans l'interface ou dans un router, ne connaît la méthode employée. Sans cette frontière, introduire le modèle signifierait toucher tous les appelants.
+
+**2. Le corpus se constitue dès la v1.** Un RAG ne peut pas s'entraîner sur rien, et le dépôt n'a aujourd'hui aucune donnée. Ce que la v1 accumule naturellement et qui a de la valeur : offres collées, CV et leurs versions, scores avant et après correction, **issue réelle de chaque candidature** (entretien, offre, refus). Cette dernière est la seule donnée du produit qui dise si une correction a *marché* — c'est le signal le plus précieux, et il n'existe que si on le conserve.
+
+Donc, dès maintenant : `applicationCheck` historise au lieu de mettre en cache (§3.3-3), les offres sont conservées en texte brut, et les transitions de statut sont **horodatées** plutôt qu'écrasées sur place. Trois décisions mineures en v1, irrattrapables rétroactivement — une donnée non collectée ne se reconstruit pas.
+
+**Ce qui n'est pas fait en v1 :** hébergement du modèle, base vectorielle, pipeline d'indexation, évaluation de qualité, et toute question de consentement à l'entraînement sur des données personnelles. Ce dernier point devra être tranché avant la première indexation, pas après.
 
 ---
 
@@ -255,13 +273,45 @@ Onze phases. Chacune est livrable et vérifiable seule, et dépend uniquement de
 | **7 — Lettres (lot 06)** | `letterTemplate` / `letter`, variables en pilules, PDF via `packages/render`. | Lettre générée depuis un modèle, variables résolues, PDF cohérent avec le CV. |
 | **8 — Vitrine minimale (lot 07 restreint)** | `publicProfile`, page publique `/<identifiant>` rendue par le moteur, interrupteur en ligne / hors ligne, coordonnées masquées par défaut, compteur de vues. | Un CV est publié puis retiré ; hors ligne affiche « profil privé » et non une erreur ; email et téléphone sont absents du HTML servi. |
 | **9 — Paramètres et conformité (lot 13 partiel)** | Compte (photo, identité, email, mot de passe, langue, thème), Mes données (export complet, suppression de compte avec purge du stockage), bandeau cookies, pages légales remplies. | Un compte supprimé ne laisse ni ligne en base ni fichier en stockage ; l'export rouvre toutes les données de l'utilisateur. **Barrière de mise en ligne publique.** |
+| — | ***Jalon livrable : produit complet, légal, expédiable.*** | |
 | **10 — Studio (lot 09)** | `template` / `templateBlock`, route plein écran à trois panneaux, canevas sur le moteur de rendu, calques, panneau Style, répéteurs, annuler/rétablir, 3 jeux d'aperçu, panneau ATS, publication pour soi. | Un modèle est créé de zéro, lié aux champs d'un CV réel, et appliqué à ce CV ; le PDF obtenu est conforme au canevas. |
+
+### Jalon livrable — fin de phase 9
+
+**Les phases 0 à 9 forment un produit complet, légal et expédiable.** Un candidat y crée son CV, l'exporte en PDF, prépare une candidature avec sa version de CV et sa lettre, suit l'issue, partage un lien public, et peut partir avec ses données. C'est exactement le parcours « faire un CV jusqu'à l'exporter et postuler ».
+
+Le Studio (phase 10) vient **après ce jalon**, et la décision de l'engager se prend à ce moment-là, au vu du produit réel. Il reste dans la v1, mais rien n'en dépend : si le jalon révèle autre chose de plus urgent, le Studio cède sa place sans rien casser.
+
+Le plan matérialise ce jalon par une ligne de séparation explicite, pas par une remarque en passant.
 
 **Pourquoi le moteur avant le CV, et le Studio en dernier.** Le moteur de rendu (phase 3) précède l'éditeur de CV parce que l'aperçu direct du lot 03 en dépend ; le construire après obligerait à écrire un aperçu jetable. L'éditeur Studio (phase 10) vient en dernier parce que rien d'autre n'en dépend : le parcours cœur — CV, candidature, lettre — est livrable et vendable sans lui, et le Studio est à lui seul la plus grosse surface de la v1.
 
 **La phase 9 est une barrière, pas une étape parmi d'autres.** Tant qu'export et suppression de compte n'existent pas, le produit ne peut pas être ouvert au public, quel que soit l'état du reste. Le plan le dit explicitement pour qu'aucune mise en ligne ne la saute.
 
+### 4.1 `STATE.md` — la mémoire entre sessions
+
+Le problème qu'il règle : une session d'implémentation se termine, le contexte disparaît, et la suivante repart en reconstruisant ce qui a déjà été décidé — ou pire, en le décidant autrement.
+
+**Contenu**, court et toujours à jour :
+
+- **Phase en cours** et tâche en cours, désignées par leur numéro dans le plan.
+- **Fait** : les phases closes, avec la date et le commit de clôture.
+- **Décisions prises en route** : tout arbitrage non prévu par la spec, avec sa raison. C'est la partie qui a le plus de valeur — c'est elle qui empêche de retrancher demain ce qu'on a tranché hier.
+- **Écarts au plan** : ce qui a été fait autrement que prévu, et pourquoi.
+- **Pièges rencontrés** : ce qui a coûté du temps et recoûtera du temps si on l'oublie.
+- **Prochaine action**, en une phrase, exécutable telle quelle.
+
+**Protocole**, inscrit dans `CLAUDE.md` : **lire `STATE.md` en premier, l'écrire en dernier.** Chaque phase du plan se termine par la mise à jour de `STATE.md` dans le même commit que le code — séparer les deux, c'est garantir que la mémoire dérive.
+
+**Frontière avec `ImplementationPlan.md` :** le plan dit ce qui est prévu et ne bouge quasiment pas ; `STATE.md` dit où on en est et ne fait que bouger. Ils ne se recopient pas : `STATE.md` renvoie aux numéros de tâches du plan plutôt que d'en répéter le contenu.
+
+**Ce qu'il ne devient pas :** un journal de bord exhaustif. Une entrée qui n'aide pas la session suivante n'a rien à y faire. Git garde déjà l'histoire complète ; `STATE.md` garde ce que git ne dit pas — les raisons.
+
+---
+
 Chaque phase se décompose en tâches numérotées précisant les fichiers touchés, les dépendances et un critère de fin **observable** — à la commande ou à l'écran. Pas d'estimation en jours : elle n'a pas été demandée et vieillit mal.
+
+**Toute phase se clôt par la mise à jour de `STATE.md`, dans le même commit que son dernier changement de code.** C'est une condition de fin au même titre que le critère observable.
 
 ---
 
@@ -270,8 +320,11 @@ Chaque phase se décompose en tâches numérotées précisant les fichiers touch
 Une section `## Documentation` est insérée **après `## Overview` et avant `## Commands`**. Elle contient :
 
 - un lien et une ligne de description par document ;
-- l'ordre de lecture conseillé : `PRD → AppFlow → BackendSchema → TRD → ImplementationPlan` ;
-- la règle de préséance : **le PRD fait foi contre le CDC**.
+- l'ordre de lecture conseillé : `STATE → PRD → AppFlow → BackendSchema → TRD → ImplementationPlan` ;
+- la règle de préséance : **le PRD fait foi contre le CDC** ;
+- le protocole de mémoire : **`STATE.md` se lit en premier et s'écrit en dernier**, dans le commit de clôture de phase.
+
+`STATE.md` ouvre l'ordre de lecture parce qu'il est le seul à dire ce qui est déjà fait : lire le plan avant lui, c'est risquer de reconstruire une phase déjà close.
 
 `AGENTS.md` n'est pas modifié : son contenu est un bloc géré par `turbo` et réécrit automatiquement.
 
@@ -279,7 +332,8 @@ Une section `## Documentation` est insérée **après `## Overview` et avant `##
 
 ## 6. Hors périmètre de ce travail
 
-- Écrire le code du périmètre v1. Ce travail produit six documents, rien d'autre.
+- Écrire le code du périmètre v1. Ce travail produit sept documents, rien d'autre.
+- Déployer le petit LLM et le RAG : post-v1. La v1 se contente de ne pas se fermer la porte (§3.14).
 - Documenter en détail les lots 08, 10, 11, 12 et l'onglet Développeurs ; ils sont listés avec leurs dépendances, pas spécifiés.
 - La galerie communautaire, la page auteur et la modération (lot 10), bien que le Studio soit en v1.
 - La vitrine complète : identifiant choisi, réglages de visibilité par section, projets avec images, plusieurs CV principaux.
