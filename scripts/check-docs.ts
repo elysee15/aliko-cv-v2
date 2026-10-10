@@ -17,7 +17,45 @@ export interface DocRule {
 }
 
 /** Chaque tâche du plan ajoute ici la règle du document qu'elle écrit. */
-export const DOC_RULES: DocRule[] = [];
+export const DOC_RULES: DocRule[] = [
+  {
+    path: "docs/PRD.md",
+    requiredHeadings: [
+      "## Préséance",
+      "## Audience et problème",
+      "## Périmètre v1",
+      "## Lot 01 — Coque applicative",
+      "## Lot 02 — Droits et facturation",
+      "## Lot 03 — CV principal et versions",
+      "## Lot 04 — Accueil guidé et import LinkedIn",
+      "## Lot 05 — Candidatures",
+      "## Lot 06 — Lettres",
+      "## Lot 07 — Vitrine (restreint)",
+      "## Lot 09 — Studio",
+      "## Lot 13 — Paramètres (partiel)",
+      "## Matrice des droits",
+      "## Exigences transverses",
+      "## Post-v1",
+      "## Hors périmètre v1",
+    ],
+    requiredPhrases: [
+      "En cas de conflit entre le CDC et le PRD, le PRD fait foi.",
+      "créateurs de modèles",
+      "resume.create",
+      "resumeVersion.create",
+      "letter.create",
+      "template.create",
+      "Plus tard",
+    ],
+    forbidden: [
+      { pattern: /3\s*\/\s*mois/, why: "le quota mensuel de vérifications est retiré (§3.13)" },
+      { pattern: /usageCounter/, why: "le compteur fenêtré n'existe pas — quotas comptés sur le réel" },
+      { pattern: /\bLLM\b/, why: "aucun LLM en v1 ; le PRD ne parle pas de technologie" },
+      { pattern: /drizzle|tRPC|Supabase|Stripe|Chromium/i, why: "le PRD ne contient aucune technologie" },
+    ],
+    minLines: 200,
+  },
+];
 
 /** Règles qui s'appliquent à tout document enregistré. */
 const SOURCE_OF_TRUTH = "> **Source de vérité :**";
