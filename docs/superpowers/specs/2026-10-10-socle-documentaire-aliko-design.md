@@ -21,7 +21,7 @@ Ce n'est pas un livrable client. C'est de la documentation interne de cadrage.
 | Charte graphique | Pointeur vers `DESIGN.md` + charte de marque. Aucun token dupliqué. |
 | Couche serveur | **tRPC seul.** `next-safe-action` écarté. |
 | Moteur PDF | Composants React → HTML/print-CSS A4 → **Chromium headless**, pilotés par un **document de modèle** (données). |
-| Moteur d'analyse d'offre | **LLM (Claude) via AI SDK**, sortie structurée validée par Zod. |
+| Moteur d'analyse d'offre | **Heuristique déterministe.** Aucun LLM dans la v1 : ni extraction, ni score, ni rédaction. |
 | Studio (lot 09) | **Dans la v1.** Éditeur plein écran, modèles et blocs liés aux champs du CV. |
 | Stockage de fichiers | **Supabase Storage**, via `packages/supabase` déjà présent. |
 | Email transactionnel | **Resend**, via `packages/email` déjà présent. |
@@ -80,7 +80,7 @@ De même : `DESIGN.md` est la source unique des tokens visuels. `CharteGraphique
 
 **`PRD.md`** — audience et problème (repris de `PRODUCT.md`, sans le recopier). Pour chacun des lots 01→06, 09, 07 restreint et 13 partiel : objectif, user stories, critères d'acceptation observables. Le lot 09 couvre la seconde audience, les **créateurs de modèles**, jusqu'ici secondaire dans `PRODUCT.md` : le PRD l'acte comme audience v1. Matrice complète des droits Gratuit / Pro, Studio compris (1 modèle personnel et blocs gratuits en Gratuit, illimité en Pro). Exigences transverses (accessibilité, responsive, états, langue, confidentialité). Lots 08, 10, 11, 12, le reste du 07 et l'onglet Développeurs listés avec leurs dépendances et la mention « post-v1 ». Hors périmètre v1 explicite.
 
-**`TRD.md`** — pour chaque décision actée : le choix, l'alternative écartée, et la raison. Découpage des packages. Flux de données. Contrat du module de droits. Stratégie d'erreur et de chargement. Sécurité (Better Auth, cascade RGPD, secrets). Stockage de fichiers et email transactionnel. Exploitation : migrations versionnées, hébergement du rendu PDF, limitation de débit, observabilité. Coût et mise en cache des appels LLM. Ce qui reste non tranché.
+**`TRD.md`** — pour chaque décision actée : le choix, l'alternative écartée, et la raison. Découpage des packages. Flux de données. Contrat du module de droits. Stratégie d'erreur et de chargement. Sécurité (Better Auth, cascade RGPD, secrets). Stockage de fichiers et email transactionnel. Exploitation : migrations versionnées, hébergement du rendu PDF, limitation de débit, observabilité. Règles de l'analyse d'offre heuristique. Ce qui reste non tranché.
 
 **`AppFlow.md`** — carte des routes sous `apps/nextjs/src/app/(app)/*` et `(auth)/*`, plus le groupe **`(studio)/studio/[templateId]`** qui vit hors de la coque applicative : plein écran, sans barre latérale ni barre basse. Par écran : but, données lues, actions, et les quatre états (squelette, vide, erreur avec « Réessayer », succès). Transitions entre écrans, dont les enchaînements du lot 05 (« Créer une version pour Acme », « Écrire la lettre ») et l'aller-retour « Mes modèles → Studio → appliquer à un CV ». S'y ajoutent les sous-écrans **Paramètres › Compte** et **Paramètres › Mes données**, et la page publique **`/<identifiant>`**, qui vit hors de toute coque et hors authentification. Navigation desktop et mobile. Le Studio est **desktop seulement** ; sur mobile, la route affiche un renvoi explicite plutôt qu'une mise en page dégradée.
 
@@ -123,13 +123,15 @@ Une seule table `resume`, avec `kind: 'master' | 'version'` et `parentResumeId` 
 
 **3. La candidature est l'objet central.**
 `application` porte l'offre brute, les champs extraits (poste, entreprise, lieu, contrat), le statut, le `resumeId` de la version utilisée et le `coverLetterId`.
-Le résultat de vérification vit dans `applicationCheck`, table séparée et horodatée, donc rejouable et historisable. Elle est **mise en cache par empreinte (offre + version de CV)** : relancer une vérification sur un contenu inchangé ne déclenche pas d'appel LLM facturé.
+Le résultat de vérification vit dans `applicationCheck`, table séparée et horodatée, donc rejouable et historisable. Le calcul étant déterministe (§3.13), la table sert à **historiser** : on voit le score d'avant et d'après correction, ce qui donne sa valeur à l'enchaînement « Corriger ».
 
 **4. Lettres — deux tables, pas un drapeau.**
 `letterTemplate` (texte réutilisable à variables `{entreprise}`, `{poste}`) et `letter` (liée à une candidature, variables résolues). Leurs contraintes diffèrent : une lettre exige une candidature, un modèle l'interdit. Un drapeau sur une table unique rendrait ces contraintes non exprimables en base.
 
 **5. Quotas — comptés sur le réel.**
-`subscription` porte l'état Stripe. Les quotas se calculent par `count(*)` sur les tables concernées. Seule exception : les vérifications d'offre mensuelles, qui ont besoin d'une fenêtre temporelle et obtiennent un compteur dédié `usageCounter`. Aucun compteur dénormalisé ailleurs — un compteur dérivé du réel ne peut pas diverger du réel.
+`subscription` porte l'état Stripe. **Tous** les quotas se calculent par `count(*)` sur les tables concernées. Aucun compteur dénormalisé, aucune fenêtre temporelle — un compteur dérivé du réel ne peut pas diverger du réel.
+
+Le CDC prévoyait un quota mensuel de vérifications d'offre, qui aurait exigé un compteur fenêtré. Il tombe avec l'abandon du LLM (§3.13) : une vérification ne coûte plus rien, donc ne se rationne plus.
 
 ### 3.4 Conventions communes
 
@@ -174,7 +176,7 @@ Route `(studio)/studio/[templateId]`, hors de la coque applicative, **desktop se
 - **Annuler / Rétablir** par pile d'états du document. Le document étant une valeur unique, une pile d'instantanés suffit ; pas de système de commandes inversibles.
 - **Le canevas est le moteur de rendu**, pas une seconde implantation. La sélection et les poignées sont une couche superposée qui lit les rectangles des nœuds rendus. C'est ce qui garantit que l'aperçu est exact.
 - **Trois jeux d'aperçu** : données d'exemple, mon CV principal, contenu long (test de débordement). Le troisième existe pour rendre visibles les débordements avant publication, pas pour faire joli.
-- **Panneau Lisibilité robots (ATS)** : règles déterministes sur l'arbre du document — ordre de lecture, absence de texte en image, hiérarchie des titres, colonnes multiples pénalisées. Pas d'appel LLM : le score doit être reproductible et explicable.
+- **Panneau Lisibilité robots (ATS)** : règles déterministes sur l'arbre du document — ordre de lecture, absence de texte en image, hiérarchie des titres, colonnes multiples pénalisées. Le score doit être reproductible et explicable.
 - **Droits** : `can(user, 'template.create')` — 1 modèle personnel en Gratuit, illimité en Pro ; les blocs du catalogue portent une marque `free | pro` lue par le même module.
 
 ### 3.8 Stockage de fichiers
@@ -216,14 +218,24 @@ Table `publicProfile` : `userId`, `slug` unique indexé, `resumeId`, `isLive`, `
 
 - **Migrations versionnées.** `drizzle-kit generate` produit du SQL commité ; la CI vérifie qu'aucun changement de schéma n'arrive sans migration. `db:push` reste cantonné au développement local.
 - **Hébergement du rendu PDF.** Chromium ne tient pas dans les contraintes d'une fonction serverless ordinaire. Le TRD tranche explicitement entre un binaire allégé en fonction et un service de rendu séparé, et donne le budget mémoire et le délai d'exécution retenus. **Point non tranché à ce jour, à trancher avant la phase 3.**
-- **Limitation de débit et plafond de coût** sur toute route appelant le LLM, par utilisateur et globalement. Le quota produit (3 vérifications par mois en Gratuit) protège le modèle économique ; la limitation technique protège la facture en cas d'abus. Ce sont deux mécanismes distincts, et confondre les deux laisse un compte Pro épuiser un budget.
+- **Limitation de débit** sur les routes coûteuses — rendu PDF, import de fichier, authentification. Aucun appel à un service facturé à l'usage ne subsiste en v1, mais Chromium reste la ressource la plus chère du produit.
 - **Observabilité** : erreurs serveur, et surtout **échecs de webhook Stripe**. Un webhook perdu, c'est un abonnement payé et non activé — donc file de reprise et alerte, pas seulement un journal.
 
 ### 3.13 Analyse d'offre
 
-Extraction des champs, score sur 100 et trois actions concrètes passent par un appel LLM (Claude via AI SDK) à **sortie structurée validée par Zod**. Le TRD fixe trois garde-fous : coût par appel, cache par empreinte (§3.3-3), et quota gratuit de 3 vérifications par mois appliqué par le module de droits.
+**Aucun LLM en v1.** Ni ici, ni ailleurs dans le produit. Tout est déterministe, exécuté sur le serveur, sans service tiers facturé à l'usage.
 
-La même mécanique de sortie structurée sera réutilisée par le lot 08 (mises à jour en langage naturel), ce qui justifie de la poser proprement dès maintenant.
+**Extraction des champs.** L'offre collée est analysée par motifs : le poste se lit dans les premières lignes ou après les amorces usuelles (« Poste », « Intitulé », « Nous recherchons un·e »), le contrat dans un vocabulaire fermé (CDI, CDD, stage, alternance, freelance), le lieu par liste de villes et de codes postaux français. Les champs trouvés **pré-remplissent** le formulaire ; ils sont tous modifiables, et le libellé le dit. Un champ non trouvé reste vide — jamais deviné.
+
+**Score sur 100.** Recouvrement pondéré entre les termes de l'offre et le contenu du CV : termes du titre du poste, compétences listées, et termes récurrents du corps de l'offre. Les mots vides sont écartés, et la comparaison est insensible à la casse et aux accents.
+
+**Trois actions.** Issues d'un jeu de règles fixes, ordonnées par gain de points : compétence présente dans l'offre et absente du CV, terme du titre du poste absent de l'en-tête, section obligatoire vide ou trop courte. Chaque action porte son gain, calculé en rejouant le score avec la correction appliquée — donc exact, pas estimé.
+
+**Ce que ce choix coûte, assumé :** les suggestions sont plus génériques que ce qu'un modèle produirait, et le score ne comprend ni synonyme ni reformulation. « Chef de projet » et « Project manager » comptent pour deux termes distincts.
+
+**Ce qu'il gagne :** coût nul, exécution immédiate, **score reproductible** — relancer une vérification sur un contenu inchangé redonne exactement le même nombre. Un score qui bouge sans raison détruit la confiance, et c'est le reproche le plus courant fait à ce type de fonction.
+
+**Conséquence sur les droits :** le quota « 3 vérifications par mois en Gratuit » du CDC perd sa justification, puisque la vérification ne coûte plus rien. Le PRD le retire de la matrice. Le `usageCounter` fenêtré (§3.3-5) disparaît avec lui, et tous les quotas se calculent alors sur le réel.
 
 ---
 
@@ -239,7 +251,7 @@ Onze phases. Chacune est livrable et vérifiable seule, et dépend uniquement de
 | **3 — Moteur de rendu (socle du lot 09)** | Schéma Zod du document de modèle, interpréteur `document + CV → HTML/print-CSS A4`, `renderToPdf()` Chromium, les 3 modèles de base écrits **en documents de modèle**, calcul ATS déterministe. | Un même document rend à l'identique à l'écran et en PDF ; les 3 modèles de base passent le test de contenu long. |
 | **4 — CV (lot 03)** | `resume` / `resumeSection` / `resumeEntry`, éditeur avec aperçu direct, versions, export PDF via la phase 3, **stockage de la photo** (Supabase Storage, envoi par URL signée). | Un CV est créé avec photo, dupliqué en version, exporté en PDF fidèle à l'aperçu. |
 | **5 — Accueil et import (lot 04)** | Accueil adaptatif en **3 étapes**, import LinkedIn en 3 étapes avec reprise asynchrone et **rappel J+1 par email**, écran de vérification, purge du ZIP après traitement. | Un ZIP LinkedIn devient un CV ; le parcours survit à une interruption de 24 h ; le ZIP n'est plus en stockage après import. |
-| **6 — Candidatures (lot 05)** | `application`, extraction et score LLM avec cache, statuts en liste et en tableau, espace candidature. | Offre collée → score → version créée → statut suivi. |
+| **6 — Candidatures (lot 05)** | `application`, extraction par motifs et score heuristique avec historique, statuts en liste et en tableau, espace candidature. | Offre collée → score → version créée → statut suivi ; deux vérifications d'un contenu inchangé donnent le même score. |
 | **7 — Lettres (lot 06)** | `letterTemplate` / `letter`, variables en pilules, PDF via `packages/render`. | Lettre générée depuis un modèle, variables résolues, PDF cohérent avec le CV. |
 | **8 — Vitrine minimale (lot 07 restreint)** | `publicProfile`, page publique `/<identifiant>` rendue par le moteur, interrupteur en ligne / hors ligne, coordonnées masquées par défaut, compteur de vues. | Un CV est publié puis retiré ; hors ligne affiche « profil privé » et non une erreur ; email et téléphone sont absents du HTML servi. |
 | **9 — Paramètres et conformité (lot 13 partiel)** | Compte (photo, identité, email, mot de passe, langue, thème), Mes données (export complet, suppression de compte avec purge du stockage), bandeau cookies, pages légales remplies. | Un compte supprimé ne laisse ni ligne en base ni fichier en stockage ; l'export rouvre toutes les données de l'utilisateur. **Barrière de mise en ligne publique.** |
