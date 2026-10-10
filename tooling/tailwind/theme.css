@@ -210,10 +210,11 @@
   --color-document-border: var(--document-border);
 
   --font-sans:
-    var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    sans-serif;
+    var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
   --font-mono:
-    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -245,6 +246,39 @@
 
   --default-transition-duration: 180ms;
   --default-transition-timing-function: var(--ease-standard);
+
+  /* Three durations, no more. Press is faster than state, state than reveal. */
+  --duration-press: 120ms;
+  --duration-state: 180ms;
+  --duration-reveal: 240ms;
+
+  /* Hauteur pilotée par Radix : `--radix-collapsible-content-height`. */
+  --animate-collapsible-down: collapsible-down var(--duration-reveal)
+    var(--ease-standard);
+  --animate-collapsible-up: collapsible-up var(--duration-state)
+    var(--ease-exit);
+
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+      opacity: 1;
+    }
+  }
+
+  @keyframes collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height);
+      opacity: 1;
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
 }
 
 @utility dot-grid {

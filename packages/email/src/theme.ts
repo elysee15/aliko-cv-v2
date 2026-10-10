@@ -16,7 +16,7 @@ export const color = {
 } as const;
 
 export const fontStack =
-  "'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+  "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 
 export const monoStack =
-  "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+  "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";

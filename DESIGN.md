@@ -18,37 +18,37 @@ colors:
   document-ink: "oklch(0.1788 0 0)"
 typography:
   display:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(2rem, 4.5vw, 3.25rem)"
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "normal"
   body:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "normal"
   label:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.6875rem"
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.06em"
   numeric:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.2
@@ -147,7 +147,7 @@ L'anti-référence est explicite et nommée : **le verre façon Apple du cahier 
 - Fond blanc, chrome applicatif en blanc cassé, texte encre à peine désaturé vers le vert
 - Une seule couleur d'action : sauge profonde, tenue sous 10 % de la surface
 - Filet de 1 px avant toute ombre ; les cartes sont plates au repos
-- Instrument Sans partout, JetBrains Mono réservé aux micro-libellés
+- Plus Jakarta Sans partout, micro-libellés en capitales 11 px
 - La page du CV n'est jamais thémée : elle reste blanche et opaque, en clair comme en sombre
 - Chiffres tabulaires partout où une valeur peut changer sans que la ligne bouge
 
@@ -189,11 +189,11 @@ Aucune. Le système n'a qu'une seule voix chromatique ; les statuts ci-dessous s
 
 ## Typography
 
-**Display Font:** Instrument Sans (repli `ui-sans-serif`, `system-ui`)
-**Body Font:** Instrument Sans (même famille, poids et taille font la hiérarchie)
-**Label/Mono Font:** JetBrains Mono (repli `ui-monospace`)
+**Display Font:** Plus Jakarta Sans (repli `ui-sans-serif`, `system-ui`)
+**Body Font:** Plus Jakarta Sans (même famille, poids et taille font la hiérarchie)
+**Label Font:** Plus Jakarta Sans (repli `ui-sans-serif`)
 
-**Character:** Une seule grotesque pour tout le produit, tendue de −0.02 em aux grandes tailles pour qu'elle cesse de s'étaler. Instrument Sans a des terminaisons droites et une hauteur d'x haute : elle reste dense en petit corps, ce dont un tableau de candidatures a besoin, et tient un titre sans devenir une police d'affichage. JetBrains Mono n'écrit jamais de phrase : elle marque les micro-libellés en capitales espacées, les clés d'API et les valeurs techniques de l'onglet Développeurs. Le contraste entre les deux est une différence de fonction, pas d'ambiance.
+**Character:** Une seule grotesque pour tout le produit, tendue de −0.02 em aux grandes tailles pour qu'elle cesse de s'étaler. Plus Jakarta Sans a des terminaisons droites et une hauteur d'x haute : elle reste dense en petit corps, ce dont un tableau de candidatures a besoin, et tient un titre sans devenir une police d'affichage. Le registre micro-libellé n'écrit jamais de phrase : il marque les sur-titres en capitales espacées, les clés d'API et les valeurs techniques de l'onglet Développeurs. Le contraste est une différence de fonction, pas d'ambiance.
 
 ### Hierarchy
 
@@ -201,12 +201,12 @@ Aucune. Le système n'a qu'une seule voix chromatique ; les statuts ci-dessous s
 - **Headline** (600, 1.5 rem / 24 px, 1.2, −0.02 em) : titre d'écran applicatif, titre de carte de CV principal.
 - **Title** (600, 1 rem / 16 px, 1.35) : titre de carte, libellé de bouton, entrée de navigation, en-tête de colonne.
 - **Body** (400, 0.875 rem / 14 px, 1.55) : texte courant, descriptions, contenu d'offre. Ligne mesurée entre 65 et 75 caractères dès qu'il s'agit de lecture suivie.
-- **Label** (500, 0.6875 rem / 11 px, +0.06 em, capitales, JetBrains Mono) : sur-titres de section, « VERSION », « VIA LINKEDIN », unités.
+- **Label** (500, 0.6875 rem / 11 px, +0.06 em, capitales) : sur-titres de section, « VERSION », « VIA LINKEDIN », unités.
 - **Numeric** (500, 0.875 rem, `tabular-nums`) : scores, compteurs, quotas, dates, montants.
 
 ### Named Rules
 
-**The Two Voices Rule.** Instrument Sans écrit tout ce qui se lit. JetBrains Mono ne sort qu'en capitales, à 11 px, sur des libellés de quelques mots. Une phrase en mono est une erreur.
+**The One Voice Rule.** Plus Jakarta Sans écrit tout ce qui se lit. Le registre micro-libellé ne sort qu'en capitales, à 11 px, sur des libellés de quelques mots. Une phrase en capitales est une erreur.
 
 **The Steady Number Rule.** Toute valeur susceptible de changer sans rechargement — score sur 100, compteur de lettres restantes, nombre de versions, vues de la vitrine — est en chiffres tabulaires. Un chiffre qui fait sauter sa ligne détruit la confiance dans le chiffre.
 
@@ -310,7 +310,7 @@ Toute surface qui représente un CV, une lettre ou un aperçu de modèle rend un
 - **Don't** colorer une ombre. Toutes les ombres sont l'encre du système à faible opacité.
 - **Don't** sortir les cinq teintes de statut de l'objet candidature, ni les réutiliser comme couleurs de graphique — les graphiques sont une rampe de sauge.
 - **Don't** thémer, teinter ou inverser la page d'un CV.
-- **Don't** écrire une phrase en JetBrains Mono, ni l'employer au-dessus de 12 px.
+- **Don't** écrire une phrase en capitales espacées, ni employer ce registre au-dessus de 12 px.
 - **Don't** ajouter d'ombre à une carte au repos, ni de seconde ombre pour « renforcer » la première.
 - **Don't** signaler une erreur par la seule couleur : un message en texte accompagne toujours `aria-invalid`.
 - **Don't** introduire un rayon hors des trois familles (10 / 12 / pilule, 16 px pour les conteneurs emboîtants).

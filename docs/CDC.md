@@ -35,7 +35,7 @@ Promesse produit : *« Ton CV, tes lettres et tes candidatures au même endroit.
 
 ### 01 — Charte v2 et coque
 
-Direction visuelle « verre façon Apple » + touche futuriste : matières de verre fin/épais, surfaces pleines, fond d'ambiance, palette sauge et encre, pastels en verres teintés. Instrument Sans (interface), JetBrains Mono (micro-libellés). Micro-interactions à ressort, avec respect strict de *Réduire les animations* et *Réduire la transparence*.
+Direction visuelle « verre façon Apple » + touche futuriste : matières de verre fin/épais, surfaces pleines, fond d'ambiance, palette sauge et encre, pastels en verres teintés. Plus Jakarta Sans (interface), Plus Jakarta Sans (micro-libellés). Micro-interactions à ressort, avec respect strict de *Réduire les animations* et *Réduire la transparence*.
 
 Coque : barre latérale desktop (Accueil, Candidatures, Mes CV, Lettres, Modèles, Ma vitrine ; en bas Relecture pro, Paramètres, compte) et barre basse mobile à 4 entrées (Accueil, Candidatures, CV, Plus). Badge d'actions à faire sur « Candidatures ». États globaux réutilisables : squelettes, erreur pleine page, erreur en ligne, toast de succès avec action. Thème clair et sombre.
 

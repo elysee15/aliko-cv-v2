@@ -6,9 +6,10 @@ import { cn } from "@aliko/ui";
 export const inputVariants = cva(
   [
     "file:text-foreground placeholder:text-muted-foreground selection:bg-secondary selection:text-secondary-foreground",
-    "border-input bg-background text-foreground w-full min-w-0 rounded-md border px-3 outline-none text-[13px]",
-    "transition-[color,border-color,box-shadow] duration-150",
-    "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-[13px] file:font-medium",
+    // 16px sous md : en dessous, Safari iOS zoome la page au focus du champ.
+    "border-input bg-background text-foreground w-full min-w-0 rounded-md border px-3 text-[13px] outline-none",
+    "transition-[color,border-color,box-shadow] duration-(--duration-state)",
+    "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium",
     "disabled:bg-muted disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-60",
     // "focus-visible:border-ring focus-visible:ring-ring/35 focus-visible:ring-[3px]",
     "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/25 aria-invalid:focus-visible:border-destructive",

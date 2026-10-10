@@ -80,7 +80,7 @@ Use it for any frontend/UI work in `apps/*` and `packages/ui` — new surfaces, 
 - One accent only (`sauge`, `--primary`), under ~10% of a screen: one filled button per view, everything else outline/ghost.
 - CV/letter pages use `--document` / `--document-foreground` / `--document-border` and stay white and opaque in dark mode — never themed.
 - The five candidature status hues (`--status-{draft,sent,interview,offer,rejected}` + `-soft`) never leave the candidature object, and a colored pill always carries its text label.
-- Instrument Sans for everything read; JetBrains Mono only for ≤12px uppercase micro-labels. Both are wired in `apps/nextjs/src/app/layout.tsx` via `next/font/google` as `--font-manrope` / `--font-jetbrains-mono`.
+- Plus Jakarta Sans for everything read; ≤12px uppercase micro-labels use the same family. It is wired in `apps/nextjs/src/app/layout.tsx` via `next/font/google` as `--font-plus-jakarta`.
 - Any value that can change without a reload is in tabular numerals.
 - No gradients, no colored shadows, no bounce/elastic easing.
 

@@ -30,8 +30,8 @@ export const Toaster = ({ ...props }: ToasterProps) => {
            * Un titre de toast est un `Title` : il tient sur une ligne et dit
            * ce qui vient de se passer, jamais pourquoi.
            */
-          title: "text-[13px] font-medium leading-snug tracking-normal",
-          description: "!text-muted-foreground mt-1 text-[13px] leading-normal",
+          title: "text-sm font-medium leading-snug tracking-normal",
+          description: "!text-muted-foreground mt-1 text-sm leading-normal",
           icon: "mt-px size-4 shrink-0",
           /** La sauge ne salue que la réussite — jamais une surface. */
           success: "[&_[data-icon]]:text-primary",
@@ -44,9 +44,9 @@ export const Toaster = ({ ...props }: ToasterProps) => {
           warning: "[&_[data-icon]]:text-foreground",
           info: "[&_[data-icon]]:text-muted-foreground",
           actionButton:
-            "bg-primary text-primary-foreground rounded-md px-3 text-[13px] font-medium",
+            "bg-primary text-primary-foreground rounded-md px-3 text-sm font-medium",
           cancelButton:
-            "text-muted-foreground hover:text-foreground rounded-md px-3 text-[13px] font-medium",
+            "text-muted-foreground hover:text-foreground rounded-md px-3 text-sm font-medium",
           closeButton:
             "border-border bg-popover text-muted-foreground hover:text-foreground rounded-md",
         },

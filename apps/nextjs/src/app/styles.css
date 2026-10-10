@@ -28,7 +28,7 @@
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }
-  /* Instrument Sans runs wide at display sizes; pull it in. */
+  /* Plus Jakarta Sans runs wide at display sizes; pull it in. */
   h1,
   h2,
   h3 {

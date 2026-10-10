@@ -55,6 +55,34 @@ export const DOC_RULES: DocRule[] = [
     ],
     minLines: 200,
   },
+  {
+    path: "docs/AppFlow.md",
+    requiredHeadings: [
+      "## Carte des routes",
+      "## Coque applicative",
+      "## Authentification",
+      "## Studio",
+      "## Surfaces publiques",
+      "## Les quatre états",
+      "## Transitions",
+      "## Navigation desktop et mobile",
+    ],
+    requiredPhrases: [
+      "apps/nextjs/src/app/(app)/",
+      "apps/nextjs/src/app/(auth)/",
+      "apps/nextjs/src/app/(studio)/studio/[templateId]",
+      "Réessayer",
+      "Créer une version pour Acme",
+      "Écrire la lettre",
+      "desktop seulement",
+      "profil privé",
+    ],
+    forbidden: [
+      { pattern: /packages\/ui\/src\//, why: "l'AppFlow ne nomme aucun composant" },
+      { pattern: /\bjsonb\b|\buuid\b/i, why: "l'AppFlow ne contient aucun schéma de données" },
+    ],
+    minLines: 180,
+  },
 ];
 
 /** Règles qui s'appliquent à tout document enregistré. */

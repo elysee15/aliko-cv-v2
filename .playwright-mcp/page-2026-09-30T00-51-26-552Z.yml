@@ -1,0 +1,46 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - banner [ref=f1e3]:
+      - link "Aliko" [ref=f1e5] [cursor=pointer]:
+        - /url: /
+    - main [ref=f1e6]:
+      - generic [ref=f1e7]:
+        - generic [ref=f1e8]:
+          - navigation "Entrer dans Aliko" [ref=f1e9]:
+            - link "Connexion" [ref=f1e10] [cursor=pointer]:
+              - /url: /connexion
+            - link "Inscription" [ref=f1e11] [cursor=pointer]:
+              - /url: /inscription
+          - generic [ref=f1e12]:
+            - heading "Créer un compte" [level=1] [ref=f1e13]
+            - paragraph [ref=f1e14]: Vos CV, vos lettres et le suivi de vos candidatures au même endroit.
+          - generic [ref=f1e15]:
+            - button "Continuer avec Google" [ref=f1e16]
+            - generic [ref=f1e17]: ou
+            - generic [ref=f1e19]:
+              - group [ref=f1e20]:
+                - generic [ref=f1e21]: Nom complet
+                - textbox "Nom complet" [ref=f1e22]:
+                  - /placeholder: Awa Diallo
+              - group [ref=f1e23]:
+                - generic [ref=f1e24]: Adresse e-mail
+                - textbox "Adresse e-mail" [ref=f1e25]:
+                  - /placeholder: vous@exemple.fr
+              - group [ref=f1e26]:
+                - generic [ref=f1e27]: Mot de passe
+                - textbox "Mot de passe" [ref=f1e28]:
+                  - /placeholder: ••••••••
+                - paragraph [ref=f1e29]: Huit caractères minimum.
+              - button "Créer mon compte" [ref=f1e30]
+        - paragraph [ref=f1e31]:
+          - text: En continuant, vous acceptez les
+          - link "conditions d’utilisation" [ref=f1e32] [cursor=pointer]:
+            - /url: /conditions
+          - text: et la
+          - link "politique de confidentialité" [ref=f1e33] [cursor=pointer]:
+            - /url: /confidentialite
+          - text: d’Aliko.
+  - button "Toggle theme" [ref=f1e35]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f1e42] [cursor=pointer]
+  - alert [ref=f1e46]

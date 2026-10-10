@@ -4,6 +4,7 @@ import type { VariantProps } from "class-variance-authority";
 import { useMemo } from "react";
 import { cva } from "class-variance-authority";
 import { CircleAlert } from "lucide-react";
+
 import { cn } from "@aliko/ui";
 import { Label } from "@aliko/ui/label";
 import { Separator } from "@aliko/ui/separator";
@@ -123,7 +124,7 @@ export function FieldLabel({
       data-slot="field-label"
       className={cn(
         "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
-        // Micro-libellé : mono, capitales, 11px. La seule place où JetBrains Mono parle.
+        // Micro-libellé : mono, capitales, 11px. Le registre micro-libellé.
         "text-muted-foreground text-[0.6875rem] font-medium tracking-[0.06em] uppercase",
         "group-data-[invalid=true]/field:text-destructive",
         "has-[>[data-slot=field]]:text-foreground has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:font-sans has-[>[data-slot=field]]:text-sm has-[>[data-slot=field]]:tracking-normal has-[>[data-slot=field]]:normal-case [&>*]:data-[slot=field]:p-4",
@@ -246,10 +247,7 @@ export function FieldError({
       )}
       {...props}
     >
-      <CircleAlert
-        aria-hidden="true"
-        className="mt-0.5 size-3 shrink-0"
-      />
+      <CircleAlert aria-hidden="true" className="mt-0.5 size-3 shrink-0" />
       <span>{content}</span>
     </div>
   );

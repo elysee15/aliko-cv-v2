@@ -2,13 +2,13 @@
 
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Slot as SlotPrimitive } from "radix-ui";
 
 import { cn } from "@aliko/ui";
 
 export const buttonVariants = cva(
-  "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-[13px] font-bold whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity] duration-(--duration-state) outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -93,6 +93,10 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
+  // `motion` animates in JS, so the global CSS reduced-motion guard in
+  // `styles.css` never reaches it. Opt out here instead.
+  const still = useReducedMotion();
+
   if (asChild) {
     return (
       <SlotPrimitive.Slot
@@ -106,6 +110,7 @@ export function Button({
   }
 
   const inert = disabled ?? loading;
+  const collapsed = { width: 0, marginRight: "-0.5rem", opacity: 0 };
 
   return (
     <motion.button
@@ -114,7 +119,7 @@ export function Button({
       className={cn(buttonVariants({ variant, size, className }))}
       disabled={inert}
       aria-busy={loading || undefined}
-      whileTap={inert ? undefined : { scale: 0.98 }}
+      whileTap={inert || still ? undefined : { scale: 0.96 }}
       transition={PRESS_TRANSITION}
       {...props}
     >
@@ -125,10 +130,10 @@ export function Button({
             className="inline-flex items-center overflow-hidden"
             // The negative margin cancels the button's flex gap so the spinner
             // reveal reads as one continuous width change.
-            initial={{ width: 0, marginRight: "-0.5rem", opacity: 0 }}
+            initial={still ? false : collapsed}
             animate={{ width: "1rem", marginRight: 0, opacity: 1 }}
-            exit={{ width: 0, marginRight: "-0.5rem", opacity: 0 }}
-            transition={REVEAL_TRANSITION}
+            exit={still ? { opacity: 0 } : collapsed}
+            transition={still ? { duration: 0 } : REVEAL_TRANSITION}
           >
             <Spinner />
           </motion.span>

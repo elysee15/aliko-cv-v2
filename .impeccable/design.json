@@ -240,7 +240,7 @@
       "refersTo": "button-primary",
       "description": "L'action unique d'un écran. Un seul par vue.",
       "html": "<button class=\"ds-btn-primary\">Créer une version</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: none; border-radius: 10px; background: var(--primary, oklch(0.4824 0.0916 163)); color: var(--primary-foreground, #fff); font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px 0 hsl(168 18% 8% / 0.06); cursor: pointer; transition: background 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-btn-primary:hover { background: oklch(0.4324 0.0916 163); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.4824 0.0916 163)) 50%, transparent); } .ds-btn-primary:active { transform: translateY(1px); }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: none; border-radius: 10px; background: var(--primary, oklch(0.4824 0.0916 163)); color: var(--primary-foreground, #fff); font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px 0 hsl(168 18% 8% / 0.06); cursor: pointer; transition: background 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-btn-primary:hover { background: oklch(0.4324 0.0916 163); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.4824 0.0916 163)) 50%, transparent); } .ds-btn-primary:active { transform: translateY(1px); }"
     },
     {
       "name": "Bouton secondaire",
@@ -248,7 +248,7 @@
       "refersTo": "button-outline",
       "description": "L'action secondaire par défaut : filet, pas d'aplat.",
       "html": "<button class=\"ds-btn-outline\">Dupliquer</button>",
-      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 1px solid var(--border, oklch(0.9189 0.0035 106)); border-radius: 10px; background: var(--background, #fff); color: var(--foreground, oklch(0.2178 0.0122 168)); font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px 0 hsl(168 18% 8% / 0.06); cursor: pointer; transition: background 180ms cubic-bezier(0.32, 0.72, 0, 1), color 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-btn-outline:hover { background: var(--accent, oklch(0.9686 0.0064 163)); color: var(--accent-foreground, oklch(0.4824 0.0916 163)); } .ds-btn-outline:focus-visible { outline: none; border-color: var(--ring, oklch(0.4824 0.0916 163)); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.4824 0.0916 163)) 50%, transparent); }"
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 1px solid var(--border, oklch(0.9189 0.0035 106)); border-radius: 10px; background: var(--background, #fff); color: var(--foreground, oklch(0.2178 0.0122 168)); font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px 0 hsl(168 18% 8% / 0.06); cursor: pointer; transition: background 180ms cubic-bezier(0.32, 0.72, 0, 1), color 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-btn-outline:hover { background: var(--accent, oklch(0.9686 0.0064 163)); color: var(--accent-foreground, oklch(0.4824 0.0916 163)); } .ds-btn-outline:focus-visible { outline: none; border-color: var(--ring, oklch(0.4824 0.0916 163)); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.4824 0.0916 163)) 50%, transparent); }"
     },
     {
       "name": "Champ de saisie",
@@ -256,7 +256,7 @@
       "refersTo": "input-field",
       "description": "Filet au repos, anneau de focus en sauge. Aucun halo coloré.",
       "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Nom de l'entreprise\" />",
-      "css": ".ds-input { height: 36px; width: 280px; padding: 0 12px; border: 1px solid var(--input, oklch(0.9189 0.0035 106)); border-radius: 10px; background: transparent; color: var(--foreground, oklch(0.2178 0.0122 168)); font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; font-size: 14px; box-shadow: 0 1px 2px 0 hsl(168 18% 8% / 0.06); transition: border-color 180ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-input::placeholder { color: var(--muted-foreground, oklch(0.5514 0.0138 168)); } .ds-input:focus-visible { outline: none; border-color: var(--ring, oklch(0.4824 0.0916 163)); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.4824 0.0916 163)) 50%, transparent); } .ds-input[aria-invalid=\"true\"] { border-color: var(--destructive, oklch(0.5847 0.2079 22.5)); box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive, oklch(0.5847 0.2079 22.5)) 20%, transparent); }"
+      "css": ".ds-input { height: 36px; width: 280px; padding: 0 12px; border: 1px solid var(--input, oklch(0.9189 0.0035 106)); border-radius: 10px; background: transparent; color: var(--foreground, oklch(0.2178 0.0122 168)); font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; font-size: 14px; box-shadow: 0 1px 2px 0 hsl(168 18% 8% / 0.06); transition: border-color 180ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-input::placeholder { color: var(--muted-foreground, oklch(0.5514 0.0138 168)); } .ds-input:focus-visible { outline: none; border-color: var(--ring, oklch(0.4824 0.0916 163)); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.4824 0.0916 163)) 50%, transparent); } .ds-input[aria-invalid=\"true\"] { border-color: var(--destructive, oklch(0.5847 0.2079 22.5)); box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive, oklch(0.5847 0.2079 22.5)) 20%, transparent); }"
     },
     {
       "name": "Carte",
@@ -264,7 +264,7 @@
       "refersTo": "card-surface",
       "description": "Plate au repos, soulevée au survol seulement si elle est cliquable.",
       "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">Développeur front-end</h3><p class=\"ds-card-meta\">3 versions · modifié il y a 2 jours</p></article>",
-      "css": ".ds-card { width: 320px; padding: 20px; border: 1px solid var(--border, oklch(0.9189 0.0035 106)); border-radius: 12px; background: var(--card, #fff); font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; transition: box-shadow 180ms cubic-bezier(0.32, 0.72, 0, 1), transform 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-card:hover { box-shadow: 0 6px 16px -4px hsl(168 18% 8% / 0.12); transform: translateY(-2px); } .ds-card-title { margin: 0 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--card-foreground, oklch(0.2178 0.0122 168)); } .ds-card-meta { margin: 0; font-size: 14px; color: var(--muted-foreground, oklch(0.5514 0.0138 168)); font-variant-numeric: tabular-nums; }"
+      "css": ".ds-card { width: 320px; padding: 20px; border: 1px solid var(--border, oklch(0.9189 0.0035 106)); border-radius: 12px; background: var(--card, #fff); font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; transition: box-shadow 180ms cubic-bezier(0.32, 0.72, 0, 1), transform 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-card:hover { box-shadow: 0 6px 16px -4px hsl(168 18% 8% / 0.12); transform: translateY(-2px); } .ds-card-title { margin: 0 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--card-foreground, oklch(0.2178 0.0122 168)); } .ds-card-meta { margin: 0; font-size: 14px; color: var(--muted-foreground, oklch(0.5514 0.0138 168)); font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Pilule de statut",
@@ -272,7 +272,7 @@
       "refersTo": "chip-status",
       "description": "Signalétique de candidature : pastille pleine sur fond voilé, toujours doublée du libellé.",
       "html": "<span class=\"ds-chip ds-chip-interview\"><span class=\"ds-chip-dot\"></span>Entretien</span>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 9999px; font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-chip-dot { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; } .ds-chip-interview { background: var(--status-interview-soft, oklch(0.9679 0.0228 68)); color: var(--status-interview, oklch(0.6412 0.1284 62)); }"
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 9999px; font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-chip-dot { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; } .ds-chip-interview { background: var(--status-interview-soft, oklch(0.9679 0.0228 68)); color: var(--status-interview, oklch(0.6412 0.1284 62)); }"
     },
     {
       "name": "Entrée de navigation active",
@@ -280,7 +280,7 @@
       "refersTo": "nav-item-active",
       "description": "Un seul élément actif à la fois : fond voilé, texte sauge, filet vertical de 2 px au bord gauche.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-item-active\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h12l4 4v12H4z\"/><path d=\"M8 12h8M8 16h5\"/></svg>Candidatures<span class=\"ds-nav-badge\">3</span></a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 3h9l5 5v13H5z\"/></svg>Mes CV</a></nav>",
-      "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 240px; padding: 8px; background: var(--sidebar, oklch(0.9865 0.0018 106)); border-radius: 12px; } .ds-nav-item { position: relative; display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; color: var(--sidebar-foreground, oklch(0.3565 0.0122 168)); transition: background 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-nav-item:hover { background: var(--muted, oklch(0.9698 0.0027 106)); } .ds-nav-item-active { background: var(--sidebar-accent, oklch(0.9615 0.0227 163)); color: var(--sidebar-accent-foreground, oklch(0.4824 0.0916 163)); } .ds-nav-item-active::before { content: \"\"; position: absolute; left: -8px; top: 8px; bottom: 8px; width: 2px; border-radius: 9999px; background: currentColor; } .ds-nav-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; background: var(--sidebar-primary, oklch(0.4824 0.0916 163)); color: var(--sidebar-primary-foreground, #fff); font-size: 12px; font-variant-numeric: tabular-nums; }"
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 240px; padding: 8px; background: var(--sidebar, oklch(0.9865 0.0018 106)); border-radius: 12px; } .ds-nav-item { position: relative; display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; color: var(--sidebar-foreground, oklch(0.3565 0.0122 168)); transition: background 180ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-nav-item:hover { background: var(--muted, oklch(0.9698 0.0027 106)); } .ds-nav-item-active { background: var(--sidebar-accent, oklch(0.9615 0.0227 163)); color: var(--sidebar-accent-foreground, oklch(0.4824 0.0916 163)); } .ds-nav-item-active::before { content: \"\"; position: absolute; left: -8px; top: 8px; bottom: 8px; width: 2px; border-radius: 9999px; background: currentColor; } .ds-nav-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; background: var(--sidebar-primary, oklch(0.4824 0.0916 163)); color: var(--sidebar-primary-foreground, #fff); font-size: 12px; font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Score de vérification",
@@ -288,7 +288,7 @@
       "refersTo": "score-arc",
       "description": "Composant signature : arc sauge, chiffre tabulaire, et jamais affiché sans les actions qui le font monter.",
       "html": "<div class=\"ds-score\"><svg class=\"ds-score-arc\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"var(--muted, oklch(0.9698 0.0027 106))\" stroke-width=\"6\"/><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"var(--primary, oklch(0.4824 0.0916 163))\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"327\" stroke-dashoffset=\"98\" transform=\"rotate(-90 60 60)\"/></svg><span class=\"ds-score-value\">70</span><span class=\"ds-score-label\">SUR 100</span></div>",
-      "css": ".ds-score { position: relative; width: 120px; height: 120px; display: grid; place-items: center; font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; } .ds-score-arc { position: absolute; inset: 0; } .ds-score-value { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--foreground, oklch(0.2178 0.0122 168)); line-height: 1; } .ds-score-label { position: absolute; bottom: 30px; font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--muted-foreground, oklch(0.5514 0.0138 168)); }"
+      "css": ".ds-score { position: relative; width: 120px; height: 120px; display: grid; place-items: center; font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; } .ds-score-arc { position: absolute; inset: 0; } .ds-score-value { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--foreground, oklch(0.2178 0.0122 168)); line-height: 1; } .ds-score-label { position: absolute; bottom: 30px; font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--muted-foreground, oklch(0.5514 0.0138 168)); }"
     },
     {
       "name": "Page du document",
@@ -296,7 +296,7 @@
       "refersTo": "document-page",
       "description": "Composant signature : la page du CV, opaque et blanche, identique en thème clair et sombre.",
       "html": "<div class=\"ds-doc\"><div class=\"ds-doc-name\">Camille Renard</div><div class=\"ds-doc-role\">Développeuse front-end</div><div class=\"ds-doc-rule\"></div><div class=\"ds-doc-line\"></div><div class=\"ds-doc-line ds-doc-line-short\"></div></div>",
-      "css": ".ds-doc { width: 210px; height: 297px; padding: 24px; border: 1px solid var(--document-border, oklch(0.8975 0 0)); border-radius: 8px; background: var(--document, #fff); color: var(--document-foreground, oklch(0.1788 0 0)); box-shadow: 0 2px 4px -1px hsl(168 18% 8% / 0.08); font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif; } .ds-doc-name { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; } .ds-doc-role { margin-top: 2px; font-size: 11px; color: oklch(0.5123 0 0); } .ds-doc-rule { margin: 12px 0; height: 1px; background: var(--document-border, oklch(0.8975 0 0)); } .ds-doc-line { height: 6px; border-radius: 3px; background: oklch(0.9231 0 0); margin-bottom: 6px; } .ds-doc-line-short { width: 60%; }"
+      "css": ".ds-doc { width: 210px; height: 297px; padding: 24px; border: 1px solid var(--document-border, oklch(0.8975 0 0)); border-radius: 8px; background: var(--document, #fff); color: var(--document-foreground, oklch(0.1788 0 0)); box-shadow: 0 2px 4px -1px hsl(168 18% 8% / 0.08); font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif; } .ds-doc-name { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; } .ds-doc-role { margin-top: 2px; font-size: 11px; color: oklch(0.5123 0 0); } .ds-doc-rule { margin: 12px 0; height: 1px; background: var(--document-border, oklch(0.8975 0 0)); } .ds-doc-line { height: 6px; border-radius: 3px; background: oklch(0.9231 0 0); margin-bottom: 6px; } .ds-doc-line-short { width: 60%; }"
     }
   ],
   "narrative": {
@@ -306,7 +306,7 @@
       "Fond blanc, chrome applicatif en blanc cassé, texte encre à peine désaturé vers le vert",
       "Une seule couleur d'action : sauge profonde, tenue sous 10 % de la surface",
       "Filet de 1 px avant toute ombre ; les cartes sont plates au repos",
-      "Instrument Sans partout, JetBrains Mono réservé aux micro-libellés",
+      "Plus Jakarta Sans partout, micro-libellés en capitales 11 px",
       "La page du CV n'est jamais thémée : elle reste blanche et opaque, en clair comme en sombre",
       "Chiffres tabulaires partout où une valeur peut changer sans que la ligne bouge"
     ],
@@ -333,7 +333,7 @@
       },
       {
         "name": "The Two Voices Rule",
-        "body": "Instrument Sans écrit tout ce qui se lit. JetBrains Mono ne sort qu'en capitales, à 11 px, sur des libellés de quelques mots. Une phrase en mono est une erreur.",
+        "body": "Plus Jakarta Sans écrit tout ce qui se lit. Le registre micro-libellé ne sort qu'en capitales, à 11 px, sur des libellés de quelques mots. Une phrase en capitales est une erreur.",
         "section": "typography"
       },
       {
@@ -373,7 +373,7 @@
       "Don't colorer une ombre. Toutes les ombres sont l'encre du système à faible opacité.",
       "Don't sortir les cinq teintes de statut de l'objet candidature, ni les réutiliser comme couleurs de graphique — les graphiques sont une rampe de sauge.",
       "Don't thémer, teinter ou inverser la page d'un CV.",
-      "Don't écrire une phrase en JetBrains Mono, ni l'employer au-dessus de 12 px.",
+      "Don't écrire une phrase en capitales espacées, ni employer ce registre au-dessus de 12 px.",
       "Don't ajouter d'ombre à une carte au repos, ni de seconde ombre pour « renforcer » la première.",
       "Don't signaler une erreur par la seule couleur : un message en texte accompagne toujours aria-invalid.",
       "Don't introduire un rayon hors des trois familles (10 / 12 / pilule, 16 px pour les conteneurs emboîtants).",

@@ -54,3 +54,6 @@ dist/
 
 # tanstack
 .tanstack
+# storybook
+storybook-static/
+*storybook.log

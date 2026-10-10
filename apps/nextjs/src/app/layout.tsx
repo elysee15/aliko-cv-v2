@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import { cn } from "@aliko/ui";
-import { ThemeProvider, ThemeToggle } from "@aliko/ui/theme";
+import { ThemeProvider } from "@aliko/ui/theme";
 import { Toaster } from "@aliko/ui/toast";
 
 import { env } from "~/env";
@@ -38,15 +38,9 @@ export const viewport: Viewport = {
   ],
 };
 
-const manrope = Manrope({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -56,15 +50,11 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       <body
         className={cn(
           "bg-background text-foreground min-h-screen font-sans antialiased",
-          manrope.variable,
-          jetbrainsMono.variable,
+          plusJakartaSans.variable,
         )}
       >
         <ThemeProvider>
           <TRPCReactProvider>{props.children}</TRPCReactProvider>
-          <div className="absolute right-4 bottom-4">
-            <ThemeToggle />
-          </div>
           <Toaster />
         </ThemeProvider>
       </body>

@@ -1,0 +1,46 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]:
+    - banner [ref=f5e3]:
+      - link "Aliko" [ref=f5e5] [cursor=pointer]:
+        - /url: /
+    - main [ref=f5e6]:
+      - generic [ref=f5e7]:
+        - generic [ref=f5e8]:
+          - navigation "Entrer dans Aliko" [ref=f5e9]:
+            - link "Connexion" [ref=f5e10] [cursor=pointer]:
+              - /url: /connexion
+            - link "Inscription" [ref=f5e11] [cursor=pointer]:
+              - /url: /inscription
+          - generic [ref=f5e12]:
+            - heading "Se connecter" [level=1] [ref=f5e13]
+            - paragraph [ref=f5e14]: Reprenez vos CV, vos lettres et vos candidatures là où vous les avez laissés.
+          - generic [ref=f5e15]:
+            - button "Continuer avec Google" [ref=f5e16]
+            - generic [ref=f5e17]: ou
+            - generic [ref=f5e19]:
+              - generic [ref=f5e20]:
+                - group [ref=f5e21]:
+                  - generic [ref=f5e22]: Adresse e-mail
+                  - textbox "Adresse e-mail" [ref=f5e23]:
+                    - /placeholder: vous@exemple.fr
+                - group [ref=f5e24]:
+                  - generic [ref=f5e25]:
+                    - generic [ref=f5e26]: Mot de passe
+                    - link "Mot de passe oublié ?" [ref=f5e27] [cursor=pointer]:
+                      - /url: /mot-de-passe-oublie
+                  - generic [ref=f5e28]:
+                    - textbox "Mot de passe" [ref=f5e29]
+                    - button "Afficher" [ref=f5e30]
+              - button "Se connecter" [ref=f5e31]
+        - paragraph [ref=f5e32]:
+          - text: En continuant, vous acceptez les
+          - link "conditions d’utilisation" [ref=f5e33] [cursor=pointer]:
+            - /url: /conditions
+          - text: et la
+          - link "politique de confidentialité" [ref=f5e34] [cursor=pointer]:
+            - /url: /confidentialite
+          - text: d’Aliko.
+  - button "Toggle theme" [ref=f5e36]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f5e43] [cursor=pointer]
+  - alert [ref=f5e47]
