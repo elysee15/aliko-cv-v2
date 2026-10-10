@@ -7,12 +7,7 @@
 
 `docs/CDC.md` est l'archive d'origine : point de départ, non contraignant. **En cas de conflit entre le CDC et le PRD, le PRD fait foi.**
 
-Quatre écarts assumés par rapport au CDC, que le lecteur du CDC doit connaître :
-
-- la direction visuelle « verre façon Apple » est abandonnée ; la charte de référence est `DESIGN.md` ;
-- le quota mensuel de vérifications d'offre est retiré, car la vérification ne coûte plus rien à produire ;
-- la mise en route de l'accueil compte trois étapes et non quatre, le lot « Mises à jour par message » étant hors v1 ;
-- le Studio est dans la v1 mais ne publie que pour soi.
+Les écarts avec le CDC (direction visuelle, quota de vérifications, accueil en trois étapes, Studio pour soi) sont portés par les lots concernés ci-dessous.
 
 ## Audience et problème
 
@@ -49,14 +44,12 @@ Les relecteurs professionnels (coachs carrière qui commentent le CV d'un candid
 | 03 | Complet — CV principal et versions | 01, 02 |
 | 04 | Complet — accueil guidé en 3 étapes, import LinkedIn | 03 |
 | 05 | Complet — candidatures, vérification d'offre | 02, 03 |
-| 06 | Complet — lettres et modèles de lettre | 02, 05, 09 (rendu PDF) |
-| 07 | **Restreint** — page publique en lecture seule sur identifiant généré | 02, 03, 09 (rendu PDF) |
+| 06 | Complet — lettres et modèles de lettre | 02, 03, 05 |
+| 07 | **Restreint** — page publique en lecture seule sur identifiant généré | 02, 03 |
 | 09 | Complet — Studio, publication pour soi | 01, 02, 03 |
 | 13 | **Partiel** — Compte et Mes données | 01, 02 |
 
 Le numéro de lot est celui du CDC ; les lots 08, 10, 11 et 12 n'existent pas dans la v1 et leurs numéros ne sont pas réattribués.
-
-**Jalon livrable.** Le parcours « créer un CV → l'exporter → suivre une candidature » forme un produit utilisable et conforme, sans attendre le Studio. Il couvre les lots 01 à 05 et la part des lots 06 et 07 qui n'a pas besoin d'un modèle personnalisé.
 
 ## Lot 01 — Coque applicative
 
@@ -100,6 +93,7 @@ Proposer deux offres, **Gratuit** et **Aliko Pro**, et garantir que toute limite
 ### Critères d'acceptation
 
 - L'écran de comparaison affiche côte à côte les deux offres avec, pour chaque limite de la matrice des droits, la valeur Gratuit et la valeur Pro, et un récapitulatif du prix toutes taxes comprises avant paiement.
+- L'écran de comparaison propose Aliko Pro en deux périodes de facturation côte à côte : 9 € par mois ou 79 € par an, toutes taxes comprises ; l'option annuelle affiche l'économie réalisée par rapport à douze mensualités (108 € contre 79 €, soit 29 € d'économie).
 - Après un paiement réussi, l'utilisateur voit un écran de bienvenue Pro et, sans se reconnecter, peut créer au-delà des plafonds gratuits.
 - Quand l'utilisateur atteint un plafond, l'écran affiche le plafond atteint, la raison, et deux sorties : passer à Pro ou « Plus tard ». Choisir « Plus tard » le ramène là où il était, sans perte.
 - Un compteur de ressources restantes (par exemple les lettres) affiche toujours le nombre réellement restant, calculé sur ce que l'utilisateur possède aujourd'hui : supprimer une lettre rend aussitôt un emplacement.
@@ -132,6 +126,10 @@ Faire du CV une source de contenu unique, dont on dérive des versions ciblées.
 - Après chaque modification, un indicateur affiche « Enregistré » ; si l'enregistrement échoue, l'indicateur le dit et propose de réessayer, sans que la saisie soit perdue.
 - La suppression d'une version demande une confirmation, puis affiche une confirmation avec « Annuler » ; l'annulation restitue la version telle qu'elle était.
 - L'éditeur affiche en direct, à côté du formulaire, l'aperçu du CV tel qu'il sera exporté.
+- Un utilisateur gratuit qui possède déjà un CV principal voit, en tentant d'en créer un second, le plafond atteint (`resume.create`), l'explication, et la sortie « Plus tard » ; Pro n'a pas de plafond.
+- Le contenu du CV est organisé en sections : l'utilisateur ajoute une section, la réordonne par glisser-déposer, et masque ou réaffiche chaque section individuellement ; une section masquée disparaît de l'aperçu et de l'export, mais son contenu est conservé.
+- L'utilisateur ajoute une photo de profil, la remplace ou la retire ; l'aperçu reflète le changement aussitôt, et un CV sans photo se met en page sans trou.
+- L'utilisateur exporte son CV et obtient un fichier PDF dont la mise en page correspond à celle de l'aperçu qu'il voyait, sans décalage de sections, de polices ni de sauts de page.
 - Un utilisateur gratuit qui possède déjà trois versions voit, en tentant d'en créer une quatrième, le plafond atteint avec sa sortie « Plus tard ».
 
 ## Lot 04 — Accueil guidé et import LinkedIn
@@ -183,7 +181,16 @@ Faire de la **candidature** l'objet central du produit : l'offre visée, la vers
 - **Deux vérifications d'un contenu inchangé donnent exactement le même score.**
 - Après correction d'une action, relancer la vérification affiche un score qui a augmenté du gain annoncé pour cette action.
 - Les actions proposées proviennent de règles lisibles ; l'écran ne présente jamais le score comme une évaluation par une personne ou une intelligence.
-- Pour une candidature dans tout autre statut que « À envoyer », ni le score ni les « 3 actions » ne s'affichent ; l'écran affiche à la place l'étape suivante : Relancer (envoyée depuis plus de sept jours sans réponse), Préparer l'entretien ou Répondre.
+- Pour une candidature dans tout autre statut que « À envoyer », ni le score ni les « 3 actions » ne s'affichent ; l'écran affiche à la place la prochaine action du tableau ci-dessous.
+- La prochaine action proposée dépend du statut :
+
+  | Statut | Prochaine action proposée |
+  |---|---|
+  | À envoyer | « Envoyer » |
+  | Envoyée | « Relancer » (proposée après plus de sept jours sans réponse) |
+  | Entretien | « Préparer l'entretien » |
+  | Offre | « Répondre » |
+  | Refus | aucune ; la candidature reste consultable |
 - Depuis la candidature, « Créer une version pour Acme » (le nom de l'entreprise étant celui de la candidature) crée une version liée et ouvre son éditeur ; « Écrire la lettre » ouvre la création d'une lettre liée à cette candidature.
 - Cinq statuts existent : À envoyer, Envoyée, Entretien, Offre, Refus. Le changement de statut est immédiat à l'écran, et la date de chaque changement apparaît dans la frise de suivi.
 - La vue liste est la vue par défaut ; la vue tableau regroupe les candidatures en colonnes par statut et permet de les déplacer d'une colonne à l'autre par glisser-déposer.
@@ -229,7 +236,7 @@ Offrir au candidat une page publique de son CV, accessible par un simple lien. L
 
 - En tant que candidat, j'obtiens un lien que je peux mettre dans une candidature ou dans une signature d'email.
 - En tant que candidat, je décide quand ma page est visible et quand elle ne l'est pas.
-- En tant que candidat, mes coordonnées ne sont jamais publiées sans que je l'aie voulu.
+- En tant que candidat, je sais que mon email et mon téléphone ne sont jamais publiés sur ma page.
 - En tant que visiteur, je lis le profil et je télécharge le CV en PDF.
 - En tant que candidat, je vois combien de fois ma page a été consultée.
 
@@ -238,7 +245,7 @@ Offrir au candidat une page publique de son CV, accessible par un simple lien. L
 - Chaque candidat dispose d'une adresse publique construite sur un identifiant **généré** ; il ne la choisit pas en v1.
 - La page est basée sur un CV principal que le candidat désigne ; elle reflète le contenu de ce CV.
 - Un interrupteur « Vitrine en ligne » met la page en ligne ou hors ligne. Hors ligne, l'adresse affiche une page « profil privé » : un état normal et non une erreur, sans contenu du CV.
-- **L'email et le téléphone sont masqués par défaut** : tant que le candidat ne les a pas affichés volontairement, aucun visiteur ne les voit, ni dans la page ni dans le PDF téléchargé.
+- **En v1, il n'existe aucun réglage de révélation des coordonnées.** L'email et le téléphone ne sont jamais servis sur la surface publique : ni dans la page, ni dans le PDF téléchargé depuis cette page. L'export que le candidat fait depuis son propre espace les contient normalement.
 - La page publique propose un bouton de téléchargement du CV en PDF, dont le rendu correspond à la page.
 - Le propriétaire voit un compteur de vues qui augmente quand la page est consultée.
 - La page publique est lisible sur mobile comme sur ordinateur, et accessible au clavier.
@@ -260,8 +267,10 @@ Donner aux créateurs de modèles un outil plein écran pour concevoir des **mod
 
 ### Critères d'acceptation
 
+- Un CV se compose avec un modèle que le candidat choisit depuis son CV, parmi les modèles disponibles ; trois modèles de base livrés avec le produit sont disponibles pour tous, Gratuit compris, ainsi que les modèles personnels de l'utilisateur.
+- Le candidat applique un modèle personnel à un CV existant : le CV se recompose avec les champs du modèle, sans perte de contenu.
 - Le Studio s'ouvre en plein écran, sur ordinateur seulement ; sur un petit écran, il explique qu'il n'est disponible que sur ordinateur et propose de retourner à l'application, sans afficher d'éditeur inutilisable.
-- L'écran affiche trois zones : à gauche un panneau pour ajouter des éléments et gérer les calques, au centre la page A4, à droite le panneau de style (disposition, espacement, taille, typographie, fond et bordure, données).
+- Le créateur compose la page A4 en ajoutant des blocs, les organise en calques, et règle pour chacun la disposition, l'espacement, la taille, la typographie, le fond, la bordure et les données auxquelles il est lié.
 - Un texte du modèle ne peut pas être saisi librement : l'utilisateur le relie à un champ du CV, et l'aperçu affiche la valeur de ce champ.
 - Une section répétée est un répéteur : elle s'affiche autant de fois que le CV contient d'éléments, et son nombre d'occurrences suit le CV quand celui-ci change.
 - Des styles globaux (couleur d'accent, polices, tailles, espacement) s'appliquent à tout le modèle d'un coup.
@@ -293,7 +302,7 @@ Réunir les réglages personnels et les obligations de confidentialité. La v1 c
 - La suppression du compte annonce, avant toute confirmation, ce qui est supprimé et ce qui est révoqué.
 - Le bouton de suppression reste inactif tant que l'utilisateur n'a pas saisi exactement l'adresse email de son compte ; une saisie différente laisse l'action impossible.
 - Après suppression, l'utilisateur est déconnecté, et la connexion avec cet email ne retrouve plus aucune donnée.
-- L'adresse publique de la vitrine du compte supprimé affiche un état « profil introuvable » et plus aucun contenu.
+- L'adresse publique d'un compte supprimé ne sert plus aucun contenu.
 
 ## Matrice des droits
 
@@ -343,7 +352,7 @@ Ce que la matrice ne contient pas, volontairement :
 
 ### Confidentialité
 
-- Les coordonnées (email, téléphone) sont masquées par défaut sur toute surface publique.
+- Les coordonnées (email, téléphone) ne sont jamais servies sur une surface publique ; l'export personnel du candidat les contient.
 - L'utilisateur peut exporter toutes ses données et supprimer son compte, depuis l'application, sans demander à personne.
 - Un bandeau de consentement aux cookies s'affiche à la première visite ; refuser est aussi simple qu'accepter, et le refus est respecté.
 - Les pages de confidentialité et de conditions d'utilisation sont accessibles depuis le pied de page et depuis l'inscription.
