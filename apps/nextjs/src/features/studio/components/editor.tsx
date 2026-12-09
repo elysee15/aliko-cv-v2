@@ -12,6 +12,7 @@ import type { SaveState } from "../hooks/use-template-doc";
 import { useEditor } from "../hooks/use-editor";
 import { Canvas } from "./canvas";
 import { LeftPanel } from "./left-panel";
+import { ReadabilityPanel } from "./readability-panel";
 import { StylePanel } from "./style-panel";
 
 export function Editor({ template }: { template: Template }) {
@@ -30,6 +31,7 @@ export function Editor({ template }: { template: Template }) {
         <NameInput name={doc.name} onCommit={editor.rename} />
         <SaveIndicator state={editor.saveState} onRetry={editor.retry} />
         <div className="ml-auto flex items-center gap-1">
+          <ReadabilityPanel report={editor.readability} />
           <Button
             variant="ghost"
             size="icon"

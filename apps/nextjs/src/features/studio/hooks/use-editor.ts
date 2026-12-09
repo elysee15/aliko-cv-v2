@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import type { BlockType, Template } from "@aliko/validators/studio";
@@ -8,8 +8,9 @@ import { toast } from "@aliko/ui/toast";
 
 import type { PreviewSet } from "../models/samples";
 import type { BlockPatch } from "../utils/tree";
-import { redo, undo } from "../utils/history";
 import { createBlock, templateCollection } from "../models/store";
+import { redo, undo } from "../utils/history";
+import { readabilityReport } from "../utils/readability";
 import {
   findBlock,
   findParent,
@@ -35,6 +36,7 @@ export function useEditor(template: Template) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [previewSet, setPreviewSet] = useState<PreviewSet>("sample");
   const selected = selectedId ? findBlock(doc.blocks, selectedId) : null;
+  const readability = useMemo(() => readabilityReport(doc), [doc]);
 
   const patchBlock = (id: string, patch: BlockPatch) =>
     change((d) => ({ ...d, blocks: updateBlock(d.blocks, id, patch) }));
@@ -119,6 +121,7 @@ export function useEditor(template: Template) {
     select: setSelectedId,
     previewSet,
     setPreviewSet,
+    readability,
     saveState,
     retry,
     canUndo,
