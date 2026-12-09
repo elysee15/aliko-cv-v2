@@ -16,7 +16,7 @@ import { TemplateSchema } from "@aliko/validators/studio";
 
 const BASE_PREFIX = "base-";
 
-function builder(prefix: string) {
+export function builder(prefix: string) {
   let n = 0;
   const id = () => `${prefix}${++n}`;
   const text = (field: string, style: BlockStyle = {}): Block => ({
@@ -45,14 +45,14 @@ function builder(prefix: string) {
   return { text, heading, repeat, box };
 }
 
-const item = (b: ReturnType<typeof builder>, title: string, sub: string) => [
+export const item = (b: ReturnType<typeof builder>, title: string, sub: string) => [
   b.text(title, { fontWeight: "600" }),
   b.text(sub, { color: "muted" }),
   b.text("period", { color: "muted", fontSize: 8 }),
   b.text("description", { marginBottom: 8 }),
 ];
 
-const pill = (b: ReturnType<typeof builder>) => [
+export const pill = (b: ReturnType<typeof builder>) => [
   b.text("name", { fontWeight: "500" }),
   b.text("level", { color: "muted" }),
 ];

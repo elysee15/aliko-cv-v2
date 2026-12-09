@@ -5,11 +5,12 @@ import { useLiveQuery } from "@tanstack/react-db";
 import type { Block, SavedBlock } from "@aliko/validators/studio";
 import { toast } from "@aliko/ui/toast";
 
+import { EXAMPLE_BLOCKS } from "../models/examples";
 import { savedBlockCollection } from "../models/store";
 
 const REFUSED = "le stockage de l’appareil a refusé l’enregistrement.";
 
-/** « Mes blocs » et les blocs partagés avec la communauté. */
+/** « Mes blocs » et les blocs partagés avec la communauté, exemples compris. */
 export function useBlockLibrary() {
   const { data } = useLiveQuery((q) =>
     q
@@ -69,10 +70,16 @@ export function useBlockLibrary() {
     }
   }
 
+  const shared = [
+    ...data.filter((b) => b.sharedAt !== undefined),
+    ...EXAMPLE_BLOCKS,
+  ];
+
   return {
     mine: data,
-    shared: data.filter((b) => b.sharedAt !== undefined),
-    find: (id: string) => data.find((b) => b.id === id),
+    shared,
+    find: (id: string) =>
+      [...data, ...EXAMPLE_BLOCKS].find((b) => b.id === id),
     save,
     remove,
     toggleShare,
