@@ -6,8 +6,10 @@ import { useRouter } from "next/navigation";
 import type { BlockType, Template } from "@aliko/validators/studio";
 import { toast } from "@aliko/ui/toast";
 
+import { useRights } from "~/features/entitlements";
 import type { PreviewSet } from "../models/samples";
 import type { BlockPatch } from "../utils/tree";
+import { tierOf } from "../models/catalog";
 import { createBlock, templateCollection } from "../models/store";
 import { redo, undo } from "../utils/history";
 import { readabilityReport } from "../utils/readability";
@@ -31,6 +33,7 @@ const isTyping = (target: EventTarget | null) =>
 /** Tout le travail de l'éditeur : sélection, opérations sur les blocs, raccourcis, publication. */
 export function useEditor(template: Template) {
   const router = useRouter();
+  const rights = useRights();
   const { doc, canUndo, canRedo, saveState, update, change, retry } =
     useTemplateDoc(template);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -49,6 +52,13 @@ export function useEditor(template: Template) {
   );
 
   function addBlock(type: BlockType) {
+    if (!rights.canUseTier(tierOf(type))) {
+      rights.limitReached(
+        "Bloc réservé à Pro",
+        "Ce bloc fait partie de l’offre Pro. Ton modèle reste tel quel.",
+      );
+      return;
+    }
     const block = createBlock(type);
     change((d) => {
       const sel = selectedId ? findBlock(d.blocks, selectedId) : null;

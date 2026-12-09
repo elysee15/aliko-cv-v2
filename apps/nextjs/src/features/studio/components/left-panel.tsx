@@ -27,6 +27,7 @@ import {
 
 import type { Block, BlockType } from "@aliko/validators/studio";
 import { cn } from "@aliko/ui";
+import { Badge } from "@aliko/ui/badge";
 
 import {
   bindingIssues,
@@ -34,6 +35,7 @@ import {
   COLLECTION_LABELS,
   fieldLabel,
 } from "../utils/fields";
+import { CATALOG } from "../models/catalog";
 import { isParent } from "../utils/tree";
 
 const ICONS: Record<BlockType, typeof Type> = {
@@ -43,13 +45,6 @@ const ICONS: Record<BlockType, typeof Type> = {
   container: Columns2,
   divider: Minus,
 };
-const CATALOG: BlockType[] = [
-  "text",
-  "heading",
-  "repeater",
-  "container",
-  "divider",
-];
 
 interface Row {
   block: Block;
@@ -119,7 +114,7 @@ export function LeftPanel(props: {
           <p className="mb-2 text-sm font-medium">Ajoute ton premier bloc</p>
         )}
         <ul className="grid grid-cols-2 gap-1.5">
-          {CATALOG.map((type) => {
+          {CATALOG.map(({ type, tier }) => {
             const Icon = ICONS[type];
             return (
               <li key={type}>
@@ -130,6 +125,14 @@ export function LeftPanel(props: {
                 >
                   <Icon className="text-muted-foreground size-3.5" />
                   {BLOCK_LABELS[type]}
+                  {tier === "pro" && (
+                    <Badge
+                      variant="outline"
+                      className="ml-auto px-1 py-0 text-[10px]"
+                    >
+                      Pro
+                    </Badge>
+                  )}
                 </button>
               </li>
             );

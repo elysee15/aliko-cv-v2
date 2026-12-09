@@ -42,6 +42,8 @@ export const ResumeSchema = z.object({
   education: z.array(EducationSchema).max(100).default([]),
   skills: z.array(SkillSchema).max(200).default([]),
   languages: z.array(LanguageSchema).max(50).default([]),
+  /** Le modèle avec lequel le CV se compose ; le contenu ne dépend jamais du modèle. */
+  templateId: z.string().max(64).optional(),
 });
 
 export type Resume = z.infer<typeof ResumeSchema>;

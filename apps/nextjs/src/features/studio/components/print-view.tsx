@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useResume } from "../hooks/use-resume";
 import { useTemplate } from "../hooks/use-template";
 import { renderTemplate } from "../utils/render";
+import { findBaseTemplate } from "../models/base-templates";
 import { isPreviewSet } from "../models/samples";
 import { StudioMessage } from "./studio-message";
 
@@ -13,7 +14,9 @@ export function PrintView(props: {
   templateId: string;
   set: string | undefined;
 }) {
-  const { template, ready } = useTemplate(props.templateId);
+  const personal = useTemplate(props.templateId);
+  const ready = personal.ready;
+  const template = personal.template ?? findBaseTemplate(props.templateId);
   const { resume } = useResume(isPreviewSet(props.set) ? props.set : "sample");
   const printable = ready && Boolean(template);
 

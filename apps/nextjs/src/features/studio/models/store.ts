@@ -41,6 +41,17 @@ export function newTemplate(): Template {
   });
 }
 
+/** Copie personnelle (brouillon) d'un modèle de base ou personnel. */
+export function copyTemplate(source: Template): Template {
+  return TemplateSchema.parse({
+    ...structuredClone(source),
+    id: crypto.randomUUID(),
+    name: `${source.name} (copie)`.slice(0, 80),
+    status: "draft",
+    updatedAt: Date.now(),
+  });
+}
+
 const uid = () => crypto.randomUUID().slice(0, 8);
 const text = (field: string): Block => ({
   id: uid(),
