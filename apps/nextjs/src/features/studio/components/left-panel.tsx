@@ -35,6 +35,8 @@ import {
   COLLECTION_LABELS,
   fieldLabel,
 } from "../utils/fields";
+import { PRO_PAUSED } from "~/features/entitlements";
+
 import { startDrag } from "../hooks/use-canvas-drop";
 import { CATALOG } from "../models/catalog";
 import { BlockLibrary } from "./block-library";
@@ -136,7 +138,7 @@ export function LeftPanel(props: {
                 >
                   <Icon className="text-muted-foreground size-3.5" />
                   {BLOCK_LABELS[type]}
-                  {tier === "pro" && (
+                  {tier === "pro" && !PRO_PAUSED && (
                     <Badge
                       variant="outline"
                       className="ml-auto px-1 py-0 text-[10px]"

@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@aliko/ui/dropdown-menu";
 
+import { PRO_PAUSED } from "~/features/entitlements";
 import { startDrag } from "../hooks/use-canvas-drop";
 import { isFree } from "../utils/gallery";
 
@@ -84,7 +85,7 @@ function LibraryRow(props: {
         className="flex min-w-0 flex-1 cursor-grab items-center gap-1.5 px-2 py-1.5 text-left font-medium active:cursor-grabbing"
       >
         <span className="truncate">{saved.name}</span>
-        {!isFree([saved.block]) && (
+        {!PRO_PAUSED && !isFree([saved.block]) && (
           <Badge variant="outline" className="ml-auto px-1 py-0 text-[10px]">
             Pro
           </Badge>

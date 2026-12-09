@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
 
+import { PRO_PAUSED } from "~/features/entitlements";
 import type { GallerySort, GalleryTab } from "../utils/gallery";
 import type { JobKey, StyleKey } from "@aliko/validators/studio";
 import { JOBS, STYLES } from "@aliko/validators/studio";
@@ -127,12 +128,14 @@ function Filters({ filters, setFilters, sort, setSort }: G) {
         checked={filters.robots}
         onChange={(robots) => setFilters({ ...filters, robots })}
       />
-      <Toggle
-        id="filter-free"
-        label="Gratuit"
-        checked={filters.free}
-        onChange={(free) => setFilters({ ...filters, free })}
-      />
+      {!PRO_PAUSED && (
+        <Toggle
+          id="filter-free"
+          label="Gratuit"
+          checked={filters.free}
+          onChange={(free) => setFilters({ ...filters, free })}
+        />
+      )}
       <Select value={sort} onValueChange={(v) => setSort(v as GallerySort)}>
         <SelectTrigger inputSize="sm" className="ml-auto w-36" aria-label="Trier">
           <SelectValue />
@@ -224,7 +227,7 @@ function GalleryCard(props: {
               <Star className="size-3.5" aria-hidden />
               {stats.average === null ? "Pas encore noté" : `${stats.average} (${stats.count})`}
             </span>
-            {!isFree(item.blocks) && (
+            {!PRO_PAUSED && !isFree(item.blocks) && (
               <Badge variant="outline" className="ml-auto px-1 py-0 text-[10px]">
                 Pro
               </Badge>
