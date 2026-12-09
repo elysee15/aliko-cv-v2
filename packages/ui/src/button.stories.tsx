@@ -34,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 /**
- * Un seul bouton plein par vue (DESIGN.md) : les autres restent `outline`,
+ * Un seul bouton plein par vue (CLAUDE.md, Design system) : les autres restent `outline`,
  * `ghost` ou `link`.
  */
 export const Variants: Story = {

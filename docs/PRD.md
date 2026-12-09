@@ -55,7 +55,7 @@ Le numéro de lot est celui du CDC ; les lots 08, 10, 11 et 12 n'existent pas da
 
 ### Objectif
 
-Donner à tout le produit un cadre commun : navigation, thème, états globaux. Chaque écran des autres lots s'y insère sans réinventer ces mécanismes. La direction visuelle est celle de `DESIGN.md` : papier blanc, filets fins, cartes à plat. La direction « verre façon Apple » du CDC est abandonnée, pas atténuée.
+Donner à tout le produit un cadre commun : navigation, thème, états globaux. Chaque écran des autres lots s'y insère sans réinventer ces mécanismes. La direction visuelle est celle des jetons de `tooling/tailwind/theme.css` : papier blanc, filets fins, cartes à plat. La direction « verre façon Apple » du CDC est abandonnée, pas atténuée.
 
 ### User stories
 

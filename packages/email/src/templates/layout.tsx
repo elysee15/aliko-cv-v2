@@ -15,7 +15,7 @@ import { color, fontStack, monoStack } from "../theme";
 
 /**
  * La table de travail, en courrier : papier blanc, un filet d'1px, rien qui
- * brille. Le bouton sauge est le seul aplat coloré de la page.
+ * brille. Le bouton vert est le seul aplat coloré de la page.
  */
 export function EmailLayout(props: {
   preview: string;
@@ -94,7 +94,7 @@ export function EmailLayout(props: {
               cette adresse sur{" "}
               <Link
                 href="https://aliko.app"
-                style={{ color: color.sauge, textDecoration: "underline" }}
+                style={{ color: color.green, textDecoration: "underline" }}
               >
                 Aliko
               </Link>
@@ -148,8 +148,8 @@ export function EmailButton(props: { href: string; children: ReactNode }) {
         style={{
           display: "inline-block",
           padding: "12px 20px",
-          backgroundColor: color.sauge,
-          color: color.onSauge,
+          backgroundColor: color.green,
+          color: color.onGreen,
           fontSize: "14px",
           fontWeight: 500,
           lineHeight: 1.2,
@@ -181,7 +181,7 @@ export function EmailFallbackLink(props: { href: string }) {
       Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :{" "}
       <Link
         href={props.href}
-        style={{ color: color.sauge, textDecoration: "underline" }}
+        style={{ color: color.green, textDecoration: "underline" }}
       >
         {props.href}
       </Link>

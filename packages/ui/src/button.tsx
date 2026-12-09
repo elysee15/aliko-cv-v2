@@ -13,7 +13,8 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs",
+          // Each state is the same green one step darker; disabled drops to neutral (not translucent green).
+          "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active shadow-xs disabled:not-data-loading:bg-muted disabled:not-data-loading:text-muted-foreground disabled:not-data-loading:opacity-100 disabled:not-data-loading:shadow-none",
         destructive:
           "bg-destructive hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60 text-white shadow-xs",
         outline:
@@ -38,7 +39,7 @@ export const buttonVariants = cva(
   },
 );
 
-/** Sober easing — no overshoot, no elastic. See DESIGN.md. */
+/** Sober easing — no overshoot, no elastic. */
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const PRESS_TRANSITION = { duration: 0.12, ease: EASE_OUT };

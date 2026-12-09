@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** Le logotype : un carré encre, un point sauge. Le stylo, en tout petit. */
+/** Le logotype : un carré encre, un point vert. Le stylo, en tout petit. */
 export function AlikoMark({ className }: { className?: string }) {
   return (
     <svg
