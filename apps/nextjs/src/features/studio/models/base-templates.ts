@@ -6,7 +6,7 @@ import type {
   StyleKey,
   Template,
 } from "@aliko/validators/studio";
-import { TemplateSchema } from "@aliko/validators/studio";
+import { REPEATER_DEFAULTS, TemplateSchema } from "@aliko/validators/studio";
 
 /**
  * Les trois modèles de base livrés avec le produit, pour tous : jamais éditables, seulement dupliqués.
@@ -35,7 +35,14 @@ export function builder(prefix: string) {
     collection: CollectionKey,
     children: Block[],
     style: BlockStyle = {},
-  ): Block => ({ id: id(), type: "repeater", collection, style, children });
+    ): Block => ({
+    id: id(),
+    type: "repeater",
+    collection,
+    style,
+    children,
+    ...REPEATER_DEFAULTS,
+  });
   const box = (children: Block[], style: BlockStyle = {}): Block => ({
     id: id(),
     type: "container",

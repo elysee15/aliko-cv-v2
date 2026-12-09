@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Block } from "@aliko/validators/studio";
+import { REPEATER_DEFAULTS } from "@aliko/validators/studio";
 
 import { bindingIssues, fieldsFor, itemFieldValue } from "./fields";
 
@@ -11,6 +12,7 @@ const blocks: Block[] = [
     id: "rep",
     type: "repeater",
     collection: "experiences",
+    ...REPEATER_DEFAULTS,
     style: {},
     children: [
       { id: "role", type: "text", field: "role", style: {} },

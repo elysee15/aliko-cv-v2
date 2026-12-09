@@ -107,10 +107,30 @@ export interface ContainerBlock extends BlockBase {
   type: "container";
   children: Block[];
 }
+/** Ce que fait un répéteur quand ses entrées dépassent la page. */
+export const RepeaterOverflowSchema = z.discriminatedUnion("mode", [
+  z.object({ mode: z.literal("flow") }),
+  z.object({ mode: z.literal("shrink") }),
+  z.object({ mode: z.literal("cut"), max: z.number().int().min(1).max(100) }),
+]);
+export type RepeaterOverflow = z.infer<typeof RepeaterOverflowSchema>;
+export const REPEATER_ORDERS = ["cv", "recent"] as const;
+export type RepeaterOrder = (typeof REPEATER_ORDERS)[number];
+
+/** Réglages d'un répéteur neuf, identiques aux défauts du schéma. */
+export const REPEATER_DEFAULTS: Pick<
+  RepeaterBlock,
+  "order" | "overflow" | "hideEmpty"
+> = { order: "cv", overflow: { mode: "flow" }, hideEmpty: true };
+
 export interface RepeaterBlock extends BlockBase {
   type: "repeater";
   collection: CollectionKey;
   children: Block[];
+  order: RepeaterOrder;
+  overflow: RepeaterOverflow;
+  /** Collection vide dans le CV : la section (et son titre) disparaît à l'export. */
+  hideEmpty: boolean;
 }
 export type Block =
   | TextBlock
@@ -141,9 +161,15 @@ export const BlockSchema: z.ZodType<Block> = z.lazy(() =>
       style,
       collection: CollectionKey,
       children: z.array(BlockSchema).max(200),
+      order: z.enum(REPEATER_ORDERS).default("cv"),
+      overflow: RepeaterOverflowSchema.default({ mode: "flow" }),
+      hideEmpty: z.boolean().default(true),
     }),
   ]),
 ) as z.ZodType<Block>;
+
+export const PAGE_SIZES = ["a4", "letter"] as const;
+export type PageSize = (typeof PAGE_SIZES)[number];
 
 export const TemplateGlobalsSchema = z.object({
   /** Hex, pas un token : c'est un choix du créateur, imprimé tel quel dans le CV. */
@@ -157,6 +183,7 @@ export const TemplateGlobalsSchema = z.object({
   baseSize: z.number().min(7).max(14).default(10),
   /** Multiplicateur appliqué à tous les espacements. */
   spacing: z.number().min(0.5).max(2).default(1),
+  pageSize: z.enum(PAGE_SIZES).default("a4"),
 });
 export type TemplateGlobals = z.infer<typeof TemplateGlobalsSchema>;
 

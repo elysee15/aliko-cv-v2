@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import type { Block, CollectionKey } from "@aliko/validators/studio";
-import { TemplateGlobalsSchema } from "@aliko/validators/studio";
+import {
+  REPEATER_DEFAULTS,
+  TemplateGlobalsSchema,
+} from "@aliko/validators/studio";
 
 import { readabilityReport } from "./readability";
 
@@ -18,6 +21,7 @@ const section = (collection: CollectionKey, field: string): Block[] => [
     id: `r-${collection}`,
     type: "repeater",
     collection,
+    ...REPEATER_DEFAULTS,
     style: {},
     children: [text(`t-${collection}`, field)],
   },

@@ -3,6 +3,7 @@ import type {
   BlockStyle,
   CollectionKey,
   ParentBlock,
+  RepeaterBlock,
 } from "@aliko/validators/studio";
 
 /** Ce qu'un réglage peut changer sur un bloc ; jamais son id, son type ni ses enfants. */
@@ -10,6 +11,9 @@ export interface BlockPatch {
   style?: BlockStyle;
   field?: string;
   collection?: CollectionKey;
+  order?: RepeaterBlock["order"];
+  overflow?: RepeaterBlock["overflow"];
+  hideEmpty?: boolean;
 }
 
 /** Opérations immuables sur l'arbre de blocs d'un modèle. */

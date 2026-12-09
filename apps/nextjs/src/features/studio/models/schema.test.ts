@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { ResumeSchema, TemplateSchema } from "@aliko/validators/studio";
+import {
+  RepeaterOverflowSchema,
+  ResumeSchema,
+  TemplateSchema,
+} from "@aliko/validators/studio";
 
 describe("ResumeSchema", () => {
   it("accepts a minimal resume and fills empty collections", () => {
@@ -54,5 +58,32 @@ describe("TemplateSchema", () => {
       blocks: [{ id: "x", type: "text", content: "Bonjour", style: {} }],
     });
     expect(result.success).toBe(false);
+  });
+
+  it("parses a legacy template with defaults", () => {
+    const t = TemplateSchema.parse({
+      id: "t",
+      name: "n",
+      status: "draft",
+      updatedAt: 0,
+      blocks: [
+        { type: "repeater", id: "r", collection: "experiences", children: [] },
+      ],
+    });
+    expect(t.globals.pageSize).toBe("a4");
+    const block = t.blocks[0];
+    if (block?.type !== "repeater") throw new Error("repeater expected");
+    expect(block.order).toBe("cv");
+    expect(block.overflow).toEqual({ mode: "flow" });
+    expect(block.hideEmpty).toBe(true);
+  });
+
+  it("rejects a cut overflow without a positive max", () => {
+    expect(
+      RepeaterOverflowSchema.safeParse({ mode: "cut", max: 0 }).success,
+    ).toBe(false);
+    expect(RepeaterOverflowSchema.safeParse({ mode: "cut", max: 3 }).success).toBe(
+      true,
+    );
   });
 });

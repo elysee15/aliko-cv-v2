@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import type { Block, Review } from "@aliko/validators/studio";
-import { TemplateGlobalsSchema } from "@aliko/validators/studio";
+import {
+  REPEATER_DEFAULTS,
+  TemplateGlobalsSchema,
+} from "@aliko/validators/studio";
 
 import type { GalleryItem } from "./gallery";
 import { BASE_TEMPLATES } from "../models/base-templates";
@@ -69,7 +72,12 @@ describe("ratingStats", () => {
 describe("isFree", () => {
   it("is false as soon as a Pro block sits anywhere in the tree", () => {
     expect(isFree([name])).toBe(true);
-    expect(isFree([{ ...columns, type: "repeater", collection: "skills" }])).toBe(
+    expect(isFree([{
+          ...columns,
+          ...REPEATER_DEFAULTS,
+          type: "repeater",
+          collection: "skills",
+        }])).toBe(
       true,
     );
     expect(isFree([columns])).toBe(false);

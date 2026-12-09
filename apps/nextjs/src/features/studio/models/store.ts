@@ -7,6 +7,7 @@ import type { Block, BlockType, Template } from "@aliko/validators/studio";
 import {
   BookmarkSchema,
   CommunityTemplateSchema,
+  REPEATER_DEFAULTS,
   ReportSchema,
   ResumeSchema,
   ReviewSchema,
@@ -144,6 +145,7 @@ export function createBlock(type: BlockType): Block {
         type,
         collection: "experiences",
         style: {},
+        ...REPEATER_DEFAULTS,
         children: [
           { ...text("role"), style: { fontWeight: "600" } },
           { ...text("company"), style: { color: "muted" } },
