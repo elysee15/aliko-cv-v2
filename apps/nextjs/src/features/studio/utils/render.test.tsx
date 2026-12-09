@@ -72,12 +72,16 @@ describe("renderTemplate", () => {
     const out = renderToStaticMarkup(
       renderTemplate(recent, resume, { mode: "print" }),
     );
-    expect(out.indexOf("Cheffe de projet")).toBeLessThan(out.indexOf("Analyste"));
+    expect(out.indexOf("Cheffe de projet")).toBeLessThan(
+      out.indexOf("Analyste"),
+    );
   });
 
   it("cuts after max entries", () => {
     const cut = withRepeater({ overflow: { mode: "cut", max: 1 } });
-    const out = renderToStaticMarkup(renderTemplate(cut, resume, { mode: "print" }));
+    const out = renderToStaticMarkup(
+      renderTemplate(cut, resume, { mode: "print" }),
+    );
     expect(out.match(/data-block-id="role"/g)).toHaveLength(1);
   });
 
@@ -101,7 +105,10 @@ describe("renderTemplate", () => {
   });
 
   it("uses US Letter size", () => {
-    const letter = { ...template, globals: { ...template.globals, pageSize: "letter" as const } };
+    const letter = {
+      ...template,
+      globals: { ...template.globals, pageSize: "letter" as const },
+    };
     const out = renderToStaticMarkup(
       renderTemplate(letter, resume, { mode: "print" }),
     );
@@ -113,6 +120,27 @@ describe("renderTemplate", () => {
     expect(html("edit").match(/data-generated/g)).toHaveLength(1);
     expect(html("print")).not.toContain("data-generated");
     expect(html("print")).toContain('data-entry="1"');
+  });
+
+  it("marks nested blocks of repeated entries as generated", () => {
+    const nested = withRepeater({
+      children: [
+        {
+          id: "box",
+          type: "container",
+          style: {},
+          children: [{ id: "deep", type: "text", field: "role", style: {} }],
+        },
+      ],
+    });
+    const out = renderToStaticMarkup(
+      renderTemplate(nested, resume, { mode: "edit" }),
+    );
+    expect(
+      out.match(
+        /data-generated=""[^>]*data-block-id="deep"|data-block-id="deep"[^>]*data-generated/g,
+      ),
+    ).toHaveLength(1);
   });
 });
 

@@ -25,7 +25,10 @@ export function builder(prefix: string) {
     field,
     style,
   });
-  const heading = (collection: CollectionKey, style: BlockStyle = {}): Block => ({
+  const heading = (
+    collection: CollectionKey,
+    style: BlockStyle = {},
+  ): Block => ({
     id: id(),
     type: "heading",
     collection,
@@ -35,7 +38,7 @@ export function builder(prefix: string) {
     collection: CollectionKey,
     children: Block[],
     style: BlockStyle = {},
-    ): Block => ({
+  ): Block => ({
     id: id(),
     type: "repeater",
     collection,
@@ -52,7 +55,11 @@ export function builder(prefix: string) {
   return { text, heading, repeat, box };
 }
 
-export const item = (b: ReturnType<typeof builder>, title: string, sub: string) => [
+export const item = (
+  b: ReturnType<typeof builder>,
+  title: string,
+  sub: string,
+) => [
   b.text(title, { fontWeight: "600" }),
   b.text(sub, { color: "muted" }),
   b.text("period", { color: "muted", fontSize: 8 }),
@@ -67,16 +74,32 @@ export const pill = (b: ReturnType<typeof builder>) => [
 function classic(): Block[] {
   const b = builder("c");
   return [
-    b.text("basics.fullName", { fontSize: 22, fontWeight: "700", font: "heading" }),
+    b.text("basics.fullName", {
+      fontSize: 22,
+      fontWeight: "700",
+      font: "heading",
+    }),
     b.text("basics.title", { color: "accent", marginBottom: 4 }),
     b.box(
-      [b.text("basics.email"), b.text("basics.phone"), b.text("basics.location")],
+      [
+        b.text("basics.email"),
+        b.text("basics.phone"),
+        b.text("basics.location"),
+      ],
       { direction: "row", gap: 12, color: "muted", marginBottom: 12 },
     ),
     b.text("basics.summary", { marginBottom: 12 }),
-    b.heading("experiences", { uppercase: true, border: "bottom", marginBottom: 6 }),
+    b.heading("experiences", {
+      uppercase: true,
+      border: "bottom",
+      marginBottom: 6,
+    }),
     b.repeat("experiences", item(b, "role", "company")),
-    b.heading("education", { uppercase: true, border: "bottom", marginBottom: 6 }),
+    b.heading("education", {
+      uppercase: true,
+      border: "bottom",
+      marginBottom: 6,
+    }),
     b.repeat("education", item(b, "degree", "school")),
     b.heading("skills", { uppercase: true, border: "bottom", marginBottom: 6 }),
     b.repeat("skills", pill(b), { direction: "row", gap: 6 }),
@@ -95,9 +118,17 @@ function twoColumns(): Block[] {
             b.text("basics.email"),
             b.text("basics.phone"),
             b.text("basics.location", { marginBottom: 12 }),
-            b.heading("skills", { uppercase: true, fontSize: 8, marginBottom: 4 }),
+            b.heading("skills", {
+              uppercase: true,
+              fontSize: 8,
+              marginBottom: 4,
+            }),
             b.repeat("skills", pill(b)),
-            b.heading("languages", { uppercase: true, fontSize: 8, marginBottom: 4 }),
+            b.heading("languages", {
+              uppercase: true,
+              fontSize: 8,
+              marginBottom: 4,
+            }),
             b.repeat("languages", pill(b)),
           ],
           { width: "1/3", background: "muted", paddingX: 12, paddingY: 12 },
@@ -105,9 +136,17 @@ function twoColumns(): Block[] {
         b.box(
           [
             b.text("basics.summary", { marginBottom: 12 }),
-            b.heading("experiences", { color: "accent", fontWeight: "600", marginBottom: 6 }),
+            b.heading("experiences", {
+              color: "accent",
+              fontWeight: "600",
+              marginBottom: 6,
+            }),
             b.repeat("experiences", item(b, "role", "company")),
-            b.heading("education", { color: "accent", fontWeight: "600", marginBottom: 6 }),
+            b.heading("education", {
+              color: "accent",
+              fontWeight: "600",
+              marginBottom: 6,
+            }),
             b.repeat("education", item(b, "degree", "school")),
           ],
           { width: "2/3" },
@@ -121,11 +160,27 @@ function twoColumns(): Block[] {
 function compact(): Block[] {
   const b = builder("k");
   return [
-    b.text("basics.fullName", { fontSize: 16, fontWeight: "700", textAlign: "center" }),
-    b.text("basics.title", { textAlign: "center", color: "muted", marginBottom: 8 }),
-    b.heading("experiences", { fontWeight: "600", border: "bottom", marginBottom: 4 }),
+    b.text("basics.fullName", {
+      fontSize: 16,
+      fontWeight: "700",
+      textAlign: "center",
+    }),
+    b.text("basics.title", {
+      textAlign: "center",
+      color: "muted",
+      marginBottom: 8,
+    }),
+    b.heading("experiences", {
+      fontWeight: "600",
+      border: "bottom",
+      marginBottom: 4,
+    }),
     b.repeat("experiences", item(b, "role", "company")),
-    b.heading("education", { fontWeight: "600", border: "bottom", marginBottom: 4 }),
+    b.heading("education", {
+      fontWeight: "600",
+      border: "bottom",
+      marginBottom: 4,
+    }),
     b.repeat("education", item(b, "degree", "school")),
   ];
 }

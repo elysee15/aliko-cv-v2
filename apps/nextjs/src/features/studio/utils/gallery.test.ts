@@ -72,14 +72,16 @@ describe("ratingStats", () => {
 describe("isFree", () => {
   it("is false as soon as a Pro block sits anywhere in the tree", () => {
     expect(isFree([name])).toBe(true);
-    expect(isFree([{
+    expect(
+      isFree([
+        {
           ...columns,
           ...REPEATER_DEFAULTS,
           type: "repeater",
           collection: "skills",
-        }])).toBe(
-      true,
-    );
+        },
+      ]),
+    ).toBe(true);
     expect(isFree([columns])).toBe(false);
   });
 });

@@ -7,9 +7,21 @@ import type {
 /** Formats de page imprimables ; les mm sont la vérité, les chaînes servent au CSS. */
 export const PAGE: Record<
   PageSize,
-  { width: string; height: string; widthMm: number; heightMm: number; label: string }
+  {
+    width: string;
+    height: string;
+    widthMm: number;
+    heightMm: number;
+    label: string;
+  }
 > = {
-  a4: { width: "210mm", height: "297mm", widthMm: 210, heightMm: 297, label: "A4" },
+  a4: {
+    width: "210mm",
+    height: "297mm",
+    widthMm: 210,
+    heightMm: 297,
+    label: "A4",
+  },
   letter: {
     width: "215.9mm",
     height: "279.4mm",
@@ -26,10 +38,13 @@ export const PAGE_PADDING = `${PAGE_PADDING_MM}mm`;
 export const pageCount = (contentPx: number, windowPx: number): number =>
   Math.max(1, Math.ceil((contentPx - 0.5) / windowPx));
 
-const ONGOING = /auj|présent|aujourd/i;
+const ONGOING = /auj|présent/i;
 
 /** Mois absolu d'une date libre (« 2021 », « 03/2019 ») ; null si illisible. */
-function dateKey(value: string | undefined, emptyIsOngoing: boolean): number | null {
+function dateKey(
+  value: string | undefined,
+  emptyIsOngoing: boolean,
+): number | null {
   const text = (value ?? "").trim();
   if (text === "") return emptyIsOngoing ? Infinity : null;
   if (ONGOING.test(text)) return Infinity;

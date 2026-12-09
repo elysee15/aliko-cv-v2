@@ -129,6 +129,8 @@ interface Ctx {
   mode: RenderMode;
   /** Collections vides masquées à l'export (répéteur « si vide : masquer »). */
   hidden: Set<CollectionKey>;
+  /** Dans une copie répétée (élément de rang > 0), à toute profondeur. */
+  generated?: boolean;
 }
 
 const placeholder: CSSProperties = {
@@ -152,7 +154,7 @@ function renderBlock(
     "data-block-type": block.type,
     "data-entry": entry,
     // Les copies répétées ne se règlent pas une à une : le canevas les distingue.
-    "data-generated": edit && entry !== undefined && entry > 0 ? "" : undefined,
+    "data-generated": edit && ctx.generated ? "" : undefined,
     // Sur le canevas, un bloc se déplace en le glissant (géré par le canevas).
     draggable: edit || undefined,
     style,
@@ -240,7 +242,10 @@ function renderRepeater(
   // « Réduire l'espacement » : tous les espacements du répéteur divisés par deux.
   const inner =
     block.overflow.mode === "shrink"
-      ? { ...ctx, globals: { ...ctx.globals, spacing: ctx.globals.spacing * 0.5 } }
+      ? {
+          ...ctx,
+          globals: { ...ctx.globals, spacing: ctx.globals.spacing * 0.5 },
+        }
       : ctx;
   const items = limitEntries(orderEntries(all, block.order), block.overflow);
   return (
@@ -253,7 +258,12 @@ function renderRepeater(
       {items.map((value, i) => (
         // Un élément du répéteur = un groupe ; ses enfants se répètent dedans.
         <div key={i} style={{ display: "contents" }}>
-          {renderList(block.children, inner, { collection: block.collection, value }, i)}
+          {renderList(
+            block.children,
+            i > 0 ? { ...inner, generated: true } : inner,
+            { collection: block.collection, value },
+            i,
+          )}
         </div>
       ))}
     </div>
@@ -271,11 +281,18 @@ const renderList = (
   ));
 
 /** Collections dont un répéteur « si vide : masquer » n'a rien à montrer. */
-function hiddenCollections(blocks: Block[], resume: Resume): Set<CollectionKey> {
+function hiddenCollections(
+  blocks: Block[],
+  resume: Resume,
+): Set<CollectionKey> {
   const hidden = new Set<CollectionKey>();
   const visit = (list: Block[]) => {
     for (const b of list) {
-      if (b.type === "repeater" && b.hideEmpty && resume[b.collection].length === 0)
+      if (
+        b.type === "repeater" &&
+        b.hideEmpty &&
+        resume[b.collection].length === 0
+      )
         hidden.add(b.collection);
       if ("children" in b) visit(b.children);
     }

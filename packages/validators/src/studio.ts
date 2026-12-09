@@ -147,7 +147,12 @@ const style = BlockStyleSchema.default({});
 export const BlockSchema: z.ZodType<Block> = z.lazy(() =>
   z.discriminatedUnion("type", [
     z.object({ type: z.literal("text"), id, style, field: z.string().max(64) }),
-    z.object({ type: z.literal("heading"), id, style, collection: CollectionKey }),
+    z.object({
+      type: z.literal("heading"),
+      id,
+      style,
+      collection: CollectionKey,
+    }),
     z.object({ type: z.literal("divider"), id, style }),
     z.object({
       type: z.literal("container"),

@@ -82,8 +82,8 @@ describe("TemplateSchema", () => {
     expect(
       RepeaterOverflowSchema.safeParse({ mode: "cut", max: 0 }).success,
     ).toBe(false);
-    expect(RepeaterOverflowSchema.safeParse({ mode: "cut", max: 3 }).success).toBe(
-      true,
-    );
+    expect(
+      RepeaterOverflowSchema.safeParse({ mode: "cut", max: 3 }).success,
+    ).toBe(true);
   });
 });

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Block } from "@aliko/validators/studio";
 import { REPEATER_DEFAULTS } from "@aliko/validators/studio";
 
-import { bindingIssues, fieldsFor, itemFieldValue } from "./fields";
+import { bindingIssues, blockName, fieldsFor, itemFieldValue } from "./fields";
 
 const blocks: Block[] = [
   { id: "name", type: "text", field: "basics.fullName", style: {} },
@@ -53,5 +53,15 @@ describe("field bindings", () => {
         "period",
       ),
     ).toBe("2015 – 2018");
+  });
+
+  it("names a block after what it shows", () => {
+    const [name, loose, rep] = blocks as [Block, Block, Block];
+    expect(blockName(rep)).toBe("Expérience professionnelle");
+    expect(blockName(name)).toBe("Nom complet");
+    expect(blockName(loose)).toBe("Texte");
+    expect(blockName({ id: "d", type: "divider", style: {} })).toBe(
+      "Séparateur",
+    );
   });
 });

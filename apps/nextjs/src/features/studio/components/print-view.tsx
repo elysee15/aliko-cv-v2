@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 
-import { useResume } from "../hooks/use-resume";
 import { useAnyTemplate } from "../hooks/use-any-template";
+import { useResume } from "../hooks/use-resume";
+import { isPreviewSet } from "../models/samples";
 import { PAGE_PADDING } from "../utils/page";
 import { renderContent } from "../utils/render";
-import { isPreviewSet } from "../models/samples";
 import { StudioMessage } from "./studio-message";
 
 /**

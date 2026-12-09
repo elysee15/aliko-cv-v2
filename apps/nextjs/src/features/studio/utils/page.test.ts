@@ -15,7 +15,11 @@ describe("pageCount", () => {
 
 describe("orderEntries", () => {
   it("puts ongoing entries first, then the most recent end date", () => {
-    const items = [{ endDate: "2018" }, { endDate: "" }, { endDate: "03/2021" }];
+    const items = [
+      { endDate: "2018" },
+      { endDate: "" },
+      { endDate: "03/2021" },
+    ];
     expect(orderEntries(items, "recent").map((i) => i.endDate)).toEqual([
       "",
       "03/2021",
@@ -35,7 +39,11 @@ describe("orderEntries", () => {
   });
 
   it("treats « auj. » and « Aujourd’hui » as ongoing", () => {
-    const items = [{ endDate: "2020" }, { endDate: "Aujourd’hui" }, { endDate: "auj." }];
+    const items = [
+      { endDate: "2020" },
+      { endDate: "Aujourd’hui" },
+      { endDate: "auj." },
+    ];
     expect(orderEntries(items, "recent").map((i) => i.endDate)).toEqual([
       "Aujourd’hui",
       "auj.",
@@ -70,7 +78,9 @@ describe("limitEntries", () => {
   });
 
   it("cut clamps to the entry count", () => {
-    expect(limitEntries([1, 2, 3], { mode: "cut", max: 10 })).toEqual([1, 2, 3]);
+    expect(limitEntries([1, 2, 3], { mode: "cut", max: 10 })).toEqual([
+      1, 2, 3,
+    ]);
   });
 
   it("keeps every entry otherwise", () => {
