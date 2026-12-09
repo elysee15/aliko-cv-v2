@@ -33,7 +33,7 @@ export const Toaster = ({ ...props }: ToasterProps) => {
           title: "text-sm font-medium leading-snug tracking-normal",
           description: "!text-muted-foreground mt-1 text-sm leading-normal",
           icon: "mt-px size-4 shrink-0",
-          /** La sauge ne salue que la réussite — jamais une surface. */
+          /** Le vert ne salue que la réussite — jamais une surface. */
           success: "[&_[data-icon]]:text-primary",
           error:
             "border-destructive/25 bg-destructive/5 [&_[data-icon]]:text-destructive [&_[data-title]]:text-destructive",

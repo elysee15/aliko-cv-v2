@@ -14,7 +14,7 @@ export interface NavItem {
   href: string;
   label: string;
   icon: LucideIcon;
-  /** Nombre d'actions à faire, affiché en pastille sauge. */
+  /** Nombre d'actions à faire, affiché en pastille verte. */
   badge?: number;
 }
 

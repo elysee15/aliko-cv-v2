@@ -1,68 +1,71 @@
 :root {
   /* Ground & ink */
   --background: oklch(1 0 0);
-  --foreground: oklch(0.2178 0.0122 168);
+  --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2178 0.0122 168);
+  --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2178 0.0122 168);
+  --popover-foreground: oklch(0.145 0 0);
 
-  /* Sauge — the single voice */
-  --primary: oklch(0.4824 0.0916 163);
-  --primary-foreground: oklch(0.9911 0.0043 163);
+  /* Flat green — the single voice */
+  --primary: oklch(0.527 0.154 150);
+  --primary-foreground: oklch(1 0 0);
+  /* Every state is the same green one step darker. */
+  --primary-hover: oklch(0.448 0.119 151);
+  --primary-active: oklch(0.393 0.095 153);
 
-  --secondary: oklch(0.9686 0.0064 163);
-  --secondary-foreground: oklch(0.3565 0.0432 163);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
 
-  --muted: oklch(0.9698 0.0027 106);
-  --muted-foreground: oklch(0.5514 0.0138 168);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
 
-  --accent: oklch(0.9686 0.0064 163);
-  --accent-foreground: oklch(0.4824 0.0916 163);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.145 0 0);
 
   --destructive: oklch(0.5278 0.154 25.37);
   --destructive-foreground: oklch(1 0 0);
 
   /* Hairlines */
-  --border: oklch(0.9189 0.0035 106);
-  --input: oklch(0.9189 0.0035 106);
-  --ring: oklch(0.4824 0.0916 163);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.527 0.154 150);
 
   /* Candidature statuses — dot/ink + soft chip ground */
-  --status-draft: oklch(0.5514 0.0138 168);
-  --status-draft-soft: oklch(0.9698 0.0027 106);
+  --status-draft: oklch(0.556 0 0);
+  --status-draft-soft: oklch(0.97 0 0);
   --status-sent: oklch(0.5107 0.0862 245);
   --status-sent-soft: oklch(0.9639 0.0158 245);
   --status-interview: oklch(0.6412 0.1284 62);
   --status-interview-soft: oklch(0.9679 0.0228 68);
-  --status-offer: oklch(0.4824 0.0916 163);
-  --status-offer-soft: oklch(0.9615 0.0227 163);
+  --status-offer: oklch(0.527 0.154 150);
+  --status-offer-soft: oklch(0.982 0.018 156);
   --status-rejected: oklch(0.5847 0.2079 22.5);
   --status-rejected-soft: oklch(0.9603 0.0203 22.5);
 
   /* Charts — one hue family, stepped lightness. No rainbow. */
-  --chart-1: oklch(0.4824 0.0916 163);
-  --chart-2: oklch(0.5893 0.0842 163);
-  --chart-3: oklch(0.6945 0.0713 163);
-  --chart-4: oklch(0.7962 0.0538 163);
-  --chart-5: oklch(0.8874 0.0334 163);
+  --chart-1: oklch(0.527 0.154 150);
+  --chart-2: oklch(0.627 0.194 149);
+  --chart-3: oklch(0.723 0.219 150);
+  --chart-4: oklch(0.792 0.209 152);
+  --chart-5: oklch(0.871 0.15 154);
 
   /* App chrome */
-  --sidebar: oklch(0.9865 0.0018 106);
-  --sidebar-foreground: oklch(0.3565 0.0122 168);
-  --sidebar-primary: oklch(0.4824 0.0916 163);
-  --sidebar-primary-foreground: oklch(0.9911 0.0043 163);
-  --sidebar-accent: oklch(0.9615 0.0227 163);
-  --sidebar-accent-foreground: oklch(0.4824 0.0916 163);
-  --sidebar-border: oklch(0.9189 0.0035 106);
-  --sidebar-ring: oklch(0.4824 0.0916 163);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.371 0 0);
+  --sidebar-primary: oklch(0.527 0.154 150);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.982 0.018 156);
+  --sidebar-accent-foreground: oklch(0.527 0.154 150);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.527 0.154 150);
 
-  /* Le panneau de marque des écrans d'accès : sauge profonde, jamais thémée,
+  /* Le panneau de marque des écrans d'accès : noir, jamais thémé,
      pour que le texte blanc tienne son contraste en clair comme en sombre. */
-  --brand-panel: oklch(0.3415 0.0536 163);
-  --brand-panel-foreground: oklch(0.9686 0.0064 163);
-  --brand-panel-muted: oklch(0.8012 0.0338 163);
-  --brand-panel-border: oklch(0.4324 0.0612 163);
+  --brand-panel: oklch(0.145 0 0);
+  --brand-panel-foreground: oklch(0.985 0 0);
+  --brand-panel-muted: oklch(0.708 0 0);
+  --brand-panel-border: oklch(0.269 0 0);
 
   /* The CV page is never themed — it is the PDF, on screen. */
   --document: oklch(1 0 0);
@@ -72,84 +75,86 @@
   --radius: 0.5rem;
 
   /* Flat at rest. Shadows are a response to state, never decoration. */
-  --shadow-2xs: 0 1px 2px 0 hsl(168 18% 8% / 0.04);
-  --shadow-xs: 0 1px 2px 0 hsl(168 18% 8% / 0.06);
-  --shadow-sm: 0 2px 4px -1px hsl(168 18% 8% / 0.08);
-  --shadow: 0 2px 8px -2px hsl(168 18% 8% / 0.1);
-  --shadow-md: 0 6px 16px -4px hsl(168 18% 8% / 0.12);
-  --shadow-lg: 0 12px 28px -8px hsl(168 18% 8% / 0.16);
-  --shadow-xl: 0 20px 48px -12px hsl(168 18% 8% / 0.18);
-  --shadow-2xl: 0 32px 64px -16px hsl(168 18% 8% / 0.22);
+  --shadow-2xs: 0 1px 2px 0 hsl(0 0% 0% / 0.04);
+  --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.06);
+  --shadow-sm: 0 2px 4px -1px hsl(0 0% 0% / 0.08);
+  --shadow: 0 2px 8px -2px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0 6px 16px -4px hsl(0 0% 0% / 0.12);
+  --shadow-lg: 0 12px 28px -8px hsl(0 0% 0% / 0.16);
+  --shadow-xl: 0 20px 48px -12px hsl(0 0% 0% / 0.18);
+  --shadow-2xl: 0 32px 64px -16px hsl(0 0% 0% / 0.22);
 
   --tracking-normal: 0rem;
   --spacing: 0.25rem;
 
   @variant dark {
-    --background: oklch(0.1789 0.0096 168);
-    --foreground: oklch(0.9698 0.0043 168);
-    --card: oklch(0.2178 0.0108 168);
-    --card-foreground: oklch(0.9698 0.0043 168);
-    --popover: oklch(0.2178 0.0108 168);
-    --popover-foreground: oklch(0.9698 0.0043 168);
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
 
-    --primary: oklch(0.7412 0.0978 163);
-    --primary-foreground: oklch(0.1789 0.0096 168);
+    --primary: oklch(0.723 0.219 150);
+    --primary-foreground: oklch(0.145 0 0);
+    --primary-hover: oklch(0.792 0.209 152);
+    --primary-active: oklch(0.871 0.15 154);
 
-    --secondary: oklch(0.2612 0.0154 168);
-    --secondary-foreground: oklch(0.8452 0.0231 163);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
 
-    --muted: oklch(0.2612 0.0154 168);
-    --muted-foreground: oklch(0.6712 0.0154 168);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
 
-    --accent: oklch(0.2891 0.0264 163);
-    --accent-foreground: oklch(0.7412 0.0978 163);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
 
     --destructive: oklch(0.6534 0.1842 22.5);
-    --destructive-foreground: oklch(0.1789 0.0096 168);
+    --destructive-foreground: oklch(0.145 0 0);
 
-    --border: oklch(0.2987 0.0154 168);
-    --input: oklch(0.2987 0.0154 168);
-    --ring: oklch(0.7412 0.0978 163);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.723 0.219 150);
 
-    --status-draft: oklch(0.6712 0.0154 168);
-    --status-draft-soft: oklch(0.2612 0.0154 168);
+    --status-draft: oklch(0.708 0 0);
+    --status-draft-soft: oklch(0.269 0 0);
     --status-sent: oklch(0.7089 0.0824 245);
     --status-sent-soft: oklch(0.2743 0.0312 245);
     --status-interview: oklch(0.7892 0.1156 68);
     --status-interview-soft: oklch(0.2867 0.0398 68);
-    --status-offer: oklch(0.7412 0.0978 163);
-    --status-offer-soft: oklch(0.2891 0.0264 163);
+    --status-offer: oklch(0.723 0.219 150);
+    --status-offer-soft: oklch(0.266 0.065 153);
     --status-rejected: oklch(0.6534 0.1842 22.5);
     --status-rejected-soft: oklch(0.2812 0.0456 22.5);
 
-    --chart-1: oklch(0.7412 0.0978 163);
-    --chart-2: oklch(0.6612 0.0894 163);
-    --chart-3: oklch(0.5812 0.0798 163);
-    --chart-4: oklch(0.5012 0.0684 163);
-    --chart-5: oklch(0.4212 0.0562 163);
+    --chart-1: oklch(0.723 0.219 150);
+    --chart-2: oklch(0.627 0.194 149);
+    --chart-3: oklch(0.527 0.154 150);
+    --chart-4: oklch(0.448 0.119 151);
+    --chart-5: oklch(0.393 0.095 153);
 
-    --sidebar: oklch(0.2043 0.0102 168);
-    --sidebar-foreground: oklch(0.8452 0.0087 168);
-    --sidebar-primary: oklch(0.7412 0.0978 163);
-    --sidebar-primary-foreground: oklch(0.1789 0.0096 168);
-    --sidebar-accent: oklch(0.2891 0.0264 163);
-    --sidebar-accent-foreground: oklch(0.7412 0.0978 163);
-    --sidebar-border: oklch(0.2987 0.0154 168);
-    --sidebar-ring: oklch(0.7412 0.0978 163);
+    --sidebar: oklch(0.175 0 0);
+    --sidebar-foreground: oklch(0.871 0 0);
+    --sidebar-primary: oklch(0.723 0.219 150);
+    --sidebar-primary-foreground: oklch(0.145 0 0);
+    --sidebar-accent: oklch(0.266 0.065 153);
+    --sidebar-accent-foreground: oklch(0.723 0.219 150);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.723 0.219 150);
 
     /* Unchanged by design: the document never inverts. */
     --document: oklch(1 0 0);
     --document-foreground: oklch(0.1788 0 0);
     --document-border: oklch(0.8975 0 0);
 
-    --shadow-2xs: 0 1px 2px 0 hsl(168 30% 2% / 0.4);
-    --shadow-xs: 0 1px 2px 0 hsl(168 30% 2% / 0.45);
-    --shadow-sm: 0 2px 4px -1px hsl(168 30% 2% / 0.5);
-    --shadow: 0 2px 8px -2px hsl(168 30% 2% / 0.55);
-    --shadow-md: 0 6px 16px -4px hsl(168 30% 2% / 0.6);
-    --shadow-lg: 0 12px 28px -8px hsl(168 30% 2% / 0.65);
-    --shadow-xl: 0 20px 48px -12px hsl(168 30% 2% / 0.7);
-    --shadow-2xl: 0 32px 64px -16px hsl(168 30% 2% / 0.75);
+    --shadow-2xs: 0 1px 2px 0 hsl(0 0% 0% / 0.4);
+    --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.45);
+    --shadow-sm: 0 2px 4px -1px hsl(0 0% 0% / 0.5);
+    --shadow: 0 2px 8px -2px hsl(0 0% 0% / 0.55);
+    --shadow-md: 0 6px 16px -4px hsl(0 0% 0% / 0.6);
+    --shadow-lg: 0 12px 28px -8px hsl(0 0% 0% / 0.65);
+    --shadow-xl: 0 20px 48px -12px hsl(0 0% 0% / 0.7);
+    --shadow-2xl: 0 32px 64px -16px hsl(0 0% 0% / 0.75);
   }
 }
 
@@ -162,6 +167,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

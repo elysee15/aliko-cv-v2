@@ -16,7 +16,7 @@ Valeurs reprises mot pour mot de la spec. Elles s'appliquent à **toutes** les t
 
 - Sept fichiers, dans `docs/` : `PRD.md`, `TRD.md`, `AppFlow.md`, `CharteGraphique.md`, `BackendSchema.md`, `ImplementationPlan.md`, `STATE.md`. Rien d'autre n'est créé dans `docs/`.
 - **Ce travail ne produit aucun code du périmètre v1.** Il produit sept documents, le vérificateur, et deux modifications de câblage (`CLAUDE.md`, bandeau de `docs/CDC.md`). Rien dans `packages/` ni `apps/` n'est touché.
-- **Interdit de modifier** `DESIGN.md`, `PRODUCT.md`, `.impeccable/*`, `AGENTS.md` (ce dernier est un bloc réécrit automatiquement par `turbo`).
+- **Interdit de modifier** `DESIGN.md`, `PRODUCT.md`, `AGENTS.md` (ce dernier est un bloc réécrit automatiquement par `turbo`).
 - **Interdit de supprimer** `apps/tanstack-start` et `apps/expo`.
 - **Interdit d'installer un test runner**, et interdit d'ajouter une dépendance au `package.json` racine.
 - Chaque document déclare en tête, dans cet ordre exact, deux lignes de citation :

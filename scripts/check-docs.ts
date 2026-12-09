@@ -90,7 +90,7 @@ const SOURCE_OF_TRUTH = "> **Source de vérité :**";
 const NOT_COVERED = "> **Ne couvre pas :**";
 
 const GLOBAL_FORBIDDEN: { pattern: RegExp; why: string }[] = [
-  { pattern: /oklch\(/i, why: "token visuel recopié — DESIGN.md est la seule source" },
+  { pattern: /oklch\(/i, why: "token visuel recopié — tooling/tailwind/theme.css est la seule source" },
   { pattern: /^\s*--[a-z-]+:\s*\S/im, why: "déclaration de token recopiée — theme.css est la seule source" },
   { pattern: /\bapps\/web\b/, why: "l'application réelle est apps/nextjs" },
   { pattern: /\b(TODO|TBD|à compléter|À COMPLÉTER)\b/i, why: "marqueur de rédaction inachevée" },

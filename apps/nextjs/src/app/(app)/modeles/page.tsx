@@ -1,10 +1,13 @@
+import type { Metadata } from "next";
+
+import { TemplateList } from "./template-list";
+
+export const metadata: Metadata = { title: "Modèles — Aliko" };
+
 export default function Page() {
   return (
     <div className="mx-auto w-full max-w-[1400px]">
-      <h1 className="text-2xl font-semibold">Modèles</h1>
-      <p className="text-muted-foreground mt-4 text-sm">
-        Écran de démonstration — le contenu de ce lot arrive plus tard.
-      </p>
+      <TemplateList />
     </div>
   );
 }

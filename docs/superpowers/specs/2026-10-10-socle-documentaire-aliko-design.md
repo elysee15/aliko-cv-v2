@@ -48,7 +48,7 @@ Ces constats justifient plusieurs choix ci-dessous :
 
 - `docs/` ne contient que `CDC.md`. Les `docs/specs/01` à `13` et `docs/design/` que le CDC cite **n'existent pas** dans ce dépôt — ils appartenaient au projet v1 `../aliko-cv`, écarté par décision de l'utilisateur (voir `PRODUCT.md`).
 - Le schéma de base contient `Post` et les tables Better Auth. **Aucune table métier.** Les domaines listés au §4 du CDC (`resume`, `jobApplication`, `coverLetter`…) décrivent la v1 écartée. `BackendSchema.md` est donc une **conception neuve**, pas la documentation d'un existant.
-- `DESIGN.md` (317 lignes) et `.impeccable/design.json` constituent déjà la charte visuelle : tokens de couleur, échelle typographique, rayons, espacement, règles de motion.
+- `DESIGN.md` (317 lignes) constitue déjà la charte visuelle : tokens de couleur, échelle typographique, rayons, espacement, règles de motion.
 - Le CDC écrit `apps/web` ; l'application réelle est `apps/nextjs`.
 - **`packages/email` existe déjà** : Resend câblé, avec les gabarits `reset-password` et `verify-email`. L'envoi transactionnel n'est donc pas à bâtir, seulement à étendre.
 - **`packages/supabase` existe déjà** : clients navigateur et serveur. Il n'est utilisé par rien aujourd'hui et devient le support du **stockage de fichiers**.
@@ -337,6 +337,6 @@ Une section `## Documentation` est insérée **après `## Overview` et avant `##
 - Documenter en détail les lots 08, 10, 11, 12 et l'onglet Développeurs ; ils sont listés avec leurs dépendances, pas spécifiés.
 - La galerie communautaire, la page auteur et la modération (lot 10), bien que le Studio soit en v1.
 - La vitrine complète : identifiant choisi, réglages de visibilité par section, projets avec images, plusieurs CV principaux.
-- Modifier `DESIGN.md`, `PRODUCT.md` ou `.impeccable/*`.
+- Modifier `DESIGN.md` ou `PRODUCT.md`.
 - Supprimer `apps/tanstack-start` et `apps/expo`.
 - Installer un test runner.

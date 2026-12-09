@@ -5,14 +5,14 @@
  * re-dérivées du thème si celui-ci bouge.
  */
 export const color = {
-  ink: "#151c19",
+  ink: "#0a0a0a",
   paper: "#ffffff",
-  chrome: "#fbfbf9",
-  graphite: "#6b7570",
-  hairline: "#e4e4e2",
-  sauge: "#1e6e4f",
-  saugeTint: "#f1f6f3",
-  onSauge: "#fafdfb",
+  chrome: "#fafafa",
+  graphite: "#737373",
+  hairline: "#e5e5e5",
+  green: "#15803d",
+  greenTint: "#f0fdf4",
+  onGreen: "#ffffff",
 } as const;
 
 export const fontStack =

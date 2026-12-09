@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 
 /**
- * Le panneau de marque : fond sauge profond, trame de points. Les points
+ * Le panneau de marque : fond noir, trame de points. Les points
  * suivent le curseur — parallaxe d'un pixel près, et un halo qui les éclaire
  * sous la main. Rien ne bouge si l'utilisateur a demandé moins d'animation.
  */

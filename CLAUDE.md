@@ -55,29 +55,12 @@ ESLint runs flat configs written in TypeScript and requires `--flag unstable_nat
 
 CI (`.github/workflows/ci.yml`) runs lint + `lint:ws`, format, and typecheck on Bun via `tooling/github/setup`.
 
-## Design tooling (Impeccable)
+## Design system
 
-The [Impeccable](https://impeccable.style) skill is installed globally (`~/.claude/skills/impeccable`, agents in `~/.claude/agents/impeccable-*.md`), so it is available in every session here without project-level install.
-
-Use it for any frontend/UI work in `apps/*` and `packages/ui` — new surfaces, redesigns, UI audits, accessibility, typography, layout, color, motion. It is not for backend-only work (`packages/api`, `packages/db`, `packages/auth`).
-
-```
-/impeccable audit [target]   # review an existing surface
-/impeccable shape [target]   # design/redesign a surface
-/impeccable polish|harden|animate|typeset|colorize|layout [target]
-/impeccable doctor           # report drift between PRODUCT.md / DESIGN.md and the code
-```
-
-`/impeccable init` has already been run. Project design context lives in:
-
-- `PRODUCT.md` — product truth, audience, surfaces.
-- `DESIGN.md` — the design system (frontmatter tokens + narrative rules). Sidecar: `.impeccable/design.json`.
-- `.impeccable/config.json`, `.impeccable/hook.cache.json` — skill config and detector hook cache.
-
-**Read `DESIGN.md` before touching UI.** Its non-negotiables, in short:
+Project design context lives in `PRODUCT.md` (product truth, audience, surfaces). The design tokens in `tooling/tailwind/theme.css` are the single source for color. Non-negotiables:
 
 - North star "la table de travail": white paper, 1px hairlines, cards flat at rest. The v1 glass/`backdrop-filter` direction is *abandoned*, not toned down — no translucency, no blurred ambience.
-- One accent only (`sauge`, `--primary`), under ~10% of a screen: one filled button per view, everything else outline/ghost.
+- Black/white neutrals, one flat green accent (`--primary`), under ~10% of a screen: one filled button per view, everything else outline/ghost. Primary states step one shade: `--primary-hover`, `--primary-active`; disabled is neutral (`muted`), never translucent green.
 - CV/letter pages use `--document` / `--document-foreground` / `--document-border` and stay white and opaque in dark mode — never themed.
 - The five candidature status hues (`--status-{draft,sent,interview,offer,rejected}` + `-soft`) never leave the candidature object, and a colored pill always carries its text label.
 - Plus Jakarta Sans for everything read; ≤12px uppercase micro-labels use the same family. It is wired in `apps/nextjs/src/app/layout.tsx` via `next/font/google` as `--font-plus-jakarta`.
@@ -88,5 +71,3 @@ Token and component locations:
 
 - Design tokens: `tooling/tailwind/theme.css` (`@aliko/tailwind-config/theme`, Tailwind v4 `@theme`) — light and dark blocks. Change them there, never per app.
 - Components: `packages/ui` (shadcn/ui, one subpath export each). Change them there, never duplicated per app.
-
-Upgrade the skill with `npx impeccable@latest install --global --providers=claude-code --force`.
