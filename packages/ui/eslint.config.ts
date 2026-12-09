@@ -5,7 +5,7 @@ import { reactConfig } from "@aliko/eslint-config/react";
 
 export default defineConfig(
   {
-    ignores: ["dist/**"],
+    ignores: ["dist/**", "storybook-static/**", "!.storybook"],
   },
   baseConfig,
   reactConfig,

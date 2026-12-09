@@ -1,0 +1,46 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e2]:
+    - banner [ref=f18e3]:
+      - link "Aliko" [ref=f18e5] [cursor=pointer]:
+        - /url: /
+    - main [ref=f18e6]:
+      - generic [ref=f18e7]:
+        - generic [ref=f18e8]:
+          - navigation "Entrer dans Aliko" [ref=f18e9]:
+            - link "Connexion" [ref=f18e10] [cursor=pointer]:
+              - /url: /connexion
+            - link "Inscription" [ref=f18e11] [cursor=pointer]:
+              - /url: /inscription
+          - generic [ref=f18e12]:
+            - heading "Créer un compte" [level=1] [ref=f18e13]
+            - paragraph [ref=f18e14]: Vos CV, vos lettres et le suivi de vos candidatures au même endroit.
+          - generic [ref=f18e15]:
+            - button "Continuer avec Google" [ref=f18e16]
+            - generic [ref=f18e17]: ou
+            - generic [ref=f18e19]:
+              - generic [ref=f18e20]:
+                - group [ref=f18e21]:
+                  - generic [ref=f18e22]: Nom complet
+                  - textbox "Nom complet" [ref=f18e23]:
+                    - /placeholder: Awa Diallo
+                - group [ref=f18e24]:
+                  - generic [ref=f18e25]: Adresse e-mail
+                  - textbox "Adresse e-mail" [ref=f18e26]:
+                    - /placeholder: vous@exemple.fr
+                - group [ref=f18e27]:
+                  - generic [ref=f18e28]: Mot de passe
+                  - textbox "Mot de passe" [ref=f18e29]
+                  - paragraph [ref=f18e30]: Huit caractères minimum.
+              - button "Créer mon compte" [ref=f18e31]
+        - paragraph [ref=f18e32]:
+          - text: En continuant, vous acceptez les
+          - link "conditions d’utilisation" [ref=f18e33] [cursor=pointer]:
+            - /url: /conditions
+          - text: et la
+          - link "politique de confidentialité" [ref=f18e34] [cursor=pointer]:
+            - /url: /confidentialite
+          - text: d’Aliko.
+  - button "Toggle theme" [ref=f18e36]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f18e43] [cursor=pointer]
+  - alert [ref=f18e47]

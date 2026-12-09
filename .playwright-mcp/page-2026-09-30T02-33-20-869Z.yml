@@ -1,0 +1,44 @@
+- generic [active] [ref=f20e1]:
+  - generic [ref=f20e2]:
+    - banner [ref=f20e3]:
+      - link "Aliko" [ref=f20e5] [cursor=pointer]:
+        - /url: /
+    - main [ref=f20e6]:
+      - generic [ref=f20e7]:
+        - generic [ref=f20e8]:
+          - navigation "Entrer dans Aliko" [ref=f20e9]:
+            - link "Connexion" [ref=f20e10] [cursor=pointer]:
+              - /url: /connexion
+            - link "Inscription" [ref=f20e11] [cursor=pointer]:
+              - /url: /inscription
+          - generic [ref=f20e12]:
+            - heading "Se connecter" [level=1] [ref=f20e13]
+            - paragraph [ref=f20e14]: Reprenez vos CV, vos lettres et vos candidatures là où vous les avez laissés.
+          - generic [ref=f20e15]:
+            - button "Continuer avec Google" [ref=f20e16]
+            - generic [ref=f20e17]: ou
+            - generic [ref=f20e19]:
+              - generic [ref=f20e20]:
+                - group [ref=f20e21]:
+                  - generic [ref=f20e22]: Adresse e-mail
+                  - textbox "Adresse e-mail" [ref=f20e23]:
+                    - /placeholder: vous@exemple.fr
+                - group [ref=f20e24]:
+                  - generic [ref=f20e25]:
+                    - generic [ref=f20e26]: Mot de passe
+                    - link "Mot de passe oublié ?" [ref=f20e27] [cursor=pointer]:
+                      - /url: /mot-de-passe-oublie
+                  - textbox "Mot de passe" [ref=f20e28]
+              - button "Se connecter" [ref=f20e29]
+        - paragraph [ref=f20e30]:
+          - text: En continuant, vous acceptez les
+          - link "conditions d’utilisation" [ref=f20e31] [cursor=pointer]:
+            - /url: /conditions
+          - text: et la
+          - link "politique de confidentialité" [ref=f20e32] [cursor=pointer]:
+            - /url: /confidentialite
+          - text: d’Aliko.
+  - button "Toggle theme" [ref=f20e34]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f20e41] [cursor=pointer]
+  - alert [ref=f20e45]

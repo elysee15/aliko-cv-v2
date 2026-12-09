@@ -43,6 +43,14 @@
     "ui-add": {
       "cache": false,
       "interactive": true
+    },
+    "storybook": {
+      "cache": false,
+      "persistent": true
+    },
+    "build-storybook": {
+      "dependsOn": ["^topo", "^build"],
+      "outputs": ["storybook-static/**"]
     }
   },
   "globalEnv": [

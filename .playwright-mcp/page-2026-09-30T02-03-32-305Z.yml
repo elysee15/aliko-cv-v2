@@ -1,0 +1,44 @@
+- generic [active] [ref=f12e1]:
+  - generic [ref=f12e2]:
+    - banner [ref=f12e3]:
+      - link "Aliko" [ref=f12e5] [cursor=pointer]:
+        - /url: /
+    - main [ref=f12e6]:
+      - generic [ref=f12e7]:
+        - generic [ref=f12e8]:
+          - navigation "Entrer dans Aliko" [ref=f12e9]:
+            - link "Connexion" [ref=f12e10] [cursor=pointer]:
+              - /url: /connexion
+            - link "Inscription" [ref=f12e11] [cursor=pointer]:
+              - /url: /inscription
+          - generic [ref=f12e12]:
+            - heading "Se connecter" [level=1] [ref=f12e13]
+            - paragraph [ref=f12e14]: Reprenez vos CV, vos lettres et vos candidatures là où vous les avez laissés.
+          - generic [ref=f12e15]:
+            - button "Continuer avec Google" [ref=f12e16]
+            - generic [ref=f12e17]: ou
+            - generic [ref=f12e19]:
+              - group [ref=f12e20]:
+                - generic [ref=f12e21]: Adresse e-mail
+                - textbox "Adresse e-mail" [ref=f12e22]:
+                  - /placeholder: vous@exemple.fr
+              - group [ref=f12e23]:
+                - generic [ref=f12e24]:
+                  - generic [ref=f12e25]: Mot de passe
+                  - link "Mot de passe oublié ?" [ref=f12e26] [cursor=pointer]:
+                    - /url: /mot-de-passe-oublie
+                - textbox "Mot de passe" [ref=f12e27]:
+                  - /placeholder: ••••••••
+              - button "Se connecter" [ref=f12e28]
+        - paragraph [ref=f12e29]:
+          - text: En continuant, vous acceptez les
+          - link "conditions d’utilisation" [ref=f12e30] [cursor=pointer]:
+            - /url: /conditions
+          - text: et la
+          - link "politique de confidentialité" [ref=f12e31] [cursor=pointer]:
+            - /url: /confidentialite
+          - text: d’Aliko.
+  - button "Toggle theme" [ref=f12e33]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f12e40] [cursor=pointer]
+  - alert [ref=f12e44]

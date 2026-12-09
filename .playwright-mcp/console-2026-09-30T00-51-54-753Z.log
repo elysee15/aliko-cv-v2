@@ -1,0 +1,39 @@
+[      88ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[      98ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   42157ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   42331ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/conditions?_rsc=1o6xk:0
+[   42384ms] [LOG] [Fast Refresh] done in 329ms @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   42397ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/conditions:0
+[   42446ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   42452ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   44175ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   44185ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   45121ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/conditions:0
+[   45165ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   45171ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   46681ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   46690ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   50432ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   50442ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   52684ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/mot-de-passe-oublie?_rsc=1o6xk:0
+[   52716ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/mot-de-passe-oublie:0
+[   52760ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   52766ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   53616ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   53626ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[   92464ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[ 4252281ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=i5_Rf7Jf9SiDuX-B_9ef8' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/81a10_next_dist_client_3d5e178c._.js:10116
+[ 4253285ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=i5_Rf7Jf9SiDuX-B_9ef8' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/81a10_next_dist_client_3d5e178c._.js:10116
+[ 4254288ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=i5_Rf7Jf9SiDuX-B_9ef8' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/81a10_next_dist_client_3d5e178c._.js:10116
+[ 4255291ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=i5_Rf7Jf9SiDuX-B_9ef8' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/81a10_next_dist_client_3d5e178c._.js:10116
+[ 4256294ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=i5_Rf7Jf9SiDuX-B_9ef8' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/81a10_next_dist_client_3d5e178c._.js:10116
+[ 4261290ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=i5_Rf7Jf9SiDuX-B_9ef8' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/81a10_next_dist_client_3d5e178c._.js:10116
+[ 4266289ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=i5_Rf7Jf9SiDuX-B_9ef8' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/81a10_next_dist_client_3d5e178c._.js:10116
+[ 4271290ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=i5_Rf7Jf9SiDuX-B_9ef8' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/81a10_next_dist_client_3d5e178c._.js:10116
+[ 4276297ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[ 4281010ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[ 4281053ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[ 4281525ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[ 4281772ms] [LOG] [Fast Refresh] done in 347ms @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[ 4281906ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287
+[ 4281983ms] [LOG] [Fast Refresh] done in 179ms @ http://localhost:3000/_next/static/chunks/81a10_next_dist_07493146._.js:2287

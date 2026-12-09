@@ -1,0 +1,44 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - banner [ref=f3e3]:
+      - link "Aliko" [ref=f3e5] [cursor=pointer]:
+        - /url: /
+    - main [ref=f3e6]:
+      - generic [ref=f3e7]:
+        - generic [ref=f3e8]:
+          - navigation "Entrer dans Aliko" [ref=f3e9]:
+            - link "Connexion" [ref=f3e10] [cursor=pointer]:
+              - /url: /connexion
+            - link "Inscription" [ref=f3e11] [cursor=pointer]:
+              - /url: /inscription
+          - generic [ref=f3e12]:
+            - heading "Se connecter" [level=1] [ref=f3e13]
+            - paragraph [ref=f3e14]: Reprenez vos CV, vos lettres et vos candidatures là où vous les avez laissés.
+          - generic [ref=f3e15]:
+            - button "Continuer avec Google" [ref=f3e16]
+            - generic [ref=f3e17]: ou
+            - generic [ref=f3e19]:
+              - group [ref=f3e20]:
+                - generic [ref=f3e21]: Adresse e-mail
+                - textbox "Adresse e-mail" [ref=f3e22]:
+                  - /placeholder: vous@exemple.fr
+              - group [ref=f3e23]:
+                - generic [ref=f3e24]:
+                  - generic [ref=f3e25]: Mot de passe
+                  - link "Mot de passe oublié ?" [ref=f3e26] [cursor=pointer]:
+                    - /url: /mot-de-passe-oublie
+                - textbox "Mot de passe" [ref=f3e27]:
+                  - /placeholder: ••••••••
+              - button "Se connecter" [ref=f3e28]
+        - paragraph [ref=f3e29]:
+          - text: En continuant, vous acceptez les
+          - link "conditions d’utilisation" [ref=f3e30] [cursor=pointer]:
+            - /url: /conditions
+          - text: et la
+          - link "politique de confidentialité" [ref=f3e31] [cursor=pointer]:
+            - /url: /confidentialite
+          - text: d’Aliko.
+  - button "Toggle theme" [ref=f3e33]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f3e40] [cursor=pointer]
+  - alert [ref=f3e44]
