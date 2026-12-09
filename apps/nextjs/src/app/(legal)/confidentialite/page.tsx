@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import type { LegalSection } from "../_components/legal-page";
-import {
-  LegalList,
-  LegalPage,
-  LegalParagraph,
-  Todo,
-} from "../_components/legal-page";
+import type { LegalSection } from "~/features/legal";
+import { LegalList, LegalPage, LegalParagraph, Todo } from "~/features/legal";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité — Aliko",
@@ -35,12 +30,14 @@ const sections: LegalSection[] = [
     body: (
       <>
         <LegalParagraph>
-          Le responsable du traitement est <Todo>raison sociale à compléter</Todo>,{" "}
-          <Todo>adresse du siège</Todo>. Pour toute question relative à vos
-          données : <Mail address="privacy@aliko.fr" />.
+          Le responsable du traitement est{" "}
+          <Todo>raison sociale à compléter</Todo>, <Todo>adresse du siège</Todo>
+          . Pour toute question relative à vos données :{" "}
+          <Mail address="privacy@aliko.fr" />.
         </LegalParagraph>
         <LegalParagraph>
-          Délégué à la protection des données : <Todo>nom ou « non désigné »</Todo>.
+          Délégué à la protection des données :{" "}
+          <Todo>nom ou « non désigné »</Todo>.
         </LegalParagraph>
       </>
     ),
@@ -67,15 +64,15 @@ const sections: LegalSection[] = [
         <LegalParagraph>
           <strong className="font-medium">Compte.</strong> Nom, prénom, adresse
           e-mail, mot de passe chiffré ; ou, en cas de connexion via un
-          fournisseur tiers, l’identifiant, le nom et l’adresse e-mail
-          transmis par ce fournisseur.
+          fournisseur tiers, l’identifiant, le nom et l’adresse e-mail transmis
+          par ce fournisseur.
         </LegalParagraph>
         <LegalParagraph>
           <strong className="font-medium">Contenus de candidature.</strong> CV
-          importés, expériences, formations, compétences, lettres de
-          motivation, offres d’emploi collées, statuts et notes de suivi. Ces
-          contenus peuvent comporter des données sensibles si vous choisissez
-          de les y inscrire — nous vous invitons à ne mentionner ni santé, ni
+          importés, expériences, formations, compétences, lettres de motivation,
+          offres d’emploi collées, statuts et notes de suivi. Ces contenus
+          peuvent comporter des données sensibles si vous choisissez de les y
+          inscrire — nous vous invitons à ne mentionner ni santé, ni
           appartenance syndicale, ni opinion politique ou religieuse.
         </LegalParagraph>
         <LegalParagraph>
@@ -90,10 +87,10 @@ const sections: LegalSection[] = [
           votre CV.
         </LegalParagraph>
         <LegalParagraph>
-          <strong className="font-medium">Facturation.</strong> Offre
-          souscrite, historique de paiement, pays de facturation. Les numéros de
-          carte sont traités par notre prestataire de paiement et ne transitent
-          jamais par nos serveurs.
+          <strong className="font-medium">Facturation.</strong> Offre souscrite,
+          historique de paiement, pays de facturation. Les numéros de carte sont
+          traités par notre prestataire de paiement et ne transitent jamais par
+          nos serveurs.
         </LegalParagraph>
       </>
     ),
@@ -158,7 +155,8 @@ const sections: LegalSection[] = [
               Paiement : <Todo>prestataire</Todo>
             </>,
             <>
-              Mesure d’audience et supervision d’erreurs : <Todo>prestataire</Todo>
+              Mesure d’audience et supervision d’erreurs :{" "}
+              <Todo>prestataire</Todo>
             </>,
           ]}
         />
@@ -205,8 +203,8 @@ const sections: LegalSection[] = [
         <LegalParagraph>
           Les échanges sont chiffrés en transit (TLS) et les données au repos
           sont chiffrées côté hébergeur. Les mots de passe sont stockés sous
-          forme d’empreintes et ne sont jamais lisibles, y compris par nous.
-          Les accès internes sont nominatifs et limités au nécessaire.
+          forme d’empreintes et ne sont jamais lisibles, y compris par nous. Les
+          accès internes sont nominatifs et limités au nécessaire.
         </LegalParagraph>
         <LegalParagraph>
           En cas de violation de données susceptible d’engendrer un risque élevé
@@ -222,10 +220,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <LegalParagraph>
-          Aliko dépose les cookies strictement nécessaires à son
-          fonctionnement : maintien de la session, préférence de thème,
-          protection contre la falsification de requête. Ils ne requièrent pas
-          de consentement.
+          Aliko dépose les cookies strictement nécessaires à son fonctionnement
+          : maintien de la session, préférence de thème, protection contre la
+          falsification de requête. Ils ne requièrent pas de consentement.
         </LegalParagraph>
         <LegalParagraph>
           Les traceurs de mesure d’audience, le cas échéant, ne sont déposés

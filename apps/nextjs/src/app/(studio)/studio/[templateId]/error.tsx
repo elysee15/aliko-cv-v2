@@ -1,6 +1,6 @@
 "use client";
 
-import { StudioMessage } from "../_components/studio-message";
+import { StudioMessage } from "~/features/studio";
 
 /** Chargement impossible (stockage illisible, données corrompues…). */
 export default function StudioError(props: { reset: () => void }) {

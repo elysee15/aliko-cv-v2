@@ -3,10 +3,13 @@ import Link from "next/link";
 
 import { FieldSeparator } from "@aliko/ui/field";
 
-import { RegisterPanel } from "../_components/auth-panels";
-import { AuthHeader, AuthShell } from "../_components/auth-shell";
-import { GoogleButton } from "../_components/form-bits";
-import { RegisterForm } from "../_components/register-form";
+import {
+  AuthHeader,
+  AuthShell,
+  GoogleButton,
+  RegisterForm,
+  RegisterPanel,
+} from "~/features/auth";
 
 export const metadata: Metadata = {
   title: "Inscription — Aliko",

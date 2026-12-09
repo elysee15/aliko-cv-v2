@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import type { LegalSection } from "../_components/legal-page";
-import {
-  LegalList,
-  LegalPage,
-  LegalParagraph,
-  Todo,
-} from "../_components/legal-page";
+import type { LegalSection } from "~/features/legal";
+import { LegalList, LegalPage, LegalParagraph, Todo } from "~/features/legal";
 
 export const metadata: Metadata = {
   title: "Conditions générales d’utilisation — Aliko",
@@ -159,9 +154,7 @@ const sections: LegalSection[] = [
     title: "Usages interdits",
     body: (
       <>
-        <LegalParagraph>
-          Il est interdit d’utiliser Aliko pour :
-        </LegalParagraph>
+        <LegalParagraph>Il est interdit d’utiliser Aliko pour :</LegalParagraph>
         <LegalList
           items={[
             "produire des candidatures mensongères, usurper une identité ou se prévaloir de diplômes, d’expériences ou de qualifications que l’on n’a pas ;",
@@ -199,8 +192,8 @@ const sections: LegalSection[] = [
         <LegalParagraph>
           Conformément au droit de la consommation, vous disposez d’un délai de
           rétractation de quatorze jours à compter de la souscription. En
-          demandant l’exécution immédiate du service, vous acceptez que ce
-          délai puisse être perdu une fois le service pleinement fourni.
+          demandant l’exécution immédiate du service, vous acceptez que ce délai
+          puisse être perdu une fois le service pleinement fourni.
         </LegalParagraph>
       </>
     ),

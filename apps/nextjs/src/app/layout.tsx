@@ -6,7 +6,7 @@ import { ThemeProvider } from "@aliko/ui/theme";
 import { Toaster } from "@aliko/ui/toast";
 
 import { env } from "~/env";
-import { TRPCReactProvider } from "~/trpc/react";
+import { TRPCReactProvider } from "~/shared/trpc/react";
 
 import "~/app/styles.css";
 

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ForgotPasswordPanel } from "../_components/auth-panels";
-import { AuthHeader, AuthShell } from "../_components/auth-shell";
-import { ResetPasswordForm } from "../_components/reset-password-form";
+import {
+  AuthHeader,
+  AuthShell,
+  ForgotPasswordPanel,
+  ResetPasswordForm,
+} from "~/features/auth";
 
 export const metadata: Metadata = {
   title: "Nouveau mot de passe — Aliko",
