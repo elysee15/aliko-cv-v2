@@ -86,6 +86,29 @@ describe("readabilityReport", () => {
     expect(report.issues[0]?.detail).toContain("Formation, Compétences");
   });
 
+  it("does not count a heading repeated inside its own repeater", () => {
+    const blocks = complete.map(
+      (b): Block =>
+        b.id === "r-skills" && b.type === "repeater"
+          ? {
+              ...b,
+              children: [
+                {
+                  id: "inner",
+                  type: "heading",
+                  collection: "skills",
+                  style: {},
+                },
+                ...b.children,
+              ],
+            }
+          : b,
+    );
+    expect(ids(blocks.filter((b) => b.id !== "h-skills"))).toEqual([
+      "unlabelled-sections",
+    ]);
+  });
+
   it("takes 10 points when a row of columns holds text", () => {
     const row = (children: Block[]): Block => ({
       id: "row",
