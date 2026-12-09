@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PrintView } from "../../_components/print-view";
+import { PrintView } from "~/features/studio";
 
 export const metadata: Metadata = { title: "Impression — Aliko" };
 

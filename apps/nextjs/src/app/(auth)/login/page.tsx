@@ -3,10 +3,14 @@ import Link from "next/link";
 
 import { FieldSeparator } from "@aliko/ui/field";
 
-import { LoginPanel } from "../_components/auth-panels";
-import { AuthHeader, AuthLegal, AuthShell } from "../_components/auth-shell";
-import { GoogleButton } from "../_components/form-bits";
-import { LoginForm } from "../_components/login-form";
+import {
+  AuthHeader,
+  AuthLegal,
+  AuthShell,
+  GoogleButton,
+  LoginForm,
+  LoginPanel,
+} from "~/features/auth";
 
 export const metadata: Metadata = {
   title: "Connexion — Aliko",

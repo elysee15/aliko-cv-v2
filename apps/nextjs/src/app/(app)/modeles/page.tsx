@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { TemplateList } from "./template-list";
+import { TemplateList } from "~/features/studio";
 
 export const metadata: Metadata = { title: "Modèles — Aliko" };
 
