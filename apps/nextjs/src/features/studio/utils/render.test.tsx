@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import type { Template } from "@aliko/validators/studio";
+import type { RepeaterBlock, Template } from "@aliko/validators/studio";
 import { ResumeSchema, TemplateSchema } from "@aliko/validators/studio";
 
 import { renderTemplate } from "./render";
@@ -66,4 +66,61 @@ describe("renderTemplate", () => {
     expect(html("edit")).toContain("Champ à lier");
     expect(html("print")).not.toContain("Champ à lier");
   });
+
+  it("sorts entries most recent first", () => {
+    const recent = withRepeater({ order: "recent" });
+    const out = renderToStaticMarkup(
+      renderTemplate(recent, resume, { mode: "print" }),
+    );
+    expect(out.indexOf("Cheffe de projet")).toBeLessThan(out.indexOf("Analyste"));
+  });
+
+  it("cuts after max entries", () => {
+    const cut = withRepeater({ overflow: { mode: "cut", max: 1 } });
+    const out = renderToStaticMarkup(renderTemplate(cut, resume, { mode: "print" }));
+    expect(out.match(/data-block-id="role"/g)).toHaveLength(1);
+  });
+
+  it("hides an empty section and its heading in print", () => {
+    const empty = { ...resume, experiences: [] };
+    const out = renderToStaticMarkup(
+      renderTemplate(template, empty, { mode: "print" }),
+    );
+    expect(out).not.toContain("Expérience professionnelle");
+    expect(out).not.toContain('data-block-id="rep"');
+  });
+
+  it("keeps the empty placeholder in the editor", () => {
+    const empty = { ...resume, experiences: [] };
+    const out = renderToStaticMarkup(
+      renderTemplate(template, empty, { mode: "edit" }),
+    );
+    expect(out).toContain('data-block-id="rep"');
+    expect(out).toContain("masqué à l’export");
+    expect(out).toContain("Expérience professionnelle");
+  });
+
+  it("uses US Letter size", () => {
+    const letter = { ...template, globals: { ...template.globals, pageSize: "letter" as const } };
+    const out = renderToStaticMarkup(
+      renderTemplate(letter, resume, { mode: "print" }),
+    );
+    expect(out).toContain("min-height:279.4mm");
+    expect(out).toContain("width:215.9mm");
+  });
+
+  it("marks generated entries in the editor only", () => {
+    expect(html("edit").match(/data-generated/g)).toHaveLength(1);
+    expect(html("print")).not.toContain("data-generated");
+    expect(html("print")).toContain('data-entry="1"');
+  });
 });
+
+function withRepeater(patch: Partial<RepeaterBlock>): Template {
+  return {
+    ...template,
+    blocks: template.blocks.map((b) =>
+      b.type === "repeater" ? { ...b, ...patch } : b,
+    ),
+  };
+}

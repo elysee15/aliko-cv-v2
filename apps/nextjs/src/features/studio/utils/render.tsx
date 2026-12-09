@@ -6,12 +6,14 @@ import type {
   BlockStyle,
   CollectionKey,
   FontKey,
+  RepeaterBlock,
   Resume,
   Template,
   TemplateGlobals,
 } from "@aliko/validators/studio";
 
 import { COLLECTION_LABELS, itemFieldValue, resumeFieldValue } from "./fields";
+import { limitEntries, orderEntries, PAGE, PAGE_PADDING } from "./page";
 
 /**
  * Rendu unique du modèle : canevas, aperçu et impression appellent cette
@@ -27,8 +29,6 @@ const FONT_STACKS: Record<FontKey, string> = {
 export const FONT_LABELS: Record<FontKey, string> = {
   jakarta: "Plus Jakarta Sans",
 };
-
-export const A4 = { width: "210mm", height: "297mm", padding: "14mm" };
 
 const DEFAULTS: Record<Block["type"], BlockStyle> = {
   text: {},
@@ -127,6 +127,8 @@ interface Ctx {
   resume: Resume;
   globals: TemplateGlobals;
   mode: RenderMode;
+  /** Collections vides masquées à l'export (répéteur « si vide : masquer »). */
+  hidden: Set<CollectionKey>;
 }
 
 const placeholder: CSSProperties = {
@@ -136,42 +138,31 @@ const placeholder: CSSProperties = {
   padding: "4px 6px",
 };
 
-function renderBlock(block: Block, ctx: Ctx, item: Item | null): ReactNode {
+/** `entry` : rang de l'élément de répéteur dont ce bloc est un enfant direct. */
+function renderBlock(
+  block: Block,
+  ctx: Ctx,
+  item: Item | null,
+  entry?: number,
+): ReactNode {
   const style = blockCss(block, ctx.globals);
   const edit = ctx.mode === "edit";
   const common = {
     "data-block-id": block.id,
     "data-block-type": block.type,
+    "data-entry": entry,
+    // Les copies répétées ne se règlent pas une à une : le canevas les distingue.
+    "data-generated": edit && entry !== undefined && entry > 0 ? "" : undefined,
     // Sur le canevas, un bloc se déplace en le glissant (géré par le canevas).
     draggable: edit || undefined,
     style,
   };
 
   switch (block.type) {
-    case "text": {
-      const value = !block.field
-        ? ""
-        : item
-          ? itemFieldValue(item.collection, item.value, block.field)
-          : resumeFieldValue(ctx.resume, block.field);
-      if (value)
-        return (
-          <div {...common} style={{ ...style, whiteSpace: "pre-line" }}>
-            {value}
-          </div>
-        );
-      if (!edit) return null;
-      return (
-        <div
-          {...common}
-          data-unbound={block.field ? undefined : ""}
-          style={{ ...style, ...placeholder }}
-        >
-          {block.field ? "Champ vide dans ce CV" : "Champ à lier"}
-        </div>
-      );
-    }
+    case "text":
+      return renderText(block.field, common, ctx, item);
     case "heading":
+      if (!edit && ctx.hidden.has(block.collection)) return null;
       return (
         <div {...common} role="heading" aria-level={2}>
           {COLLECTION_LABELS[block.collection]}
@@ -181,47 +172,117 @@ function renderBlock(block: Block, ctx: Ctx, item: Item | null): ReactNode {
       return (
         <hr {...common} style={{ ...style, border: 0, borderTop: LINE }} />
       );
-    case "container": {
-      const children = renderList(block.children, ctx, item);
+    case "container":
       if (block.children.length === 0 && edit)
         return (
           <div {...common} style={{ ...style, ...placeholder }}>
             Conteneur vide
           </div>
         );
-      return <div {...common}>{children}</div>;
-    }
-    case "repeater": {
-      const items = ctx.resume[block.collection] as Item["value"][];
-      if ((items.length === 0 || block.children.length === 0) && edit)
-        return (
-          <div {...common} style={{ ...style, ...placeholder }}>
-            {block.children.length === 0
-              ? `Répéteur vide · ${COLLECTION_LABELS[block.collection]}`
-              : `Aucun élément « ${COLLECTION_LABELS[block.collection]} » dans ce CV`}
-          </div>
-        );
-      return (
-        <div {...common}>
-          {items.map((value, i) => {
-            const it = { collection: block.collection, value };
-            // Un élément du répéteur = un groupe ; ses enfants se répètent dedans.
-            return (
-              <div key={i} style={{ display: "contents" }}>
-                {renderList(block.children, ctx, it)}
-              </div>
-            );
-          })}
-        </div>
-      );
-    }
+      return <div {...common}>{renderList(block.children, ctx, item)}</div>;
+    case "repeater":
+      return renderRepeater(block, common, ctx);
   }
 }
 
-const renderList = (blocks: Block[], ctx: Ctx, item: Item | null) =>
+type Common = Record<string, unknown> & { style: CSSProperties };
+
+function renderText(
+  field: string,
+  common: Common,
+  ctx: Ctx,
+  item: Item | null,
+): ReactNode {
+  const value = !field
+    ? ""
+    : item
+      ? itemFieldValue(item.collection, item.value, field)
+      : resumeFieldValue(ctx.resume, field);
+  if (value)
+    return (
+      <div {...common} style={{ ...common.style, whiteSpace: "pre-line" }}>
+        {value}
+      </div>
+    );
+  if (ctx.mode !== "edit") return null;
+  return (
+    <div
+      {...common}
+      data-unbound={field ? undefined : ""}
+      style={{ ...common.style, ...placeholder }}
+    >
+      {field ? "Champ vide dans ce CV" : "Champ à lier"}
+    </div>
+  );
+}
+
+function renderRepeater(
+  block: RepeaterBlock,
+  common: Common,
+  ctx: Ctx,
+): ReactNode {
+  const edit = ctx.mode === "edit";
+  const all = ctx.resume[block.collection] as Item["value"][];
+  const label = COLLECTION_LABELS[block.collection];
+  if (all.length === 0 && block.hideEmpty && !edit) return null;
+  if (all.length === 0 || block.children.length === 0) {
+    if (!edit) return null;
+    const text =
+      block.children.length === 0
+        ? `Répéteur vide · ${label}`
+        : `Aucun élément « ${label} » dans ce CV${block.hideEmpty ? " · masqué à l’export" : ""}`;
+    return (
+      <div {...common} style={{ ...common.style, ...placeholder }}>
+        {text}
+      </div>
+    );
+  }
+  // « Réduire l'espacement » : tous les espacements du répéteur divisés par deux.
+  const inner =
+    block.overflow.mode === "shrink"
+      ? { ...ctx, globals: { ...ctx.globals, spacing: ctx.globals.spacing * 0.5 } }
+      : ctx;
+  const items = limitEntries(orderEntries(all, block.order), block.overflow);
+  return (
+    <div
+      {...common}
+      style={blockCss(block, inner.globals)}
+      data-repeater=""
+      data-overflow-mode={edit ? block.overflow.mode : undefined}
+    >
+      {items.map((value, i) => (
+        // Un élément du répéteur = un groupe ; ses enfants se répètent dedans.
+        <div key={i} style={{ display: "contents" }}>
+          {renderList(block.children, inner, { collection: block.collection, value }, i)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const renderList = (
+  blocks: Block[],
+  ctx: Ctx,
+  item: Item | null,
+  entry?: number,
+) =>
   blocks.map((b) => (
-    <Fragment key={b.id}>{renderBlock(b, ctx, item)}</Fragment>
+    <Fragment key={b.id}>{renderBlock(b, ctx, item, entry)}</Fragment>
   ));
+
+/** Collections dont un répéteur « si vide : masquer » n'a rien à montrer. */
+function hiddenCollections(blocks: Block[], resume: Resume): Set<CollectionKey> {
+  const hidden = new Set<CollectionKey>();
+  const visit = (list: Block[]) => {
+    for (const b of list) {
+      if (b.type === "repeater" && b.hideEmpty && resume[b.collection].length === 0)
+        hidden.add(b.collection);
+      if ("children" in b) visit(b.children);
+    }
+  };
+  visit(blocks);
+  return hidden;
+}
 
 export function pageVars(globals: TemplateGlobals): CSSProperties {
   return {
@@ -231,30 +292,53 @@ export function pageVars(globals: TemplateGlobals): CSSProperties {
   } as CSSProperties;
 }
 
-/** La page A4 complète. La hauteur est minimale : le débordement reste visible. */
-export function renderTemplate(
+/**
+ * Le flux du CV, sans marges de page : le canevas le découpe en pages,
+ * l'impression le pagine avec `@page { margin }`. Largeur = page − 2 marges.
+ */
+export function renderContent(
   template: Pick<Template, "blocks" | "globals">,
   resume: Resume,
   { mode }: { mode: RenderMode },
 ): ReactNode {
-  const { globals } = template;
+  const { globals, blocks } = template;
+  const hidden = hiddenCollections(blocks, resume);
   return (
     <div
-      className="tpl-page"
+      className="tpl-content"
       style={{
         ...pageVars(globals),
-        width: A4.width,
-        minHeight: A4.height,
-        padding: A4.padding,
-        boxSizing: "border-box",
-        background: "var(--document)",
+        width: `calc(${PAGE[globals.pageSize].width} - 2 * ${PAGE_PADDING})`,
         color: "var(--document-foreground)",
         fontFamily: "var(--tpl-body-font)",
         fontSize: `${globals.baseSize}pt`,
         lineHeight: 1.4,
       }}
     >
-      {renderList(template.blocks, { resume, globals, mode }, null)}
+      {renderList(blocks, { resume, globals, mode, hidden }, null)}
+    </div>
+  );
+}
+
+/** La page complète (vignettes). La hauteur est minimale : le débordement reste visible. */
+export function renderTemplate(
+  template: Pick<Template, "blocks" | "globals">,
+  resume: Resume,
+  options: { mode: RenderMode },
+): ReactNode {
+  const page = PAGE[template.globals.pageSize];
+  return (
+    <div
+      className="tpl-page"
+      style={{
+        width: page.width,
+        minHeight: page.height,
+        padding: PAGE_PADDING,
+        boxSizing: "border-box",
+        background: "var(--document)",
+      }}
+    >
+      {renderContent(template, resume, options)}
     </div>
   );
 }
