@@ -50,7 +50,7 @@ export function StudioSkeleton() {
         <Skeleton className="ml-auto h-8 w-32" />
       </div>
       <div className="flex min-h-0 flex-1">
-        <div className="w-64 space-y-2 border-r p-4">
+        <div className="w-72 space-y-2 border-r p-4">
           {Array.from({ length: 6 }, (_, i) => (
             <Skeleton key={i} className="h-8 w-full" />
           ))}

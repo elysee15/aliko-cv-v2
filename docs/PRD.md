@@ -46,10 +46,11 @@ Les relecteurs professionnels (coachs carrière qui commentent le CV d'un candid
 | 05 | Complet — candidatures, vérification d'offre | 02, 03 |
 | 06 | Complet — lettres et modèles de lettre | 02, 03, 05 |
 | 07 | **Restreint** — page publique en lecture seule sur identifiant généré | 02, 03 |
-| 09 | Complet — Studio, publication pour soi | 01, 02, 03 |
+| 09 | Complet — Studio, blocs réutilisables, publication pour soi ou pour la communauté | 01, 02, 03 |
+| 10 | **Sans modération** — galerie de la communauté, fiche modèle, page auteur, avis, signalement | 09 |
 | 13 | **Partiel** — Compte et Mes données | 01, 02 |
 
-Le numéro de lot est celui du CDC ; les lots 08, 10, 11 et 12 n'existent pas dans la v1 et leurs numéros ne sont pas réattribués.
+Le numéro de lot est celui du CDC ; les lots 08, 11 et 12 n'existent pas dans la v1 et leurs numéros ne sont pas réattribués.
 
 ## Lot 01 — Coque applicative
 
@@ -264,23 +265,48 @@ Donner aux créateurs de modèles un outil plein écran pour concevoir des **mod
 - En tant que créateur, je teste mon modèle sur plusieurs jeux de données, dont un contenu très long.
 - En tant que créateur, je sais si mon modèle sera lu correctement par les robots de tri des recruteurs.
 - En tant que candidat, j'applique mon modèle personnel à mon CV.
+- En tant que créateur, je glisse un bloc du catalogue à l'endroit voulu de la page et je déplace les blocs directement sur la page.
+- En tant que créateur, j'enregistre un bloc composé pour le réutiliser dans mes autres modèles, et je peux le partager avec la communauté.
 
 ### Critères d'acceptation
 
 - Un CV se compose avec un modèle que le candidat choisit depuis son CV, parmi les modèles disponibles ; trois modèles de base livrés avec le produit sont disponibles pour tous, Gratuit compris, ainsi que les modèles personnels de l'utilisateur.
 - Le candidat applique un modèle personnel à un CV existant : le CV se recompose avec les champs du modèle, sans perte de contenu.
 - Le Studio s'ouvre en plein écran, sur ordinateur seulement ; sur un petit écran, il explique qu'il n'est disponible que sur ordinateur et propose de retourner à l'application, sans afficher d'éditeur inutilisable.
-- Le créateur compose la page A4 en ajoutant des blocs, les organise en calques, et règle pour chacun la disposition, l'espacement, la taille, la typographie, le fond, la bordure et les données auxquelles il est lié.
+- Le créateur compose la page A4 en ajoutant des blocs (clic, ou glisser-déposer depuis le catalogue à l'endroit voulu, y compris dans des colonnes ou un répéteur ; un repère montre où le bloc va tomber), les déplace directement sur la page ou dans les calques, les organise en calques, et règle pour chacun la disposition, l'espacement, la taille, la typographie, le fond, la bordure et les données auxquelles il est lié.
 - Un texte du modèle ne peut pas être saisi librement : l'utilisateur le relie à un champ du CV, et l'aperçu affiche la valeur de ce champ.
 - Une section répétée est un répéteur : elle s'affiche autant de fois que le CV contient d'éléments, et son nombre d'occurrences suit le CV quand celui-ci change.
 - Des styles globaux (couleur d'accent, polices, tailles, espacement) s'appliquent à tout le modèle d'un coup.
 - La typographie se choisit dans la liste de polices de la charte ; aucune police ne s'importe en v1.
 - Trois jeux d'aperçu sont proposés : données d'exemple, mon CV principal, et un contenu long qui met le modèle à l'épreuve ; sur ce dernier, un débordement de page est visible et signalé.
 - Un panneau de lisibilité pour les robots affiche un score et la liste des points qui le font baisser ; **le score est reproductible** (même modèle, même score) et chaque point retiré est expliqué.
-- La publication se fait **pour soi uniquement** : le modèle publié apparaît dans les modèles de l'utilisateur, et aucune option de publication communautaire n'est proposée.
+- Un bloc sélectionné s'enregistre comme bloc réutilisable (« Mes blocs ») ; il s'insère dans n'importe quel modèle comme un bloc du catalogue, avec des identifiants neufs. Un bloc réutilisable contenant un bloc Pro reste soumis au droit Pro.
+- La publication se fait **pour soi** (le modèle apparaît dans les modèles de l'utilisateur) **ou pour la communauté** (le modèle, avec un métier et un style, apparaît dans la galerie du lot 10 sous le nom de son auteur). Republier met à jour la fiche ; retirer de la communauté la supprime de la galerie sans toucher au modèle personnel.
 - Un utilisateur gratuit peut créer un modèle personnel et utiliser les blocs du catalogue gratuits ; il voit les blocs réservés à Pro marqués comme tels, avec l'explication et la sortie « Plus tard » quand il tente de s'en servir.
 - Un utilisateur gratuit qui a déjà son modèle personnel voit, en tentant d'en créer un second, le plafond atteint avec sa sortie « Plus tard ».
 - Le PDF d'un CV rendu avec un modèle du Studio est identique à l'aperçu affiché à l'écran.
+
+## Lot 10 — Modèles de la communauté (sans modération)
+
+### Objectif
+
+Donner aux candidats des modèles faits par d'autres créateurs, et aux créateurs une audience. La v1 publie **sans modération préalable** : la qualité repose sur les avis et le signalement.
+
+### User stories
+
+- En tant que candidat, je parcours les modèles, je les filtre et je les trie, puis j'en vois un avec mes propres données avant de l'utiliser.
+- En tant que candidat, j'enregistre un modèle pour plus tard, je le note, je le signale s'il pose problème.
+- En tant que créateur, je vois les statistiques de mes modèles publiés et la page qui présente mon travail.
+
+### Critères d'acceptation
+
+- `/modeles` est une galerie à quatre onglets : Tous, Par Aliko (les trois modèles de base), Communauté, Mes modèles.
+- Filtres : métier, style, compatible robots (score de lisibilité ≥ 80), gratuit (aucun bloc Pro) ; tris : populaires (utilisations + enregistrements), récents, mieux notés.
+- La fiche d'un modèle montre un grand aperçu rendu **avec le CV principal de l'utilisateur** (données d'exemple s'il n'en a pas), l'auteur avec un lien vers sa page, la note moyenne et les avis, le score de lisibilité pour les robots et la couleur d'accent ; elle propose « Utiliser » (appliquer au CV), « Enregistrer » et « Signaler ».
+- Un utilisateur note un modèle de 1 à 5 avec un commentaire facultatif ; un seul avis par utilisateur et par modèle, modifiable. On ne note pas son propre modèle.
+- « Signaler » demande un motif ; le modèle signalé disparaît de la galerie pour celui qui l'a signalé. Aucune modération préalable en v1.
+- La page auteur liste ses modèles publiés pour la communauté.
+- « Mes modèles » montre l'état de chaque modèle (Brouillon, Publié pour moi, Communauté) et, pour un modèle de la communauté, ses utilisations, enregistrements et sa note moyenne.
 
 ## Lot 13 — Paramètres (partiel)
 
@@ -376,12 +402,12 @@ Chaque ligne est un lot ou une fonction reconnue, non planifiée en détail. Auc
 | Élément | Dépend de | Statut |
 |---|---|---|
 | Lot 08 — Mises à jour du CV par message | 02, 03 | post-v1 |
-| Lot 10 — Galerie de modèles de la communauté, page auteur, modération | 09 | post-v1 |
+| Modération des modèles de la communauté avant publication (En revue / À corriger) | 10 | post-v1 |
+| Version publique de `/modeles` sans compte | 10, 12 | post-v1 |
 | Lot 11 — Relecture professionnelle en temps réel | 02, 03 | post-v1 |
 | Lot 12 — Landing page et site public | 01, 02, 10, 11 | post-v1 |
 | Onglet Développeurs (clés d'accès, webhooks, export technique) | 02, 13 | post-v1 |
 | Vitrine complète : identifiant choisi, visibilité par section, projets, plusieurs CV principaux | 07 | post-v1 |
-| Publication communautaire des modèles du Studio | 09, 10 | post-v1 |
 | Import de polices dans le Studio | 09, 02 | post-v1 |
 | Petit modèle de langage auto-hébergé et recherche sur les données du produit | 05 | post-v1 |
 

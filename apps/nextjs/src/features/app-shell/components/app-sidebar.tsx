@@ -21,6 +21,7 @@ import {
   SidebarTrigger,
 } from "@aliko/ui/sidebar";
 
+import { PRO_PAUSED } from "~/features/entitlements";
 import type { NavItem } from "../models/nav-items";
 import type { AppUser, Quota } from "../models/app-user";
 import { navGroups } from "../models/nav-items";
@@ -154,7 +155,9 @@ export function AppSidebar({ user, quota }: AppSidebarProps) {
       </SidebarContent>
 
       <SidebarFooter className="gap-3 px-2 pb-3 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-0">
-        {user.plan === "Gratuit" ? <QuotaCard quota={quota} /> : null}
+        {user.plan === "Gratuit" && !PRO_PAUSED ? (
+          <QuotaCard quota={quota} />
+        ) : null}
 
         <SidebarSeparator className="mx-0" />
         <UserMenu user={user} variant="sidebar" />

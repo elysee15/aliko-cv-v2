@@ -116,7 +116,7 @@ Connexion : QR code sur ordinateur, bouton sur mobile, code valable 10 minutes, 
 
 Outil séparé, plein écran, façon Webflow, pour concevoir **modèles** et **blocs** réutilisables. Il ne contient jamais de contenu saisi à la main : les textes sont **liés à des champs du CV**, les sections répétées sont des **répéteurs**.
 
-Trois panneaux : Ajouter / Calques / Communauté à gauche, **page A4** au centre, **Style** à droite (disposition, espacement, taille, typographie, fond et bordure, données). Styles globaux du modèle (accent, polices, tailles, espacement). Aperçus : données d'exemple, mon CV principal, contenu long (test de débordement). Panneau **Lisibilité robots** (ATS). Publication pour soi ou pour la communauté.
+Trois panneaux : Ajouter / Calques / Communauté à gauche, **la page** au centre (format A4 ou Lettre US, zoom 25–200 %, règles en mm, vraie vue multipage : chaque page est découpée aux mêmes lignes que le PDF), **Style** à droite en sections dépliables (données, disposition, espacement, taille, typographie, fond et bordure). Un répéteur règle son ordre (ordre du CV ou plus récent d’abord), ce qu’il fait quand le contenu dépasse (passer à la page suivante, réduire l’espacement — avec alerte si cela ne suffit pas —, couper après N entrées) et « Si vide : masquer la section » (la section et son titre disparaissent à l’export). Styles globaux du modèle (accent, polices, tailles, espacement), résumés sur une ligne. Aperçus : données d'exemple, mon CV principal, contenu long (test de débordement). Panneau **Lisibilité robots** (ATS). Publication pour soi ou pour la communauté.
 
 **Moteur de rendu** (document de modèle → HTML/CSS → PDF) : livrable indépendant, prérequis des lots 06 (PDF des lettres) et 07 (vitrine).
 

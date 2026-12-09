@@ -22,7 +22,9 @@ Les chemins ci-dessous sont relatifs à leur groupe de routes. Le groupe fixe la
 | `/lettres` | 06 | Deux onglets : Modèles de lettre et Lettres |
 | `/lettres/nouvelle` | 06 | Création d'une lettre : candidature, puis modèle ou page blanche |
 | `/lettres/[id]` | 06 | Éditeur d'une lettre ou d'un modèle de lettre |
-| `/modeles` | 09 | Mes modèles : trois modèles de base et modèles personnels, ouverture dans le Studio |
+| `/modeles` | 09, 10 | Galerie : Tous, Par Aliko, Communauté, Mes modèles ; ouverture dans le Studio |
+| `/modeles/[templateId]` | 10 | Fiche d'un modèle : aperçu avec mes données, avis, Utiliser, Enregistrer, Signaler |
+| `/auteurs/[authorId]` | 10 | Page auteur : ses modèles de la communauté |
 | `/vitrine` | 07 | Ma vitrine : interrupteur en ligne, CV de base, lien, compteur de vues |
 | `/parametres/compte` | 13 | Paramètres › Compte : photo, nom, email, mot de passe, langue, thème |
 | `/parametres/donnees` | 13 | Paramètres › Mes données : export de toutes les données, suppression du compte |
@@ -151,15 +153,28 @@ Les quatre états nommés dans chaque écran (`squelette`, `vide`, `erreur`, `su
 - **erreur.** Échec d'enregistrement : l'indicateur le dit, « Réessayer », texte conservé. Candidature introuvable : message et retour à `/lettres`.
 - **succès.** « Enregistrée » après chaque modification ; « Copier » confirme par un toast bref ; « Enregistrer comme modèle » confirme par un toast avec lien vers le modèle créé, dont les valeurs propres à la candidature redeviennent des variables.
 
-### Mes modèles — `/modeles`
+### Modèles — `/modeles`
 
 - **But.** Choisir, créer et appliquer des modèles de CV.
-- **Lit.** Les trois modèles de base, les modèles personnels de l'utilisateur, l'usage du plafond `template.create`.
-- **Offre.** Liste des modèles de base (pour tous, Gratuit compris) et personnels ; « Créer un modèle » et « Ouvrir dans le Studio » (vers le Studio, desktop seulement) ; « Appliquer à un CV » qui recompose un CV existant sans perte de contenu. Les blocs réservés à Pro sont marqués comme tels dans le Studio.
+- **Lit.** Les trois modèles de base, les modèles de la communauté, les modèles personnels de l'utilisateur, l'usage du plafond `template.create`.
+- **Offre.** Onglets Tous, Par Aliko, Communauté, Mes modèles ; filtres métier, style, compatible robots, gratuit ; tris populaires, récents, mieux notés. Chaque modèle de la galerie ouvre sa fiche (`/modeles/[templateId]`). « Mes modèles » montre l'état (Brouillon, Publié pour moi, Communauté) et les statistiques d'un modèle de la communauté ; « Créer un modèle » et « Ouvrir dans le Studio » (vers le Studio, desktop seulement) ; « Appliquer à un CV » qui recompose un CV existant sans perte de contenu. Les blocs réservés à Pro sont marqués comme tels dans le Studio.
 - **squelette.** Grille de vignettes grises.
 - **vide.** Aucun modèle personnel : les trois modèles de base restent visibles, et un bloc invite à « Créer ton premier modèle » ; sur mobile, la même invitation précise que le Studio demande un ordinateur.
 - **erreur.** Message dans la zone, « Réessayer ».
 - **succès.** Un modèle appliqué ouvre le CV recomposé, avec un toast bref ; un modèle publié pour soi apparaît dans cette liste.
+
+### Fiche modèle — `/modeles/[templateId]`
+
+- **But.** Juger un modèle avec ses propres données avant de l'utiliser.
+- **Lit.** Le modèle, le CV principal (données d'exemple à défaut), les avis.
+- **Offre.** Grand aperçu, auteur (lien vers `/auteurs/[authorId]`), note moyenne et avis, lisibilité pour les robots, couleur d'accent ; « Utiliser » (applique au CV), « Enregistrer », « Signaler » (avec un motif), « Noter » (1 à 5, commentaire facultatif, jamais son propre modèle).
+- **erreur.** Modèle introuvable ou retiré : message et retour à `/modeles`.
+
+### Page auteur — `/auteurs/[authorId]`
+
+- **But.** Voir le travail d'un créateur.
+- **Offre.** Nom de l'auteur, ses modèles de la communauté avec leur note et leurs utilisations, chacun vers sa fiche.
+- **vide.** Aucun modèle publié : message et retour à `/modeles`.
 
 ### Ma vitrine — `/vitrine`
 
@@ -233,9 +248,9 @@ Route `apps/nextjs/src/app/(studio)/studio/[templateId]`. Elle vit hors de la co
 
 ### Les trois panneaux
 
-- **Gauche : Ajouter et Calques.** « Ajouter » liste les blocs du catalogue ; les blocs réservés à Pro y sont marqués comme tels. « Calques » montre l'arbre des blocs de la page, que l'on réordonne.
-- **Centre : la page A4.** Le canevas affiche le modèle tel qu'il sera rendu, y compris en PDF. Le sélecteur de jeu d'aperçu propose données d'exemple, mon CV principal et contenu long ; sur ce dernier, un débordement de page est visible et signalé.
-- **Droite : Style.** Disposition, espacement, taille, typographie, fond, bordure et données liées pour le bloc sélectionné ; styles globaux du modèle (couleur d'accent, polices, tailles, espacement). La typographie se choisit dans la liste de polices de la charte ; aucune police ne s'importe.
+- **Gauche : Ajouter, Calques et Communauté.** « Ajouter » liste les blocs du catalogue et « Mes blocs » ; les blocs réservés à Pro y sont marqués comme tels. Un bloc s'ajoute au clic, ou se glisse sur la page à l'endroit voulu (un repère montre où il tombe). « Calques » montre l'arbre des blocs de la page, que l'on réordonne. « Communauté » liste les blocs partagés par les autres créateurs, insérables de la même façon.
+- **Centre : la page.** Le canevas affiche le modèle tel qu'il sera rendu, y compris en PDF, au format A4 ou Lettre US choisi dans l'en-tête, avec zoom et règles en mm. Le contenu long se répartit sur autant de pages que le PDF, séparées par un repère « Page 2 », « Page 3 »… Un bloc de la page se déplace en le glissant, sur n'importe quelle page ; le bloc sélectionné porte une étiquette « nom · type », ses copies répétées sont en pointillé. Le sélecteur de jeu d'aperçu propose données d'exemple, mon CV principal et contenu long. Un répéteur en « Réduire l'espacement » qui déborde encore est signalé sur le bord de la page 1 et dans le panneau Style.
+- **Droite : Style.** Disposition, espacement, taille, typographie, fond, bordure et données liées pour le bloc sélectionné, et « Enregistrer dans mes blocs » ; styles globaux du modèle (couleur d'accent, polices, tailles, espacement). La typographie se choisit dans la liste de polices de la charte ; aucune police ne s'importe.
 - **Lisibilité pour les robots.** Un panneau affiche le score et la liste des points qui le font baisser, chacun expliqué ; le score est reproductible.
 
 Un texte du modèle n'est jamais saisi à la main : on le relie à un champ du CV et l'aperçu affiche la valeur de ce champ. Une section répétée est un répéteur dont le nombre d'occurrences suit le CV.
@@ -247,12 +262,12 @@ Un texte du modèle n'est jamais saisi à la main : on le relie à un champ du C
 - **erreur.** Chargement impossible : message plein écran avec « Réessayer » et « Retour à l'application ». Enregistrement impossible : indicateur d'enregistrement en erreur avec « Réessayer », le travail local n'étant pas perdu. Modèle introuvable ou appartenant à un autre utilisateur : message et retour à `/modeles`.
 - **succès.** Indicateur « Enregistré » après chaque modification ; « Publier pour moi » confirme par un toast bref avec un lien vers `/modeles`. Les actions Annuler et Rétablir restent disponibles à tout moment.
 
-Un plafond atteint s'y présente comme ailleurs : créer un second modèle personnel en Gratuit, ou utiliser un bloc réservé à Pro, ouvre le plafond atteint avec « Plus tard » qui ramène au Studio, travail intact. La publication est pour soi uniquement ; aucune option de publication communautaire n'est proposée.
+Un plafond atteint s'y présente comme ailleurs : créer un second modèle personnel en Gratuit, ou utiliser un bloc réservé à Pro, ouvre le plafond atteint avec « Plus tard » qui ramène au Studio, travail intact. La publication est pour soi ou pour la communauté : « Publier pour la communauté » demande un métier et un style, puis le modèle apparaît dans la galerie sous le nom de l'auteur, sans modération préalable.
 
 ### L'aller-retour
 
 1. L'utilisateur est sur `/modeles` et choisit « Créer un modèle » ou « Ouvrir dans le Studio » sur un modèle personnel. Sur mobile, l'action mène au renvoi décrit plus haut.
-2. Le Studio s'ouvre sur `/studio/[templateId]` en plein écran. L'utilisateur compose, teste sur les trois jeux d'aperçu, consulte la lisibilité pour les robots, puis « Publier pour moi ».
+2. Le Studio s'ouvre sur `/studio/[templateId]` en plein écran. L'utilisateur compose, teste sur les trois jeux d'aperçu, consulte la lisibilité pour les robots, puis « Publier pour moi » ou « Publier pour la communauté ».
 3. « Retour à l'application » ramène à `/modeles`, où le modèle publié est dans la liste personnelle.
 4. Depuis `/modeles` ou depuis l'éditeur de CV, « Appliquer à un CV » recompose un CV existant avec le modèle, sans perte de contenu, puis ouvre l'éditeur de ce CV.
 

@@ -137,3 +137,12 @@ export const BLOCK_LABELS: Record<BlockType, string> = {
   container: "Colonnes",
   divider: "Séparateur",
 };
+
+/** Nom lisible d'un bloc : ce qu'il affiche, sinon son type. */
+export function blockName(block: Block): string {
+  if (block.type === "repeater" || block.type === "heading")
+    return COLLECTION_LABELS[block.collection];
+  if (block.type === "text")
+    return block.field ? fieldLabel(block.field) : "Texte";
+  return BLOCK_LABELS[block.type];
+}

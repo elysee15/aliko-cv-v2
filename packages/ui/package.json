@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./accordion": "./src/accordion.tsx",
     "./avatar": "./src/avatar.tsx",
     "./badge": "./src/badge.tsx",
     "./button": "./src/button.tsx",
@@ -15,12 +16,14 @@
     "./hooks/use-mobile": "./src/hooks/use-mobile.ts",
     "./input": "./src/input.tsx",
     "./label": "./src/label.tsx",
+    "./radio-group": "./src/radio-group.tsx",
     "./scroll-area": "./src/scroll-area.tsx",
     "./select": "./src/select.tsx",
     "./separator": "./src/separator.tsx",
     "./sheet": "./src/sheet.tsx",
     "./sidebar": "./src/sidebar.tsx",
     "./skeleton": "./src/skeleton.tsx",
+    "./switch": "./src/switch.tsx",
     "./theme": "./src/theme.tsx",
     "./toast": "./src/toast.tsx",
     "./tooltip": "./src/tooltip.tsx"

@@ -1,24 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Download, TriangleAlert, Upload } from "lucide-react";
+import { Fragment, useEffect, useRef } from "react";
+import { Download, Upload } from "lucide-react";
 
 import type { Resume } from "@aliko/validators/studio";
 import { Button } from "@aliko/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@aliko/ui/select";
 
+import type { DropHint } from "../hooks/use-canvas-drop";
+import type { PageLayout } from "../hooks/use-page-layout";
 import type { Doc } from "../hooks/use-template-doc";
+import type { DragPayload } from "../models/drag";
 import type { PreviewSet } from "../models/samples";
+import type { DropZone } from "../utils/drop";
+import { useCanvasDrop } from "../hooks/use-canvas-drop";
+import { usePageLayout } from "../hooks/use-page-layout";
 import { useResume } from "../hooks/use-resume";
 import { useResumeFile } from "../hooks/use-resume-file";
-import { A4, renderTemplate } from "../utils/render";
-import { isPreviewSet, PREVIEW_SETS } from "../models/samples";
+import { BLOCK_LABELS, blockName, COLLECTION_LABELS } from "../utils/fields";
+import { PAGE, PAGE_PADDING } from "../utils/page";
+import { renderContent } from "../utils/render";
+import { findBlock } from "../utils/tree";
+import { Ruler } from "./canvas-ruler";
+import { SelectionLabel } from "./canvas-selection";
+
+const RULER = 16;
 
 export function Canvas(props: {
   templateId: string;
@@ -26,67 +31,45 @@ export function Canvas(props: {
   selectedId: string | null;
   onSelect: (id: string | null) => void;
   previewSet: PreviewSet;
-  onPreviewSetChange: (set: PreviewSet) => void;
+  zoom: number;
+  onLayout: (layout: PageLayout) => void;
+  onDrop: (
+    payload: DragPayload,
+    targetId: string | null,
+    zone: DropZone,
+  ) => void;
 }) {
   const { resume, imported } = useResume(props.previewSet);
-  const pageRef = useRef<HTMLDivElement>(null);
-  const a4Ref = useRef<HTMLDivElement>(null);
-  const [overflow, setOverflow] = useState(false);
+  const { hint, ...dropHandlers } = useCanvasDrop(
+    props.doc.blocks,
+    props.onDrop,
+  );
+  const rootRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const { pageSize } = props.doc.globals;
+  const layout = usePageLayout(measureRef, pageSize);
+  const { onLayout } = props;
+  useEffect(() => onLayout(layout), [layout, onLayout]);
 
-  useEffect(() => {
-    const page = pageRef.current;
-    const a4 = a4Ref.current;
-    if (!page || !a4) return;
-    // Repère de 297 mm rendu au même zoom ; clientHeight exclut la bordure du cadre.
-    const observer = new ResizeObserver(() =>
-      setOverflow(page.clientHeight > a4.offsetHeight + 1),
-    );
-    observer.observe(page);
-    return () => observer.disconnect();
-  }, []);
-
-  const empty = props.doc.blocks.length === 0;
+  const page = PAGE[pageSize];
+  const content = renderContent(props.doc, resume, { mode: "edit" });
+  const selected = props.selectedId
+    ? findBlock(props.doc.blocks, props.selectedId)
+    : null;
 
   return (
     <section
       className="bg-muted flex min-w-0 flex-1 flex-col"
-      aria-label="Page A4"
+      aria-label={`Page ${page.label}`}
     >
-      <div className="bg-background flex h-12 shrink-0 items-center gap-2 border-b px-3">
-        <Select
-          value={props.previewSet}
-          onValueChange={(v) => isPreviewSet(v) && props.onPreviewSetChange(v)}
-        >
-          <SelectTrigger
-            inputSize="sm"
-            className="w-52"
-            aria-label="Jeu d’aperçu"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(PREVIEW_SETS).map(([key, label]) => (
-              <SelectItem key={key} value={key}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {props.previewSet === "mine" && (
+      {props.previewSet === "mine" && (
+        <div className="bg-background flex h-12 shrink-0 items-center gap-2 border-b px-3">
           <ResumeFileActions resume={imported ? resume : null} />
-        )}
-        {overflow && (
-          <p
-            role="status"
-            className="text-destructive ml-auto flex items-center gap-1.5 text-xs font-medium"
-          >
-            <TriangleAlert className="size-4" />
-            Débordement : le contenu dépasse la page A4
-          </p>
-        )}
-      </div>
+        </div>
+      )}
       <div
         className="min-h-0 flex-1 overflow-auto p-8"
+        {...dropHandlers}
         onClick={(e) => {
           const el = (e.target as HTMLElement).closest<HTMLElement>(
             "[data-block-id]",
@@ -100,41 +83,171 @@ export function Canvas(props: {
             ce modèle.
           </p>
         )}
-        <div className="studio-canvas relative mx-auto w-fit [zoom:0.8] 2xl:[zoom:1]">
-          {props.selectedId && (
-            <style>{`.studio-canvas [data-block-id="${CSS.escape(props.selectedId)}"]{outline:2px solid var(--primary);outline-offset:1px}`}</style>
-          )}
+        <div
+          ref={rootRef}
+          className="studio-canvas relative mx-auto w-fit"
+          style={{ zoom: props.zoom }}
+        >
+          {props.selectedId && <SelectionStyle id={props.selectedId} />}
           <div
-            ref={a4Ref}
+            ref={measureRef}
             aria-hidden
-            className="pointer-events-none absolute top-0 left-0 w-px"
-            style={{ height: A4.height }}
-          />
-          <div
-            ref={pageRef}
-            className="border border-(--document-border) shadow-xs"
+            inert
+            className="pointer-events-none invisible absolute top-0 left-0"
           >
-            {renderTemplate(props.doc, resume, { mode: "edit" })}
+            {content}
           </div>
-          {overflow && (
-            <div
-              aria-hidden
-              className="border-destructive pointer-events-none absolute right-0 left-0 border-t-2 border-dashed"
-              style={{ top: A4.height }}
-            >
-              <span className="bg-destructive text-destructive-foreground absolute right-0 px-1.5 py-0.5 text-[10px] font-semibold uppercase">
-                Fin de la page A4
-              </span>
-            </div>
+          <div style={{ paddingLeft: RULER }}>
+            <Ruler axis="x" lengthMm={page.widthMm} />
+          </div>
+          {Array.from({ length: layout.pages }, (_, k) => (
+            <Fragment key={k}>
+              {k > 0 && <PageBreak n={k + 1} />}
+              <div className="flex" aria-hidden={k > 0 || undefined}>
+                <Ruler axis="y" lengthMm={page.heightMm} />
+                <PageSheet width={page.width} windowPx={layout.windowPx} k={k}>
+                  {content}
+                </PageSheet>
+              </div>
+            </Fragment>
+          ))}
+          <OverflowPills
+            layout={layout}
+            doc={props.doc}
+            top={`calc(${RULER}px + ${page.height})`}
+          />
+          {selected && props.selectedId && (
+            <SelectionLabel
+              rootRef={rootRef}
+              selectedId={props.selectedId}
+              zoom={props.zoom}
+              label={`${blockName(selected)} · ${BLOCK_LABELS[selected.type]}`}
+            />
           )}
-          {empty && (
+          {props.doc.blocks.length === 0 && (
             <p className="text-muted-foreground pointer-events-none absolute inset-x-0 top-1/3 text-center text-sm">
-              Ajoute ton premier bloc depuis le panneau « Ajouter ».
+              Ajoute ton premier bloc depuis le panneau « Ajouter », ou
+              glisse-le ici.
             </p>
           )}
         </div>
+        {hint && <DropIndicator hint={hint} />}
       </div>
     </section>
+  );
+}
+
+/** Contour du bloc choisi ; ses copies répétées en pointillé neutre. */
+function SelectionStyle({ id }: { id: string }) {
+  const sel = `.studio-canvas [data-block-id="${CSS.escape(id)}"]`;
+  return (
+    <style>{`${sel}{outline:2px solid var(--primary);outline-offset:1px}${sel}[data-generated]{outline-style:dashed;outline-color:var(--border)}`}</style>
+  );
+}
+
+/** Une feuille = une fenêtre de la hauteur utile sur le même flux, décalée de k pages. */
+function PageSheet(props: {
+  width: string;
+  windowPx: number;
+  k: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className="shadow-xs"
+      style={{
+        width: props.width,
+        padding: PAGE_PADDING,
+        boxSizing: "border-box",
+        background: "var(--document)",
+        // Contour plutôt que bordure : ne prend aucune place, la page garde sa taille exacte.
+        outline: "1px solid var(--document-border)",
+      }}
+    >
+      <div
+        data-page-window=""
+        className="overflow-hidden"
+        style={{ height: props.windowPx }}
+      >
+        <div
+          style={{ transform: `translateY(${-props.k * props.windowPx}px)` }}
+        >
+          {props.children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PageBreak({ n }: { n: number }) {
+  return (
+    <div
+      className="relative flex h-8 items-center"
+      style={{ paddingLeft: RULER }}
+    >
+      <div className="border-border w-full border-t border-dashed" />
+      <span className="bg-muted text-muted-foreground absolute left-1/2 -translate-x-1/2 px-2 text-[10px] font-semibold tracking-wide uppercase tabular-nums">
+        Page {n}
+      </span>
+    </div>
+  );
+}
+
+/** « Réduire l'espacement » insuffisant : signalé sur le bord bas de la page 1. */
+function OverflowPills(props: { layout: PageLayout; doc: Doc; top: string }) {
+  const entries = Object.entries(props.layout.overflows).flatMap(([id, n]) => {
+    const block = findBlock(props.doc.blocks, id);
+    return block?.type === "repeater" ? [{ id, n, block }] : [];
+  });
+  if (entries.length === 0) return null;
+  return (
+    <div
+      role="status"
+      className="pointer-events-none absolute right-0 flex -translate-y-1/2 flex-col items-center gap-1"
+      style={{ top: props.top, left: RULER }}
+    >
+      {entries.map(({ id, n, block }) => (
+        <span
+          key={id}
+          className="bg-destructive text-destructive-foreground rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums"
+        >
+          Déborde de la page · {n}{" "}
+          {COLLECTION_LABELS[block.collection].toLowerCase()} coupée(s)
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Repère de dépôt, en coordonnées d'écran : hors du canevas zoomé. */
+function DropIndicator({ hint }: { hint: DropHint }) {
+  const { box, zone, row } = hint;
+  const style =
+    zone === "inside"
+      ? { left: box.left, top: box.top, width: box.width, height: box.height }
+      : row
+        ? {
+            left: zone === "before" ? box.left - 1 : box.left + box.width - 1,
+            top: box.top,
+            width: 2,
+            height: box.height,
+          }
+        : {
+            left: box.left,
+            top: zone === "before" ? box.top - 1 : box.top + box.height - 1,
+            width: box.width,
+            height: 2,
+          };
+  return (
+    <div
+      aria-hidden
+      className={
+        zone === "inside"
+          ? "border-primary pointer-events-none fixed z-50 border-2 border-dashed"
+          : "bg-primary pointer-events-none fixed z-50"
+      }
+      style={style}
+    />
   );
 }
 

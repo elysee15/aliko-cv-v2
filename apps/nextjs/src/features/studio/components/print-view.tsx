@@ -2,18 +2,22 @@
 
 import { useEffect } from "react";
 
+import { useAnyTemplate } from "../hooks/use-any-template";
 import { useResume } from "../hooks/use-resume";
-import { useTemplate } from "../hooks/use-template";
-import { renderTemplate } from "../utils/render";
 import { isPreviewSet } from "../models/samples";
+import { PAGE_PADDING } from "../utils/page";
+import { renderContent } from "../utils/render";
 import { StudioMessage } from "./studio-message";
 
-/** Même `renderTemplate` que le canevas : le PDF est l'aperçu, sans l'éditeur. */
+/**
+ * Même `renderContent` que le canevas : le PDF est l'aperçu, sans l'éditeur.
+ * `@page` porte les marges, le navigateur pagine aux mêmes lignes que le canevas.
+ */
 export function PrintView(props: {
   templateId: string;
   set: string | undefined;
 }) {
-  const { template, ready } = useTemplate(props.templateId);
+  const { template, ready } = useAnyTemplate(props.templateId);
   const { resume } = useResume(isPreviewSet(props.set) ? props.set : "sample");
   const printable = ready && Boolean(template);
 
@@ -30,10 +34,11 @@ export function PrintView(props: {
         body="Ce modèle n’existe pas sur cet appareil."
       />
     );
+  const size = template.globals.pageSize === "letter" ? "letter" : "A4";
   return (
     <>
-      <style>{`@page{size:A4;margin:0}html,body{margin:0;background:var(--document)}`}</style>
-      {renderTemplate(template, resume, { mode: "print" })}
+      <style>{`@page{size:${size};margin:${PAGE_PADDING}}html,body{margin:0;background:var(--document)}`}</style>
+      {renderContent(template, resume, { mode: "print" })}
     </>
   );
 }

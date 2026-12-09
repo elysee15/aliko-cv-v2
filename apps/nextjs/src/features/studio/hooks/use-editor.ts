@@ -1,16 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import type { BlockType, Template } from "@aliko/validators/studio";
+import type {
+  Block,
+  BlockType,
+  SavedBlock,
+  Template,
+} from "@aliko/validators/studio";
 import { toast } from "@aliko/ui/toast";
 
+import { useRights } from "~/features/entitlements";
+import type { DragPayload } from "../models/drag";
 import type { PreviewSet } from "../models/samples";
+import type { DropZone } from "../utils/drop";
 import type { BlockPatch } from "../utils/tree";
-import { redo, undo } from "../utils/history";
 import { createBlock, templateCollection } from "../models/store";
+import { planDrop } from "../utils/drop";
+import { isFree } from "../utils/gallery";
+import { redo, undo } from "../utils/history";
+import { readabilityReport } from "../utils/readability";
 import {
+  cloneBlock,
   findBlock,
   findParent,
   insertBlock,
@@ -30,11 +42,13 @@ const isTyping = (target: EventTarget | null) =>
 /** Tout le travail de l'éditeur : sélection, opérations sur les blocs, raccourcis, publication. */
 export function useEditor(template: Template) {
   const router = useRouter();
+  const rights = useRights();
   const { doc, canUndo, canRedo, saveState, update, change, retry } =
     useTemplateDoc(template);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [previewSet, setPreviewSet] = useState<PreviewSet>("sample");
   const selected = selectedId ? findBlock(doc.blocks, selectedId) : null;
+  const readability = useMemo(() => readabilityReport(doc), [doc]);
 
   const patchBlock = (id: string, patch: BlockPatch) =>
     change((d) => ({ ...d, blocks: updateBlock(d.blocks, id, patch) }));
@@ -46,9 +60,25 @@ export function useEditor(template: Template) {
     [change],
   );
 
-  function addBlock(type: BlockType) {
-    const block = createBlock(type);
+  /** Le droit Pro se vérifie sur tout l'arbre : un bloc enregistré peut cacher des colonnes. */
+  function allowed(block: Block) {
+    if (rights.canUseTier(isFree([block]) ? "free" : "pro")) return true;
+    rights.limitReached(
+      "Bloc réservé à Pro",
+      "Ce bloc fait partie de l’offre Pro. Ton modèle reste tel quel.",
+    );
+    return false;
+  }
+
+  /** Sans `at` : après la sélection, dans elle si c'est un parent, sinon en fin de page. */
+  function insert(block: Block, at?: { parentId: string | null; index: number }) {
+    if (!allowed(block)) return;
     change((d) => {
+      if (at)
+        return {
+          ...d,
+          blocks: insertBlock(d.blocks, at.parentId, at.index, block),
+        };
       const sel = selectedId ? findBlock(d.blocks, selectedId) : null;
       if (!sel) return { ...d, blocks: [...d.blocks, block] };
       if (isParent(sel))
@@ -65,6 +95,29 @@ export function useEditor(template: Template) {
       };
     });
     setSelectedId(block.id);
+  }
+
+  const addBlock = (type: BlockType) => insert(createBlock(type));
+  const addSaved = (saved: SavedBlock) => insert(cloneBlock(saved.block));
+
+  /** Un dépôt sur la page : bloc neuf, bloc enregistré, ou déplacement. */
+  function dropAt(
+    payload: DragPayload,
+    targetId: string | null,
+    zone: DropZone,
+    findSaved: (id: string) => SavedBlock | undefined,
+  ) {
+    const dragId = payload.kind === "move" ? payload.id : null;
+    const at = planDrop(doc.blocks, dragId, targetId, zone);
+    if (!at) return;
+    if (payload.kind === "move") {
+      moveTo(payload.id, at.parentId, at.index);
+      setSelectedId(payload.id);
+      return;
+    }
+    if (payload.kind === "new") return insert(createBlock(payload.type), at);
+    const saved = findSaved(payload.id);
+    if (saved) insert(cloneBlock(saved.block), at);
   }
 
   const moveTo = (id: string, parentId: string | null, index: number) =>
@@ -119,6 +172,7 @@ export function useEditor(template: Template) {
     select: setSelectedId,
     previewSet,
     setPreviewSet,
+    readability,
     saveState,
     retry,
     canUndo,
@@ -126,6 +180,8 @@ export function useEditor(template: Template) {
     undo: () => update(undo),
     redo: () => update(redo),
     addBlock,
+    addSaved,
+    dropAt,
     patchBlock,
     deleteBlock,
     moveTo,

@@ -4,7 +4,16 @@ import {
 } from "@tanstack/react-db";
 
 import type { Block, BlockType, Template } from "@aliko/validators/studio";
-import { ResumeSchema, TemplateSchema } from "@aliko/validators/studio";
+import {
+  BookmarkSchema,
+  CommunityTemplateSchema,
+  REPEATER_DEFAULTS,
+  ReportSchema,
+  ResumeSchema,
+  ReviewSchema,
+  SavedBlockSchema,
+  TemplateSchema,
+} from "@aliko/validators/studio";
 
 /**
  * Stockage local du Studio. shortcut: localStorage seul, pas de Postgres ;
@@ -32,10 +41,72 @@ export const resumeCollection = createCollection(
 
 export const MAIN_RESUME_ID = "main";
 
+/** « Mes blocs » : blocs composés réutilisables ; `sharedAt` les montre à la communauté. */
+export const savedBlockCollection = createCollection(
+  localStorageCollectionOptions({
+    id: "studio-blocks",
+    storageKey: "aliko.studio.blocks",
+    getKey: (block) => block.id,
+    schema: SavedBlockSchema,
+  }),
+);
+
+/**
+ * Galerie de la communauté (lot 10). shortcut: stockage local, donc on n'y voit
+ * que ses propres publications ; passer à tRPC + Postgres pour partager entre comptes.
+ */
+export const communityCollection = createCollection(
+  localStorageCollectionOptions({
+    id: "community-templates",
+    storageKey: "aliko.community.templates",
+    getKey: (t) => t.id,
+    schema: CommunityTemplateSchema,
+  }),
+);
+
+export const reviewCollection = createCollection(
+  localStorageCollectionOptions({
+    id: "community-reviews",
+    storageKey: "aliko.community.reviews",
+    getKey: (r) => r.id,
+    schema: ReviewSchema,
+  }),
+);
+
+/** Mes signalements : un modèle signalé disparaît de ma galerie. */
+export const reportCollection = createCollection(
+  localStorageCollectionOptions({
+    id: "community-reports",
+    storageKey: "aliko.community.reports",
+    getKey: (r) => r.id,
+    schema: ReportSchema,
+  }),
+);
+
+export const bookmarkCollection = createCollection(
+  localStorageCollectionOptions({
+    id: "community-bookmarks",
+    storageKey: "aliko.community.bookmarks",
+    getKey: (b) => b.id,
+    schema: BookmarkSchema,
+  }),
+);
+
 export function newTemplate(): Template {
   return TemplateSchema.parse({
     id: crypto.randomUUID(),
     name: "Nouveau modèle",
+    status: "draft",
+    updatedAt: Date.now(),
+  });
+}
+
+/** Copie personnelle (brouillon) d'un modèle de base ou personnel. */
+export function copyTemplate(source: Template): Template {
+  return TemplateSchema.parse({
+    ...structuredClone(source),
+    id: crypto.randomUUID(),
+    name: `${source.name} (copie)`.slice(0, 80),
     status: "draft",
     updatedAt: Date.now(),
   });
@@ -74,6 +145,7 @@ export function createBlock(type: BlockType): Block {
         type,
         collection: "experiences",
         style: {},
+        ...REPEATER_DEFAULTS,
         children: [
           { ...text("role"), style: { fontWeight: "600" } },
           { ...text("company"), style: { color: "muted" } },
