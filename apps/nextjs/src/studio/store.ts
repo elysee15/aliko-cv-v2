@@ -1,0 +1,88 @@
+import {
+  createCollection,
+  localStorageCollectionOptions,
+} from "@tanstack/react-db";
+
+import type { Block, BlockType, Template } from "@aliko/validators/studio";
+import { ResumeSchema, TemplateSchema } from "@aliko/validators/studio";
+
+/**
+ * Stockage local du Studio. shortcut: localStorage seul, pas de Postgres ;
+ * passer à `@tanstack/query-db-collection` branché tRPC quand le lot 02/03 arrive.
+ * Côté serveur la collection retombe en mémoire : ne lire qu'après montage.
+ */
+export const templateCollection = createCollection(
+  localStorageCollectionOptions({
+    id: "studio-templates",
+    storageKey: "aliko.studio.templates",
+    getKey: (template) => template.id,
+    schema: TemplateSchema,
+  }),
+);
+
+/** Le CV principal importé en JSON, sous l'id `main`. */
+export const resumeCollection = createCollection(
+  localStorageCollectionOptions({
+    id: "studio-resumes",
+    storageKey: "aliko.studio.resumes",
+    getKey: (resume) => resume.id,
+    schema: ResumeSchema,
+  }),
+);
+
+export const MAIN_RESUME_ID = "main";
+
+export function newTemplate(): Template {
+  return TemplateSchema.parse({
+    id: crypto.randomUUID(),
+    name: "Nouveau modèle",
+    status: "draft",
+    updatedAt: Date.now(),
+  });
+}
+
+const uid = () => crypto.randomUUID().slice(0, 8);
+const text = (field: string): Block => ({ id: uid(), type: "text", field, style: {} });
+
+/** Un bloc neuf du catalogue, avec des réglages de départ utiles. */
+export function createBlock(type: BlockType): Block {
+  switch (type) {
+    case "text":
+      return text("");
+    case "heading":
+      return { id: uid(), type, collection: "experiences", style: {} };
+    case "divider":
+      return { id: uid(), type, style: {} };
+    case "container":
+      return {
+        id: uid(),
+        type,
+        style: { direction: "row", gap: 16 },
+        children: [
+          { id: uid(), type, style: { width: "1/2" }, children: [] },
+          { id: uid(), type, style: { width: "1/2" }, children: [] },
+        ],
+      };
+    case "repeater":
+      return {
+        id: uid(),
+        type,
+        collection: "experiences",
+        style: {},
+        children: [
+          { ...text("role"), style: { fontWeight: "600" } },
+          { ...text("company"), style: { color: "muted" } },
+          { ...text("period"), style: { color: "muted", fontSize: 8 } },
+          text("description"),
+        ],
+      };
+  }
+}
+
+export const BLOCK_LABELS: Record<BlockType, string> = {
+  text: "Texte lié",
+  heading: "Titre de section",
+  repeater: "Répéteur",
+  container: "Colonnes",
+  divider: "Séparateur",
+};

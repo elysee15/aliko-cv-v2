@@ -6,6 +6,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./src/index.ts"
+    },
+    "./studio": {
+      "types": "./dist/studio.d.ts",
+      "default": "./src/studio.ts"
     }
   },
   "license": "MIT",
