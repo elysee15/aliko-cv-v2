@@ -9,14 +9,18 @@ import { Button } from "@aliko/ui/button";
 import { Input } from "@aliko/ui/input";
 
 import type { SaveState } from "../hooks/use-template-doc";
+import { useBlockLibrary } from "../hooks/use-block-library";
 import { useEditor } from "../hooks/use-editor";
+import { BLOCK_LABELS } from "../utils/fields";
 import { Canvas } from "./canvas";
+import { CommunityPublish } from "./community-publish";
 import { LeftPanel } from "./left-panel";
 import { ReadabilityPanel } from "./readability-panel";
 import { StylePanel } from "./style-panel";
 
 export function Editor({ template }: { template: Template }) {
   const editor = useEditor(template);
+  const library = useBlockLibrary();
   const { doc } = editor;
 
   return (
@@ -62,6 +66,7 @@ export function Editor({ template }: { template: Template }) {
               PDF
             </a>
           </Button>
+          <CommunityPublish templateId={template.id} doc={doc} />
           <Button size="sm" onClick={() => void editor.publish()}>
             {template.status === "published"
               ? "Republier pour moi"
@@ -76,6 +81,13 @@ export function Editor({ template }: { template: Template }) {
           onSelect={editor.select}
           onAdd={editor.addBlock}
           onMove={editor.moveTo}
+          library={{
+            mine: library.mine,
+            shared: library.shared,
+            onAdd: editor.addSaved,
+            onRemove: (b) => void library.remove(b),
+            onToggleShare: (b) => void library.toggleShare(b),
+          }}
         />
         <Canvas
           templateId={template.id}
@@ -84,12 +96,18 @@ export function Editor({ template }: { template: Template }) {
           onSelect={editor.select}
           previewSet={editor.previewSet}
           onPreviewSetChange={editor.setPreviewSet}
+          onDrop={(payload, targetId, zone) =>
+            editor.dropAt(payload, targetId, zone, library.find)
+          }
         />
         <StylePanel
           doc={doc}
           selected={editor.selected}
           onPatch={editor.patchBlock}
           onDelete={editor.deleteBlock}
+          onSave={(block) =>
+            void library.save(block, `${BLOCK_LABELS[block.type]} · ${doc.name}`)
+          }
           onGlobals={editor.setGlobals}
         />
       </div>

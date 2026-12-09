@@ -13,8 +13,12 @@ import {
   SelectValue,
 } from "@aliko/ui/select";
 
+import type { DropHint } from "../hooks/use-canvas-drop";
 import type { Doc } from "../hooks/use-template-doc";
+import type { DragPayload } from "../models/drag";
 import type { PreviewSet } from "../models/samples";
+import type { DropZone } from "../utils/drop";
+import { useCanvasDrop } from "../hooks/use-canvas-drop";
 import { useResume } from "../hooks/use-resume";
 import { useResumeFile } from "../hooks/use-resume-file";
 import { A4, renderTemplate } from "../utils/render";
@@ -27,8 +31,10 @@ export function Canvas(props: {
   onSelect: (id: string | null) => void;
   previewSet: PreviewSet;
   onPreviewSetChange: (set: PreviewSet) => void;
+  onDrop: (payload: DragPayload, targetId: string | null, zone: DropZone) => void;
 }) {
   const { resume, imported } = useResume(props.previewSet);
+  const { hint, ...dropHandlers } = useCanvasDrop(props.doc.blocks, props.onDrop);
   const pageRef = useRef<HTMLDivElement>(null);
   const a4Ref = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState(false);
@@ -87,6 +93,7 @@ export function Canvas(props: {
       </div>
       <div
         className="min-h-0 flex-1 overflow-auto p-8"
+        {...dropHandlers}
         onClick={(e) => {
           const el = (e.target as HTMLElement).closest<HTMLElement>(
             "[data-block-id]",
@@ -129,12 +136,46 @@ export function Canvas(props: {
           )}
           {empty && (
             <p className="text-muted-foreground pointer-events-none absolute inset-x-0 top-1/3 text-center text-sm">
-              Ajoute ton premier bloc depuis le panneau « Ajouter ».
+              Ajoute ton premier bloc depuis le panneau « Ajouter », ou
+              glisse-le ici.
             </p>
           )}
         </div>
+        {hint && <DropIndicator hint={hint} />}
       </div>
     </section>
+  );
+}
+
+/** Repère de dépôt, en coordonnées d'écran : hors du canevas zoomé. */
+function DropIndicator({ hint }: { hint: DropHint }) {
+  const { box, zone, row } = hint;
+  const style =
+    zone === "inside"
+      ? { left: box.left, top: box.top, width: box.width, height: box.height }
+      : row
+        ? {
+            left: zone === "before" ? box.left - 1 : box.left + box.width - 1,
+            top: box.top,
+            width: 2,
+            height: box.height,
+          }
+        : {
+            left: box.left,
+            top: zone === "before" ? box.top - 1 : box.top + box.height - 1,
+            width: box.width,
+            height: 2,
+          };
+  return (
+    <div
+      aria-hidden
+      className={
+        zone === "inside"
+          ? "border-primary pointer-events-none fixed z-50 border-2 border-dashed"
+          : "bg-primary pointer-events-none fixed z-50"
+      }
+      style={style}
+    />
   );
 }
 

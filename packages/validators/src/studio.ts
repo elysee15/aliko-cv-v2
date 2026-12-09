@@ -169,3 +169,84 @@ export const TemplateSchema = z.object({
   blocks: z.array(BlockSchema).max(500).default([]),
 });
 export type Template = z.infer<typeof TemplateSchema>;
+
+/** Un bloc composé, enregistré pour être réinséré dans n'importe quel modèle. */
+export const SavedBlockSchema = z.object({
+  id,
+  name: z.string().trim().min(1).max(60),
+  block: BlockSchema,
+  updatedAt: z.number(),
+  /** Présent quand le bloc est partagé avec la communauté. */
+  sharedAt: z.number().optional(),
+});
+export type SavedBlock = z.infer<typeof SavedBlockSchema>;
+
+/** Galerie (lot 10) : métier et style d'un modèle de la communauté. */
+export const JOBS = [
+  "tech",
+  "design",
+  "marketing",
+  "finance",
+  "sante",
+  "education",
+  "commerce",
+  "autre",
+] as const;
+export const JobKey = z.enum(JOBS);
+export type JobKey = z.infer<typeof JobKey>;
+
+export const STYLES = ["sobre", "moderne", "creatif", "compact"] as const;
+export const StyleKey = z.enum(STYLES);
+export type StyleKey = z.infer<typeof StyleKey>;
+
+const author = {
+  authorId: id,
+  authorName: z.string().trim().min(1).max(80),
+};
+
+/**
+ * Un modèle publié pour la communauté : un instantané du modèle personnel
+ * (même id), figé à la publication. Republier le remplace.
+ */
+export const CommunityTemplateSchema = z.object({
+  id,
+  name: TemplateSchema.shape.name,
+  ...author,
+  job: JobKey,
+  style: StyleKey,
+  publishedAt: z.number(),
+  uses: z.number().int().min(0).default(0),
+  saves: z.number().int().min(0).default(0),
+  globals: TemplateGlobalsSchema,
+  blocks: z.array(BlockSchema).max(500),
+});
+export type CommunityTemplate = z.infer<typeof CommunityTemplateSchema>;
+
+export const ReviewSchema = z.object({
+  /** `${templateId}:${authorId}` : un avis par personne et par modèle. */
+  id: z.string().min(1).max(160),
+  templateId: id,
+  ...author,
+  rating: z.number().int().min(1).max(5),
+  comment: z.string().trim().max(280).default(""),
+  createdAt: z.number(),
+});
+export type Review = z.infer<typeof ReviewSchema>;
+
+export const REPORT_REASONS = [
+  "personal-data",
+  "inappropriate",
+  "copy",
+  "broken",
+] as const;
+export const ReportSchema = z.object({
+  /** L'id du modèle signalé : un signalement par modèle. */
+  id,
+  reason: z.enum(REPORT_REASONS),
+  createdAt: z.number(),
+});
+export type Report = z.infer<typeof ReportSchema>;
+
+/** Un modèle enregistré pour plus tard (id = id du modèle). */
+export const BookmarkSchema = z.object({ id, createdAt: z.number() });
+export type Bookmark = z.infer<typeof BookmarkSchema>;

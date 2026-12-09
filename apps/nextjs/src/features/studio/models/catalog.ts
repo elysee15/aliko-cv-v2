@@ -11,5 +11,13 @@ export const CATALOG: { type: BlockType; tier: Tier }[] = [
   { type: "container", tier: "pro" },
 ];
 
+export const BLOCK_TYPES = [
+  "text",
+  "heading",
+  "repeater",
+  "divider",
+  "container",
+] as const satisfies readonly BlockType[];
+
 export const tierOf = (type: BlockType): Tier =>
   CATALOG.find((c) => c.type === type)?.tier ?? "free";

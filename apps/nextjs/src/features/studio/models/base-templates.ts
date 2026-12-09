@@ -2,6 +2,8 @@ import type {
   Block,
   BlockStyle,
   CollectionKey,
+  JobKey,
+  StyleKey,
   Template,
 } from "@aliko/validators/studio";
 import { TemplateSchema } from "@aliko/validators/studio";
@@ -136,6 +138,13 @@ export const BASE_TEMPLATES: Template[] = [
   base("deux-colonnes", "Deux colonnes", twoColumns()),
   base("compact", "Compact", compact(), 9),
 ];
+
+/** Métier et style des modèles de base dans la galerie (onglet « Par Aliko »). */
+export const BASE_META: Record<string, { job: JobKey; style: StyleKey }> = {
+  "base-classique": { job: "autre", style: "sobre" },
+  "base-deux-colonnes": { job: "autre", style: "moderne" },
+  "base-compact": { job: "autre", style: "compact" },
+};
 
 export const findBaseTemplate = (id: string) =>
   BASE_TEMPLATES.find((t) => t.id === id);

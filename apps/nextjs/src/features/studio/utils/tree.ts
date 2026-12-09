@@ -113,3 +113,10 @@ export function moveBlock(
     return blocks;
   return insertBlock(removeBlock(blocks, id), parentId, index, block);
 }
+
+/** Copie d'un bloc et de ses enfants avec des ids neufs : un bloc réutilisé n'entre jamais en collision. */
+export function cloneBlock(block: Block): Block {
+  const id = crypto.randomUUID().slice(0, 8);
+  if (!isParent(block)) return { ...block, id };
+  return { ...block, id, children: block.children.map(cloneBlock) };
+}

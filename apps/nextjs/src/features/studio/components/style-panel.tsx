@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Trash2 } from "lucide-react";
+import { BookmarkPlus, Trash2 } from "lucide-react";
 
 import type {
   Block,
@@ -133,6 +133,7 @@ export function StylePanel(props: {
   selected: Block | null;
   onPatch: (id: string, patch: BlockPatch) => void;
   onDelete: (id: string) => void;
+  onSave: (block: Block) => void;
   onGlobals: (globals: TemplateGlobals) => void;
 }) {
   return (
@@ -146,6 +147,7 @@ export function StylePanel(props: {
           block={props.selected}
           onPatch={props.onPatch}
           onDelete={props.onDelete}
+          onSave={props.onSave}
         />
       ) : (
         <p className="text-muted-foreground border-b p-4 text-sm">
@@ -163,11 +165,13 @@ function BlockStyleForm({
   block,
   onPatch,
   onDelete,
+  onSave,
 }: {
   doc: Doc;
   block: Block;
   onPatch: (id: string, patch: BlockPatch) => void;
   onDelete: (id: string) => void;
+  onSave: (block: Block) => void;
 }) {
   const s = block.style;
   const set =
@@ -186,6 +190,16 @@ function BlockStyleForm({
     <>
       <div className="flex items-center justify-between border-b p-4">
         <h2 className="text-sm font-semibold">{BLOCK_LABELS[block.type]}</h2>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="ml-auto"
+          aria-label="Enregistrer dans mes blocs"
+          title="Enregistrer dans mes blocs"
+          onClick={() => onSave(block)}
+        >
+          <BookmarkPlus />
+        </Button>
         <Button variant="ghost" size="sm" onClick={() => onDelete(block.id)}>
           <Trash2 />
           Supprimer

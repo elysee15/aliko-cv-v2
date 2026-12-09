@@ -25,7 +25,7 @@ import {
   Type,
 } from "lucide-react";
 
-import type { Block, BlockType } from "@aliko/validators/studio";
+import type { Block, BlockType, SavedBlock } from "@aliko/validators/studio";
 import { cn } from "@aliko/ui";
 import { Badge } from "@aliko/ui/badge";
 
@@ -35,7 +35,9 @@ import {
   COLLECTION_LABELS,
   fieldLabel,
 } from "../utils/fields";
+import { startDrag } from "../hooks/use-canvas-drop";
 import { CATALOG } from "../models/catalog";
+import { BlockLibrary } from "./block-library";
 import { isParent } from "../utils/tree";
 
 const ICONS: Record<BlockType, typeof Type> = {
@@ -80,6 +82,13 @@ export function LeftPanel(props: {
   onSelect: (id: string) => void;
   onAdd: (type: BlockType) => void;
   onMove: (id: string, parentId: string | null, index: number) => void;
+  library: {
+    mine: SavedBlock[];
+    shared: SavedBlock[];
+    onAdd: (saved: SavedBlock) => void;
+    onRemove: (saved: SavedBlock) => void;
+    onToggleShare: (saved: SavedBlock) => void;
+  };
 }) {
   const rows = flatten(props.blocks);
   const issues = new Set(bindingIssues(props.blocks).map((i) => i.blockId));
@@ -120,8 +129,10 @@ export function LeftPanel(props: {
               <li key={type}>
                 <button
                   type="button"
+                  draggable
+                  onDragStart={(e) => startDrag(e, { kind: "new", type })}
                   onClick={() => props.onAdd(type)}
-                  className="hover:bg-accent bg-background flex w-full items-center gap-2 rounded-md border px-2 py-1.5 text-left text-xs font-medium"
+                  className="hover:bg-accent bg-background flex w-full cursor-grab items-center gap-2 rounded-md border px-2 py-1.5 text-left text-xs font-medium active:cursor-grabbing"
                 >
                   <Icon className="text-muted-foreground size-3.5" />
                   {BLOCK_LABELS[type]}
@@ -138,6 +149,9 @@ export function LeftPanel(props: {
             );
           })}
         </ul>
+        <div className="max-h-56 overflow-y-auto">
+          <BlockLibrary {...props.library} />
+        </div>
       </section>
       <section
         aria-labelledby="studio-layers"

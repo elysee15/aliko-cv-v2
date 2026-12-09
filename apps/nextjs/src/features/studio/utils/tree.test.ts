@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Block } from "@aliko/validators/studio";
 
 import {
+  cloneBlock,
   findBlock,
   findParent,
   insertBlock,
@@ -68,5 +69,24 @@ describe("block tree", () => {
   it("finds the parent of a nested block", () => {
     expect(findParent(tree(), "b")?.id).toBe("c");
     expect(findParent(tree(), "a")).toBeNull();
+  });
+});
+
+describe("cloneBlock", () => {
+  it("copies a block tree with fresh ids everywhere, content untouched", () => {
+    const source = tree()[1];
+    if (!source) throw new Error("fixture");
+    const copy = cloneBlock(source);
+    const ids = (b: Block): string[] => [
+      b.id,
+      ...("children" in b ? b.children.flatMap(ids) : []),
+    ];
+    expect(ids(copy)).toHaveLength(3);
+    expect(new Set([...ids(copy), ...ids(source)]).size).toBe(6);
+    const strip = (b: Block): unknown =>
+      "children" in b
+        ? { ...b, id: "", children: b.children.map(strip) }
+        : { ...b, id: "" };
+    expect(strip(copy)).toEqual(strip(source));
   });
 });

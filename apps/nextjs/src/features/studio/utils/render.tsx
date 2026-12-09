@@ -138,12 +138,14 @@ const placeholder: CSSProperties = {
 
 function renderBlock(block: Block, ctx: Ctx, item: Item | null): ReactNode {
   const style = blockCss(block, ctx.globals);
+  const edit = ctx.mode === "edit";
   const common = {
     "data-block-id": block.id,
     "data-block-type": block.type,
+    // Sur le canevas, un bloc se déplace en le glissant (géré par le canevas).
+    draggable: edit || undefined,
     style,
   };
-  const edit = ctx.mode === "edit";
 
   switch (block.type) {
     case "text": {
